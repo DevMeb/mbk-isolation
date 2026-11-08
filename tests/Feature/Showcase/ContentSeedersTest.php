@@ -34,7 +34,7 @@ class ContentSeedersTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame('Calorifuge thermique', Service::query()->where('slug', 'calorifuge-thermique')->value('title'));
-        $this->assertNotSame('Modifié', Chantier::query()->where('slug', 'entrepot-logistique-lyon')->value('title'));
+        $this->assertSame('Isolation thermique — entrepôt logistique Lyon', Chantier::query()->where('slug', 'entrepot-logistique-lyon')->value('title'));
         $this->assertSame('Qualibat', Certification::query()->where('slug', 'qualibat')->value('name'));
     }
 
@@ -43,7 +43,10 @@ class ContentSeedersTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         Service::factory()->create(['slug' => 'orphelin']);
-        Chantier::factory()->create(['slug' => 'orphelin']);
+        Chantier::factory()->create([
+            'slug' => 'orphelin',
+            'service_id' => Service::query()->where('slug', 'calorifuge-thermique')->value('id'),
+        ]);
         Certification::factory()->create(['slug' => 'orphelin']);
 
         $this->seed(DatabaseSeeder::class);
@@ -52,5 +55,7 @@ class ContentSeedersTest extends TestCase
         $this->assertSame(4, Chantier::query()->count());
         $this->assertSame(2, Certification::query()->count());
         $this->assertFalse(Service::query()->where('slug', 'orphelin')->exists());
+        $this->assertFalse(Chantier::query()->where('slug', 'orphelin')->exists());
+        $this->assertFalse(Certification::query()->where('slug', 'orphelin')->exists());
     }
 }
