@@ -1,5 +1,6 @@
 <?php
 
+use App\Quotes\Http\Controllers\QuoteController;
 use App\Showcase\Http\Controllers\CertificationController;
 use App\Showcase\Http\Controllers\HomeController;
 use App\Showcase\Http\Controllers\PortfolioController;
@@ -11,3 +12,5 @@ Route::get('/services', [ServiceController::class, 'index'])->name('services.ind
 Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->name('services.show');
 Route::get('/realisations', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/certifications', [CertificationController::class, 'index'])->name('certifications.index');
+Route::get('/devis', [QuoteController::class, 'create'])->name('quotes.create');
+Route::post('/devis', [QuoteController::class, 'store'])->middleware('throttle:5,1')->name('quotes.store');
