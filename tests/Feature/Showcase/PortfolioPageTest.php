@@ -1,0 +1,50 @@
+<?php
+
+namespace Tests\Feature\Showcase;
+
+use App\Showcase\Models\Chantier;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\TestCase;
+
+class PortfolioPageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_portfolio_lists_all_chantiers_by_default(): void
+    {
+        Chantier::factory()->count(3)->create();
+
+        $response = $this->get(route('portfolio.index'));
+
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Portfolio/Index')
+            ->has('chantiers', 3));
+    }
+
+    public function test_portfolio_filters_by_sector(): void
+    {
+        Chantier::factory()->create(['sector' => 'particulier']);
+        Chantier::factory()->create(['sector' => 'industriel']);
+
+        $response = $this->get(route('portfolio.index', ['sector' => 'particulier']));
+
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Portfolio/Index')
+            ->has('chantiers', 1));
+    }
+
+    public function test_portfolio_filters_with_no_match_returns_empty_list(): void
+    {
+        Chantier::factory()->create(['sector' => 'particulier']);
+
+        $response = $this->get(route('portfolio.index', ['sector' => 'collectivite']));
+
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Portfolio/Index')
+            ->has('chantiers', 0));
+    }
+}
