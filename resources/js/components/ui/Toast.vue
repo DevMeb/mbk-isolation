@@ -1,0 +1,28 @@
+<script setup>
+import { onMounted, onBeforeUnmount } from 'vue';
+
+const props = defineProps({
+    message: { type: String, required: true },
+    duration: { type: Number, default: 5000 },
+});
+
+const emit = defineEmits(['dismiss']);
+
+let timer;
+
+onMounted(() => {
+    timer = setTimeout(() => emit('dismiss'), props.duration);
+});
+
+onBeforeUnmount(() => clearTimeout(timer));
+</script>
+
+<template>
+    <div
+        role="status"
+        class="fixed inset-x-0 top-4 z-50 mx-auto flex w-fit items-center rounded-md bg-primary-600 px-4 py-3 text-white shadow-lg"
+    >
+        {{ message }}
+        <button type="button" class="ml-3 rounded-sm text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="Fermer" @click="emit('dismiss')"><span aria-hidden="true">×</span></button>
+    </div>
+</template>
