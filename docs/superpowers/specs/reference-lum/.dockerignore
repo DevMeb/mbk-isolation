@@ -1,0 +1,32 @@
+# VCS / CI
+.git
+.github
+.gitignore
+
+# Dépendances régénérées dans l'image
+node_modules
+vendor
+
+# Assets construits par le stage vite_builder
+public/build
+public/hot
+
+# Secrets et environnements (le .env est injecté au runtime via docker cp)
+.env
+.env.*
+!.env.example
+
+# Dev / tests / docs
+tests
+test-results
+docker-compose.yml
+*.md
+storage/pail
+
+# Caches Laravel locaux
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+.phpunit.cache
+.phpunit.result.cache

@@ -1,0 +1,59 @@
+# Production : tout tourne en conteneurs.
+# Le .env (vars Docker ${...} + vars Laravel) est fourni sur le VPS et injecté
+# dans le conteneur app via `docker cp` par deploy.sh (jamais env_file).
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: production
+    container_name: lum_app
+    restart: unless-stopped
+    volumes:
+      - lum_storage:/var/www/html/storage
+    depends_on:
+      - db
+    networks:
+      - lum
+      - sites_network
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: nginx
+    container_name: lum_web
+    restart: unless-stopped
+    expose:
+      - "80"
+    volumes:
+      - lum_storage:/var/www/html/storage
+    depends_on:
+      - app
+    networks:
+      - lum
+      - sites_network
+
+  db:
+    image: mysql:8.0
+    container_name: lum_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
+      MYSQL_DATABASE: "${DB_DATABASE}"
+      MYSQL_USER: "${DB_USERNAME}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+    volumes:
+      - lum_db_data:/var/lib/mysql
+    networks:
+      - lum
+
+volumes:
+  lum_db_data:
+  lum_storage:
+
+networks:
+  lum:
+    driver: bridge
+  sites_network:
+    external: true

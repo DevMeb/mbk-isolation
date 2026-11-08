@@ -1,0 +1,25 @@
+services:
+  proxy:
+    image: nginx:alpine
+    container_name: nginx_proxy
+    restart: always
+    ports:
+      - "80:80"     # HTTP
+      - "443:443"   # HTTPS (préparation pour le futur)
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./conf.d:/etc/nginx/conf.d
+      - ./letsencrypt:/etc/letsencrypt
+      - ./www:/var/www/certbot
+    networks:
+      - sites_network
+  certbot:
+    image: certbot/certbot:latest
+    container_name: certbot
+    volumes:
+      - ./letsencrypt:/etc/letsencrypt
+      - ./www:/var/www/certbot
+
+networks:
+  sites_network:
+    external: true
