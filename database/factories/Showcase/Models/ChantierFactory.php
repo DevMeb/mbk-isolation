@@ -13,6 +13,7 @@ class ChantierFactory extends Factory
     public function definition(): array
     {
         return [
+            'slug' => fake()->unique()->slug(),
             'title' => fake()->sentence(4),
             'service_id' => Service::factory(),
             'sector' => fake()->randomElement(['particulier', 'professionnel', 'industriel', 'collectivite']),

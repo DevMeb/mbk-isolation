@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('chantiers', function (Blueprint $table) {
             $table->id();
+            $table->string('slug')->unique();
             $table->string('title');
             $table->foreignId('service_id')->constrained('services')->cascadeOnDelete();
             $table->string('sector');

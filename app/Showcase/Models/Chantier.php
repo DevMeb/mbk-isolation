@@ -10,7 +10,7 @@ class Chantier extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'service_id', 'sector', 'description', 'cover_image'];
+    protected $fillable = ['slug', 'title', 'service_id', 'sector', 'description', 'cover_image'];
 
     public function service()
     {

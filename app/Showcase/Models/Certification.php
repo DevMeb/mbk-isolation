@@ -10,7 +10,7 @@ class Certification extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'issuing_body', 'logo', 'order'];
+    protected $fillable = ['slug', 'name', 'issuing_body', 'logo', 'order'];
 
     public function scopeOrdered(Builder $query): Builder
     {

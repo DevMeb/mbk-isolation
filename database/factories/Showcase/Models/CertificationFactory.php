@@ -12,6 +12,7 @@ class CertificationFactory extends Factory
     public function definition(): array
     {
         return [
+            'slug' => fake()->unique()->slug(),
             'name' => fake()->company(),
             'issuing_body' => fake()->company(),
             'logo' => 'images/certifications/placeholder.png',

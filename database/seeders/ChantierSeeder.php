@@ -6,12 +6,19 @@ use App\Showcase\Models\Chantier;
 use App\Showcase\Models\Service;
 use Illuminate\Database\Seeder;
 
+/**
+ * Seeder de contenu (chantiers) : source unique de vérité, il n'existe pas de back-office.
+ * Utilise updateOrCreate sur un slug stable et supprime les lignes dont le slug
+ * n'est plus listé (un changement de contenu = édition du seeder + redéploiement).
+ * À rebasculer sur firstOrCreate si un back-office venait à éditer ce contenu.
+ */
 class ChantierSeeder extends Seeder
 {
     public function run(): void
     {
         $chantiers = [
             [
+                'slug' => 'entrepot-logistique-lyon',
                 'title' => 'Isolation thermique — entrepôt logistique Lyon',
                 'service_slug' => 'calorifuge-thermique',
                 'sector' => 'industriel',
@@ -19,6 +26,7 @@ class ChantierSeeder extends Seeder
                 'cover_image' => 'images/chantiers/entrepot-lyon.jpg',
             ],
             [
+                'slug' => 'bureaux-paris-acoustique',
                 'title' => 'Traitement acoustique — immeuble de bureaux Paris',
                 'service_slug' => 'isolation-acoustique',
                 'sector' => 'professionnel',
@@ -26,6 +34,7 @@ class ChantierSeeder extends Seeder
                 'cover_image' => 'images/chantiers/bureaux-paris.jpg',
             ],
             [
+                'slug' => 'college-marseille-incendie',
                 'title' => 'Mise en conformité incendie — collège Marseille',
                 'service_slug' => 'protection-incendie',
                 'sector' => 'collectivite',
@@ -33,6 +42,7 @@ class ChantierSeeder extends Seeder
                 'cover_image' => 'images/chantiers/college-marseille.jpg',
             ],
             [
+                'slug' => 'maison-bordeaux-renovation',
                 'title' => "Rénovation d'isolation — maison individuelle Bordeaux",
                 'service_slug' => 'maintenance-renovation',
                 'sector' => 'particulier',
@@ -44,9 +54,10 @@ class ChantierSeeder extends Seeder
         foreach ($chantiers as $chantier) {
             $service = Service::query()->where('slug', $chantier['service_slug'])->firstOrFail();
 
-            Chantier::query()->firstOrCreate(
-                ['title' => $chantier['title']],
+            Chantier::query()->updateOrCreate(
+                ['slug' => $chantier['slug']],
                 [
+                    'title' => $chantier['title'],
                     'service_id' => $service->id,
                     'sector' => $chantier['sector'],
                     'description' => $chantier['description'],
@@ -54,5 +65,7 @@ class ChantierSeeder extends Seeder
                 ]
             );
         }
+
+        Chantier::query()->whereNotIn('slug', array_column($chantiers, 'slug'))->delete();
     }
 }

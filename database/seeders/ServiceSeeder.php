@@ -4,7 +4,14 @@ namespace Database\Seeders;
 
 use App\Showcase\Models\Service;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 
+/**
+ * Seeder de contenu (services) : source unique de vérité, il n'existe pas de back-office.
+ * Utilise updateOrCreate sur un slug stable et supprime les lignes dont le slug
+ * n'est plus listé (un changement de contenu = édition du seeder + redéploiement).
+ * À rebasculer sur firstOrCreate si un back-office venait à éditer ce contenu.
+ */
 class ServiceSeeder extends Seeder
 {
     public function run(): void
@@ -45,7 +52,9 @@ class ServiceSeeder extends Seeder
         ];
 
         foreach ($services as $service) {
-            Service::query()->firstOrCreate(['slug' => $service['slug']], $service);
+            Service::query()->updateOrCreate(['slug' => $service['slug']], Arr::except($service, 'slug'));
         }
+
+        Service::query()->whereNotIn('slug', array_column($services, 'slug'))->delete();
     }
 }

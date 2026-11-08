@@ -1,0 +1,56 @@
+<?php
+
+namespace Tests\Feature\Showcase;
+
+use App\Showcase\Models\Certification;
+use App\Showcase\Models\Chantier;
+use App\Showcase\Models\Service;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ContentSeedersTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_seeding_twice_does_not_create_duplicates(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame(4, Service::query()->count());
+        $this->assertSame(4, Chantier::query()->count());
+        $this->assertSame(2, Certification::query()->count());
+    }
+
+    public function test_edited_rows_are_restored_on_reseed(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        Service::query()->where('slug', 'calorifuge-thermique')->update(['title' => 'Modifié']);
+        Chantier::query()->where('slug', 'entrepot-logistique-lyon')->update(['title' => 'Modifié']);
+        Certification::query()->where('slug', 'qualibat')->update(['name' => 'Modifié']);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame('Calorifuge thermique', Service::query()->where('slug', 'calorifuge-thermique')->value('title'));
+        $this->assertNotSame('Modifié', Chantier::query()->where('slug', 'entrepot-logistique-lyon')->value('title'));
+        $this->assertSame('Qualibat', Certification::query()->where('slug', 'qualibat')->value('name'));
+    }
+
+    public function test_rows_absent_from_seeders_are_deleted_on_reseed(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        Service::factory()->create(['slug' => 'orphelin']);
+        Chantier::factory()->create(['slug' => 'orphelin']);
+        Certification::factory()->create(['slug' => 'orphelin']);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame(4, Service::query()->count());
+        $this->assertSame(4, Chantier::query()->count());
+        $this->assertSame(2, Certification::query()->count());
+        $this->assertFalse(Service::query()->where('slug', 'orphelin')->exists());
+    }
+}
