@@ -22,8 +22,12 @@ defineProps({
     </Head>
 
     <div class="flex min-h-screen flex-col bg-white">
+        <a
+            href="#contenu"
+            class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-secondary-900 focus:ring-2 focus:ring-primary-600"
+        >Aller au contenu</a>
         <Header />
-        <main class="flex-1">
+        <main id="contenu" class="flex-1">
             <slot />
         </main>
         <Footer />
