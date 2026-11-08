@@ -13,6 +13,11 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'company' => [
+                'email' => config('company.email'),
+                'phone' => config('company.phone'),
+                'area' => config('company.area'),
+            ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
             ],

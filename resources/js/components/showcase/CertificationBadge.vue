@@ -24,6 +24,6 @@ const logoFailed = ref(false);
             aria-hidden="true"
         >{{ certification.name.charAt(0) }}</div>
         <p class="font-semibold text-secondary-900">{{ certification.name }}</p>
-        <p class="text-sm text-secondary-600">{{ certification.issuing_body }}</p>
+        <p v-if="certification.issuing_body" class="text-sm text-secondary-600">{{ certification.issuing_body }}</p>
     </div>
 </template>

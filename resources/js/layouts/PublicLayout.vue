@@ -15,10 +15,10 @@ defineProps({
 <template>
     <Head>
         <title>{{ title }}</title>
-        <meta name="description" :content="description">
-        <meta property="og:title" :content="title">
-        <meta property="og:description" :content="description">
-        <meta property="og:type" content="website">
+        <meta head-key="description" name="description" :content="description">
+        <meta head-key="og:title" property="og:title" :content="title">
+        <meta head-key="og:description" property="og:description" :content="description">
+        <meta head-key="og:type" property="og:type" content="website">
     </Head>
 
     <div class="flex min-h-screen flex-col bg-white">

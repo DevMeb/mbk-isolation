@@ -11,6 +11,10 @@ class NewQuoteRequestMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
+    public int $tries = 5;
+
+    public array $backoff = [60, 300, 900];
+
     public function __construct(public array $data, public ?string $serviceTitle = null)
     {
     }

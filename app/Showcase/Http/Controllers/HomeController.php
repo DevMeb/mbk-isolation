@@ -15,7 +15,7 @@ class HomeController
         return Inertia::render('Home', [
             'services' => Service::query()->ordered()->get(['id', 'slug', 'title', 'summary', 'icon']),
             'chantiers' => Chantier::query()->latest()->take(3)->get(['id', 'title', 'cover_image']),
-            'certifications' => Certification::query()->ordered()->get(['id', 'name', 'logo']),
+            'certifications' => Certification::query()->ordered()->get(['id', 'name', 'logo', 'issuing_body']),
         ]);
     }
 }
