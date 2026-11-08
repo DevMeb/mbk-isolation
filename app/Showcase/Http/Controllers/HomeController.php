@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Showcase\Http\Controllers;
+
+use App\Showcase\Models\Certification;
+use App\Showcase\Models\Chantier;
+use App\Showcase\Models\Service;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class HomeController
+{
+    public function index(): Response
+    {
+        return Inertia::render('Home', [
+            'services' => Service::query()->ordered()->get(['id', 'slug', 'title', 'summary', 'icon']),
+            'chantiers' => Chantier::query()->latest()->take(3)->get(['id', 'title', 'cover_image']),
+            'certifications' => Certification::query()->ordered()->get(['id', 'name', 'logo']),
+        ]);
+    }
+}

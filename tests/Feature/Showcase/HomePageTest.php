@@ -1,0 +1,26 @@
+<?php
+
+namespace Tests\Feature\Showcase;
+
+use App\Showcase\Models\Service;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\TestCase;
+
+class HomePageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_home_page_renders_with_services(): void
+    {
+        Service::factory()->count(4)->create();
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('<title inertia>MBK ISOLATION — Calorifuge aéraulique</title>', false);
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Home')
+            ->has('services', 4));
+    }
+}
