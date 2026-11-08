@@ -1,6 +1,8 @@
 <script setup>
 import { useId } from 'vue';
 
+defineOptions({ inheritAttrs: false });
+
 defineProps({
     modelValue: { type: String, default: '' },
     label: { type: String, required: true },
@@ -20,6 +22,7 @@ const errorId = useId();
         <input
             :type="type"
             :value="modelValue"
+            v-bind="$attrs"
             :required="required"
             class="mt-1 block w-full rounded-md border px-3 py-2 text-secondary-900 shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-500"
             :class="error ? 'border-red-400' : 'border-secondary-300'"
