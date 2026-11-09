@@ -12,7 +12,7 @@ class ServiceModelTest extends TestCase
 
     public function test_route_key_name_is_slug(): void
     {
-        $service = new Service();
+        $service = new Service;
 
         $this->assertSame('slug', $service->getRouteKeyName());
     }

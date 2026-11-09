@@ -15,9 +15,7 @@ class NewQuoteRequestMail extends Mailable implements ShouldQueue
 
     public array $backoff = [60, 300, 900];
 
-    public function __construct(public array $data, public ?string $serviceTitle = null)
-    {
-    }
+    public function __construct(public array $data, public ?string $serviceTitle = null) {}
 
     public function build(): self
     {
