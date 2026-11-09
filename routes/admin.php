@@ -8,6 +8,8 @@ use App\Billing\Http\Controllers\DevisController;
 use App\Billing\Http\Controllers\DevisDocumentController;
 use App\Billing\Http\Controllers\DevisStatutController;
 use App\Billing\Http\Controllers\DupliquerDevisController;
+use App\Billing\Http\Controllers\FactureAcompteController;
+use App\Billing\Http\Controllers\FactureController;
 use Illuminate\Support\Facades\Route;
 
 // Chargé par App\Admin\AdminServiceProvider (groupe « web »). Pas d'inscription publique.
@@ -24,4 +26,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('devis/{devis}/dupliquer', DupliquerDevisController::class)->name('devis.dupliquer');
     Route::get('devis/{devis}/pdf', [DevisDocumentController::class, 'pdf'])->name('devis.pdf');
     Route::post('devis/{devis}/envoyer', [DevisDocumentController::class, 'envoyer'])->name('devis.envoyer');
+    Route::post('devis/{devis}/acompte', FactureAcompteController::class)->name('devis.acompte');
+    Route::get('factures', [FactureController::class, 'index'])->name('factures.index');
+    Route::get('factures/{facture}', [FactureController::class, 'show'])->name('factures.show');
+    Route::get('factures/{facture}/pdf', [FactureController::class, 'pdf'])->name('factures.pdf');
 });

@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Billing\Models;
+
+use App\Billing\RegimeTva;
+use App\Billing\TypeFacture;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * Facture, facture d'acompte ou avoir ÉMIS. Obligation légale : une fois émise, elle n'est
+ * ni modifiée ni supprimée (on corrige par un avoir). Seul le suivi évolue.
+ */
+class Facture extends Model
+{
+    public const CHAMPS_DE_SUIVI = ['envoye_le', 'paye_le', 'montant_encaisse_centimes', 'pdf_path', 'updated_at'];
+
+    protected $table = 'billing_factures';
+
+    protected $guarded = ['id'];
+
+    protected function casts(): array
+    {
+        return [
+            'type' => TypeFacture::class, 'regime_tva' => RegimeTva::class,
+            'date_emission' => 'date', 'date_prestation' => 'date', 'echeance' => 'date',
+            'envoye_le' => 'datetime', 'paye_le' => 'datetime',
+            'total_ht_centimes' => 'integer', 'total_tva_centimes' => 'integer', 'total_ttc_centimes' => 'integer',
+            'deductions_centimes' => 'integer', 'retenue_garantie_pourcentage' => 'integer', 'retenue_centimes' => 'integer',
+            'net_a_payer_centimes' => 'integer', 'montant_encaisse_centimes' => 'integer',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        static::updating(function (Facture $facture) {
+            $interdits = array_diff(array_keys($facture->getDirty()), self::CHAMPS_DE_SUIVI);
+            if ($interdits !== []) {
+                throw new \LogicException('Une facture émise ne peut pas être modifiée ('.implode(', ', $interdits).') : émettez un avoir.');
+            }
+        });
+        static::deleting(function () {
+            throw new \LogicException('Une facture émise ne peut pas être supprimée : émettez un avoir.');
+        });
+    }
+
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class);
+    }
+
+    public function devis(): BelongsTo
+    {
+        return $this->belongsTo(Devis::class);
+    }
+
+    public function origine(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'facture_origine_id');
+    }
+
+    public function avoirs(): HasMany
+    {
+        return $this->hasMany(self::class, 'facture_origine_id');
+    }
+
+    public function lignes(): HasMany
+    {
+        return $this->hasMany(FactureLigne::class)->orderBy('ordre');
+    }
+}

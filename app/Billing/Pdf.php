@@ -3,6 +3,7 @@
 namespace App\Billing;
 
 use App\Billing\Models\Devis;
+use App\Billing\Models\Facture;
 use Barryvdh\DomPDF\Facade\Pdf as DomPdf;
 
 /** Génération des documents PDF (devis, factures) à partir des gabarits resources/views/billing/pdf. */
@@ -13,6 +14,13 @@ final class Pdf
         $devis->loadMissing('client', 'lignes');
 
         return self::rendre('billing.pdf.devis', ['devis' => $devis]);
+    }
+
+    public static function facture(Facture $facture): string
+    {
+        $facture->loadMissing('client', 'lignes', 'devis', 'origine');
+
+        return self::rendre('billing.pdf.facture', ['facture' => $facture]);
     }
 
     /** @param array<string, mixed> $donnees */

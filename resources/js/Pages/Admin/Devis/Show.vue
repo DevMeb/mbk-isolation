@@ -18,6 +18,10 @@ function statut(valeur) {
     router.patch(`/admin/devis/${props.devis.id}/statut`, { statut: valeur }, { preserveScroll: true });
 }
 const envoi = useForm({ destinataire: props.devis.client.email ?? '' });
+const acompte = useForm({ montant: '' });
+function facturerAcompte() {
+    acompte.post(`/admin/devis/${props.devis.id}/acompte`);
+}
 function envoyer() {
     envoi.post(`/admin/devis/${props.devis.id}/envoyer`, { preserveScroll: true });
 }
@@ -66,6 +70,18 @@ function dupliquer() {
                 <Button size="sm" @click="statut('accepte')">Accepté</Button>
                 <Button size="sm" variant="secondary" @click="statut('refuse')">Refusé</Button>
             </div>
+
+            <form
+                v-if="devis.statut === 'accepte'"
+                class="flex flex-wrap items-end gap-3 rounded-sm border border-neutre-200 bg-white p-4"
+                novalidate
+                @submit.prevent="facturerAcompte"
+            >
+                <div class="min-w-48 flex-1">
+                    <Input v-model="acompte.montant" :label="`Acompte HT (vide = ${devis.acompte_pourcentage} % du devis)`" name="montant" inputmode="decimal" :error="acompte.errors.montant || acompte.errors.facture" />
+                </div>
+                <Button type="submit" :loading="acompte.processing">Facturer l'acompte</Button>
+            </form>
 
             <dl class="grid gap-4 rounded-sm border border-neutre-200 bg-white p-4 sm:grid-cols-2">
                 <div>

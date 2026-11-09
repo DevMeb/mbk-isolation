@@ -1,0 +1,56 @@
+<script setup>
+import { Link } from '@inertiajs/vue3';
+import AdminLayout from '@/layouts/AdminLayout.vue';
+import { euros } from '@/utils/montants';
+
+defineProps({
+    facture: { type: Object, required: true },
+});
+
+const date = (iso) => new Date(iso).toLocaleDateString('fr-FR');
+const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+</script>
+
+<template>
+    <AdminLayout :title="`${facture.type_libelle} ${facture.numero}`">
+        <template #actions>
+            <a
+                :href="`/admin/factures/${facture.id}/pdf`"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center justify-center rounded-sm border border-marine-900 px-4 py-2.5 font-semibold text-marine-900 transition-colors duration-150 hover:bg-marine-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
+            >PDF</a>
+        </template>
+
+        <div class="space-y-6">
+            <p class="text-sm text-neutre-600">
+                Émise le {{ date(facture.date_emission) }} · échéance {{ date(facture.echeance) }} · {{ facture.client }}
+                <template v-if="facture.devis"> · devis <Link :href="`/admin/devis/${facture.devis.id}`" class="font-semibold text-accent-700 underline">{{ facture.devis.numero }}</Link></template>
+                <template v-if="facture.origine"> · avoir sur <Link :href="`/admin/factures/${facture.origine.id}`" class="font-semibold text-accent-700 underline">{{ facture.origine.numero }}</Link></template>
+            </p>
+
+            <ul class="space-y-3">
+                <li v-for="l in facture.lignes" :key="l.id" class="rounded-sm border border-l-4 border-neutre-200 border-l-accent-500 bg-white p-4 text-sm">
+                    <strong class="block">{{ l.designation }}</strong>
+                    <span v-if="l.description" class="mt-1 block text-neutre-600">{{ l.description }}</span>
+                    <span class="mt-2 flex justify-between">
+                        <span>{{ quantite(l.quantite) }} {{ l.unite }} × {{ euros(l.prix_unitaire_centimes) }}</span>
+                        <strong>{{ euros(l.total_ht_centimes) }} HT</strong>
+                    </span>
+                </li>
+            </ul>
+
+            <dl class="ml-auto max-w-sm space-y-1 text-sm">
+                <div class="flex justify-between"><dt>Total HT</dt><dd class="font-semibold">{{ euros(facture.total_ht_centimes) }}</dd></div>
+                <div class="flex justify-between"><dt>{{ facture.regime_tva_libelle }}</dt><dd>{{ facture.mention_tva ? '—' : euros(facture.total_tva_centimes) }}</dd></div>
+                <div v-if="!facture.mention_tva" class="flex justify-between"><dt>Total TTC</dt><dd>{{ euros(facture.total_ttc_centimes) }}</dd></div>
+                <div v-if="facture.deductions_centimes" class="flex justify-between"><dt>Acomptes déjà facturés</dt><dd>− {{ euros(facture.deductions_centimes) }}</dd></div>
+                <div v-if="facture.retenue_centimes" class="flex justify-between"><dt>Retenue de garantie</dt><dd>− {{ euros(facture.retenue_centimes) }}</dd></div>
+                <div class="flex justify-between bg-marine-900 px-2 py-1 text-white"><dt>{{ facture.type === 'avoir' ? "Montant de l'avoir" : 'Net à payer' }}</dt><dd class="font-semibold">{{ euros(facture.net_a_payer_centimes) }}</dd></div>
+                <p v-if="facture.mention_tva" class="pt-2 text-xs text-neutre-600">{{ facture.mention_tva }}</p>
+            </dl>
+
+            <p class="text-xs text-neutre-600">Une facture émise ne se modifie pas : pour la corriger, émettez un avoir.</p>
+        </div>
+    </AdminLayout>
+</template>
