@@ -62,7 +62,7 @@ for (const [size, viewport] of Object.entries(sizes)) {
   await page.fill('input[name="email"]', 'demo@mbk.test');
   await page.fill('input[name="password"]', 'Demo-captures-42');
   await Promise.all([page.waitForURL('**/admin'), page.click('button[type="submit"]')]);
-  for (const [name, url] of [['admin-devis', '/admin/devis'], ['admin-devis-nouveau', '/admin/devis/create'], ['admin-devis-detail', '/admin/devis/1'], ['admin-clients', '/admin/clients'], ['admin-catalogue', '/admin/catalogue'], ['admin-facture-detail', '/admin/factures/1']]) {
+  for (const [name, url] of [['admin-tableau-de-bord', '/admin'], ['admin-factures', '/admin/factures'], ['admin-devis', '/admin/devis'], ['admin-devis-nouveau', '/admin/devis/create'], ['admin-devis-detail', '/admin/devis/1'], ['admin-clients', '/admin/clients'], ['admin-catalogue', '/admin/catalogue'], ['admin-facture-detail', '/admin/factures/1']]) {
     await page.goto(base + url, { waitUntil: 'networkidle' });
     if (name === 'admin-devis-nouveau') {
       await page.getByRole('button', { name: 'Calorifuge laine de verre 25 mm' }).click();

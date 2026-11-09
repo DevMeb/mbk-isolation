@@ -1,6 +1,7 @@
 <script setup>
 import { Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import StatutBadge from '@/components/admin/StatutBadge.vue';
 import Button from '@/components/ui/Button.vue';
 import Input from '@/components/ui/Input.vue';
 import { euros } from '@/utils/montants';
@@ -10,6 +11,22 @@ const props = defineProps({
 });
 
 const avoir = useForm({ montant: '', motif: '' });
+const envoi = useForm({ destinataire: props.facture.client_email ?? '' });
+function envoyer() {
+    envoi.post(`/admin/factures/${props.facture.id}/envoyer`, { preserveScroll: true });
+}
+const enEuros = (c) => (c / 100).toFixed(2).replace('.', ',');
+const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
+const paiement = useForm({
+    montant: enEuros(props.facture.reste_a_encaisser_centimes || props.facture.retenue_a_encaisser_centimes),
+    date: aujourdhui(),
+});
+function encaisser() {
+    paiement.post(`/admin/factures/${props.facture.id}/paiement`, {
+        preserveScroll: true,
+        onSuccess: () => paiement.defaults({ montant: enEuros(props.facture.reste_a_encaisser_centimes || props.facture.retenue_a_encaisser_centimes), date: aujourdhui() }).reset(),
+    });
+}
 function emettreAvoir() {
     avoir.post(`/admin/factures/${props.facture.id}/avoir`);
 }
@@ -30,11 +47,42 @@ const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigit
         </template>
 
         <div class="space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+                <StatutBadge :statut="facture.statut" :libelle="facture.statut_libelle" />
+                <span v-if="facture.montant_encaisse_centimes" class="text-sm text-neutre-600">Encaissé : {{ euros(facture.montant_encaisse_centimes) }}<template v-if="facture.paye_le">, soldée le {{ date(facture.paye_le) }}</template></span>
+            </div>
+
             <p class="text-sm text-neutre-600">
                 Émise le {{ date(facture.date_emission) }} · échéance {{ date(facture.echeance) }} · {{ facture.client }}
                 <template v-if="facture.devis"> · devis <Link :href="`/admin/devis/${facture.devis.id}`" class="font-semibold text-accent-700 underline">{{ facture.devis.numero }}</Link></template>
                 <template v-if="facture.origine"> · avoir sur <Link :href="`/admin/factures/${facture.origine.id}`" class="font-semibold text-accent-700 underline">{{ facture.origine.numero }}</Link></template>
             </p>
+
+            <form class="flex flex-wrap items-end gap-3 rounded-sm border border-neutre-200 bg-white p-4" novalidate @submit.prevent="envoyer">
+                <div class="min-w-64 flex-1">
+                    <Input v-model="envoi.destinataire" :label="facture.type === 'avoir' ? 'Envoyer l\'avoir à' : 'Envoyer la facture à'" type="email" name="destinataire" required :error="envoi.errors.destinataire" />
+                </div>
+                <Button type="submit" :loading="envoi.processing">{{ facture.envoye_le ? 'Renvoyer' : 'Envoyer' }}</Button>
+                <p v-if="facture.envoye_le" class="w-full text-sm text-neutre-600">Envoyée le {{ new Date(facture.envoye_le).toLocaleString('fr-FR') }}. Une copie part à l'adresse de MBK.</p>
+            </form>
+
+            <form
+                v-if="facture.reste_a_encaisser_centimes > 0 || facture.retenue_a_encaisser_centimes > 0"
+                class="space-y-3 rounded-sm border border-neutre-200 bg-white p-4"
+                novalidate
+                @submit.prevent="encaisser"
+            >
+                <h2 class="font-semibold">Enregistrer un encaissement</h2>
+                <p class="text-sm text-neutre-600">
+                    Reste à encaisser : {{ euros(facture.reste_a_encaisser_centimes) }}<template v-if="facture.retenue_a_encaisser_centimes">, plus {{ euros(facture.retenue_a_encaisser_centimes) }} de retenue de garantie</template>.
+                </p>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <Input v-model="paiement.montant" label="Montant encaissé" name="montant" inputmode="decimal" required :error="paiement.errors.montant" />
+                    <Input v-model="paiement.date" label="Date d'encaissement" type="date" name="date" required :error="paiement.errors.date" />
+                </div>
+                <Button type="submit" :loading="paiement.processing">Enregistrer</Button>
+            </form>
+
 
             <ul class="space-y-3">
                 <li v-for="l in facture.lignes" :key="l.id" class="rounded-sm border border-l-4 border-neutre-200 border-l-accent-500 bg-white p-4 text-sm">

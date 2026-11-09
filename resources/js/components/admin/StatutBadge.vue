@@ -15,6 +15,7 @@ const couleurs = {
     refuse: 'bg-red-50 text-red-800',
     en_retard: 'bg-red-50 text-red-800',
     expire: 'bg-neutre-100 text-neutre-600',
+    annulee: 'bg-neutre-100 text-neutre-600',
 };
 </script>
 

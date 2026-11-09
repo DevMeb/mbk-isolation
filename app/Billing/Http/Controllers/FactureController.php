@@ -2,9 +2,12 @@
 
 namespace App\Billing\Http\Controllers;
 
+use App\Billing\Models\Client;
 use App\Billing\Models\Facture;
 use App\Billing\Pdf;
+use App\Billing\StatutFacture;
 use App\Billing\TypeFacture;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -12,17 +15,27 @@ use Inertia\Response;
 
 class FactureController
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $statut = StatutFacture::tryFrom((string) $request->query('statut'));
+        $client = $request->integer('client') ?: null;
+
+        $factures = Facture::query()->with('client:id,nom', 'avoirs')
+            ->when($client, fn ($q) => $q->where('client_id', $client))
+            ->latest('date_emission')->latest('id')->get()
+            ->when($statut, fn ($liste) => $liste->filter(fn (Facture $f) => $f->statut() === $statut));
+
         return Inertia::render('Admin/Factures/Index', [
-            'factures' => Facture::query()->with('client:id,nom')->latest('date_emission')->latest('id')->get()
-                ->map(fn (Facture $f) => self::resume($f)),
+            'factures' => $factures->values()->map(fn (Facture $f) => self::resume($f)),
+            'filtres' => ['statut' => $statut?->value, 'client' => $client],
+            'statuts' => collect(StatutFacture::cases())->map(fn (StatutFacture $s) => ['valeur' => $s->value, 'libelle' => $s->libelle()]),
+            'clients' => Client::query()->whereHas('factures')->orderBy('nom')->get(['id', 'nom']),
         ]);
     }
 
     public function show(Facture $facture): Response
     {
-        $facture->load('client', 'lignes', 'devis:id,numero', 'origine:id,numero', 'avoirs:id,numero,facture_origine_id,net_a_payer_centimes');
+        $facture->load('client', 'lignes', 'devis:id,numero', 'origine:id,numero', 'avoirs');
 
         return Inertia::render('Admin/Factures/Show', [
             'facture' => [
@@ -63,6 +76,8 @@ class FactureController
             'total_ht_centimes' => $f->total_ht_centimes, 'net_a_payer_centimes' => $f->net_a_payer_centimes,
             'montant_encaisse_centimes' => $f->montant_encaisse_centimes,
             'envoye_le' => $f->envoye_le?->toDateTimeString(), 'paye_le' => $f->paye_le?->toDateTimeString(),
+            'statut' => $f->statut()->value, 'statut_libelle' => $f->statut()->libelle(),
+            'reste_a_encaisser_centimes' => $f->resteAEncaisserCentimes(), 'retenue_a_encaisser_centimes' => $f->retenueAEncaisserCentimes(),
         ];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Billing\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Client facturé (professionnel). `sous_traitance` : donneur d'ordre en sous-traitance,
@@ -17,5 +18,10 @@ class Client extends Model
     protected function casts(): array
     {
         return ['sous_traitance' => 'boolean'];
+    }
+
+    public function factures(): HasMany
+    {
+        return $this->hasMany(Facture::class);
     }
 }

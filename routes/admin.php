@@ -12,6 +12,7 @@ use App\Billing\Http\Controllers\DupliquerDevisController;
 use App\Billing\Http\Controllers\FactureAcompteController;
 use App\Billing\Http\Controllers\FactureController;
 use App\Billing\Http\Controllers\FactureFinaleController;
+use App\Billing\Http\Controllers\FactureSuiviController;
 use Illuminate\Support\Facades\Route;
 
 // Chargé par App\Admin\AdminServiceProvider (groupe « web »). Pas d'inscription publique.
@@ -34,4 +35,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('factures/{facture}', [FactureController::class, 'show'])->name('factures.show');
     Route::get('factures/{facture}/pdf', [FactureController::class, 'pdf'])->name('factures.pdf');
     Route::post('factures/{facture}/avoir', AvoirController::class)->name('factures.avoir');
+    Route::post('factures/{facture}/envoyer', [FactureSuiviController::class, 'envoyer'])->name('factures.envoyer');
+    Route::post('factures/{facture}/paiement', [FactureSuiviController::class, 'paiement'])->name('factures.paiement');
 });
