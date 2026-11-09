@@ -64,7 +64,9 @@ check "deploy.sh (1) code de sortie" "$rc" 0
 check "mbk_queue en marche" "$(docker inspect -f '{{.State.Running}}' mbk_queue 2>/dev/null)" true
 check "GET /" "$(http http://mbk_web/)" 200
 check "GET /services" "$(http http://mbk_web/services)" 200
-if $CURL -s http://mbk_web/ | grep -q "MBK ISOLATION"; then pass "accueil contient MBK ISOLATION"; else fail "accueil sans MBK ISOLATION"; fi
+# lecture complète avant grep : `grep -q` fermerait le tube en cours de transfert (pipefail → faux échec)
+home_html=$($CURL -s http://mbk_web/)
+if grep -q "MBK ISOLATION" <<<"$home_html"; then pass "accueil contient MBK ISOLATION"; else fail "accueil sans MBK ISOLATION"; fi
 
 echo "== 2. Contenu seedé"
 check "services" "$(count services)" 4
