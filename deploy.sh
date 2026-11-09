@@ -38,7 +38,11 @@ if [ "$SKIP_GIT_PULL" != "1" ]; then
 fi
 $COMPOSE build
 
-# 2. Containers créés sans démarrer, .env injecté, puis démarrage
+# 2. Containers créés sans démarrer, .env injecté, puis démarrage.
+# `app` d'abord et seul : au premier montage du volume storage (vide), Docker y
+# recopie le contenu de l'image ; app et queue créés en même temps se
+# télescopent ("failed to mkdir … file exists").
+$COMPOSE up -d --no-start app
 $COMPOSE up -d --no-start
 inject_env "$APP_CONTAINER"
 inject_env "$QUEUE_CONTAINER"
