@@ -1,10 +1,22 @@
 <script setup>
 // Grand bandeau de l'accueil (le header se pose par-dessus en transparent).
+// Photo d'illustration : Mykyta Martynenko / Unsplash (licence Unsplash), sous un voile marine
+// d'au moins 75 % pour garder le texte lisible (contrastes mesurés, voir HomeHeroImageTest).
 import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
     <section class="coupe-diagonale relative overflow-hidden bg-marine-900 text-white md:min-h-[70vh]">
+        <img
+            src="/images/accueil/bandeau-1280.webp"
+            srcset="/images/accueil/bandeau-1280.webp 1280w, /images/accueil/bandeau-2400.webp 2400w"
+            sizes="100vw"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 size-full object-cover"
+        >
+        <div aria-hidden="true" data-fond class="absolute inset-0 bg-linear-to-r from-marine-950/90 via-marine-950/80 to-marine-950/75"></div>
         <span
             aria-hidden="true"
             class="pointer-events-none absolute -right-10 top-20 h-4 w-40 -skew-x-[35deg] bg-accent-500 sm:-right-16 sm:top-20 sm:h-7 sm:w-96 md:top-24 lg:top-36"

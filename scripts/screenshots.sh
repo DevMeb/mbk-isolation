@@ -54,6 +54,7 @@ for (const [size, viewport] of Object.entries(sizes)) {
   await page.close();
 }
 // Contrôle géométrique : aucun élément décoratif (flèches, aria-hidden) ne doit chevaucher le h1
+// (les calques de fond, marqués data-fond, sont derrière le texte par construction)
 let overlaps = 0;
 for (const width of [320, 390, 640, 768, 1024, 1280]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -65,7 +66,7 @@ for (const width of [320, 390, 640, 768, 1024, 1280]) {
       if (!h1) return null;
       const r = document.createRange(); r.selectNodeContents(h1);
       const lines = [...r.getClientRects()];
-      const decos = [...document.querySelectorAll('section [aria-hidden="true"]')].filter((e) => e.offsetParent !== null || getComputedStyle(e).display !== 'none');
+      const decos = [...document.querySelectorAll('section [aria-hidden="true"]:not([data-fond])')].filter((e) => e.offsetParent !== null || getComputedStyle(e).display !== 'none');
       for (const d of decos) {
         const b = d.getBoundingClientRect();
         if (b.width === 0 || getComputedStyle(d).display === 'none') continue;
