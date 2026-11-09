@@ -1,0 +1,85 @@
+# Production MBK ISOLATION (modèle : site lum).
+# Le .env du dossier projet fournit les variables ${...} ci-dessous ; deploy.sh
+# l'injecte ensuite dans mbk_app et mbk_queue par `docker cp` (jamais env_file).
+# Seul `web` est sur sites_network (joint par le reverse proxy) : app, queue et
+# db restent sur le réseau interne `mbk`.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: production
+    container_name: mbk_app
+    restart: unless-stopped
+    volumes:
+      - mbk_storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - mbk
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: nginx
+    container_name: mbk_web
+    restart: unless-stopped
+    expose:
+      - "80"
+    volumes:
+      - mbk_storage:/var/www/html/storage
+    depends_on:
+      - app
+    networks:
+      - mbk
+      - sites_network
+
+  queue:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: production
+    container_name: mbk_queue
+    restart: unless-stopped
+    # www-data : les fichiers écrits dans storage restent lisibles par PHP-FPM
+    user: www-data
+    command: ["php", "artisan", "queue:work", "--tries=5", "--backoff=60", "--max-time=3600"]
+    volumes:
+      - mbk_storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - mbk
+
+  db:
+    image: mysql:8.4.13
+    container_name: mbk_db
+    restart: unless-stopped
+    environment:
+      # MYSQL_ROOT_PASSWORD est aussi lu par la sauvegarde nocturne du VPS
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
+      MYSQL_DATABASE: "${DB_DATABASE}"
+      MYSQL_USER: "${DB_USERNAME}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+    volumes:
+      - mbk_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - mbk
+
+volumes:
+  mbk_db_data:
+  mbk_storage:
+
+networks:
+  mbk:
+    driver: bridge
+  sites_network:
+    external: true
