@@ -38,6 +38,16 @@ if [ "$SKIP_GIT_PULL" != "1" ]; then
 fi
 $COMPOSE build
 
+# 1b. Contrôle des comptes de l'espace de gestion AVANT la mise en ligne : la nouvelle image
+# vérifie le .env sans toucher aux containers en service.
+check_config() {
+    $COMPOSE run --rm --no-deps -T -v "$APP_DIR/.env:/var/www/html/.env:ro" app php artisan "$@"
+}
+if ! check_config admin:check; then
+    echo "Erreur : comptes de gestion invalides (variables ADMIN_* / ADMIN2_* du .env). Rien n'a été mis en ligne." >&2
+    exit 1
+fi
+
 # 2. Containers créés sans démarrer, .env injecté, puis démarrage.
 # `app` d'abord et seul : au premier montage du volume storage (vide), Docker y
 # recopie le contenu de l'image ; app et queue créés en même temps se

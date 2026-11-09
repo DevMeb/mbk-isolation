@@ -46,6 +46,8 @@ sed -e "s|^APP_URL=.*|APP_URL=http://mbk_web|" \
     -e "s|^SESSION_SECURE_COOKIE=.*|SESSION_SECURE_COOKIE=false|" \
     -e "s|^DB_PASSWORD=.*|DB_PASSWORD=$(head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9)|" \
     -e "s|^DB_ROOT_PASSWORD=.*|DB_ROOT_PASSWORD=$ROOT_PW|" \
+    -e "s|^ADMIN_EMAIL=.*|ADMIN_EMAIL=gerant@example.com|" \
+    -e "s|^ADMIN_PASSWORD=.*|ADMIN_PASSWORD=Smoke-test-gerant-42|" \
     .env.production.example > .env
 chmod 600 .env
 
