@@ -26,6 +26,6 @@ class SeoMetaTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->where('company.email', 'contact@example.com')
                 ->where('company.phone', '0102030405')
-                ->where('company.area', 'Intervention en Île-de-France'));
+                ->where('company.area', "Basés en Île-de-France, intervention dans toute l'Europe"));
     }
 }

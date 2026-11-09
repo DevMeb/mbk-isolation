@@ -12,7 +12,7 @@ defineProps({
     title: { type: String, default: 'MBK ISOLATION — Calorifuge aéraulique' },
     description: {
         type: String,
-        default: "MBK ISOLATION réalise l'isolation thermique, acoustique et la protection incendie de vos réseaux aérauliques, à Paris et en Île-de-France.",
+        default: "MBK ISOLATION réalise l'isolation thermique, acoustique et la protection incendie de vos réseaux aérauliques. Basés en Île-de-France, nous intervenons dans toute l'Europe.",
     },
 });
 </script>

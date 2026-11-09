@@ -42,7 +42,7 @@ const serviceOptions = computed(() =>
     <PublicLayout title="Demande de devis — MBK ISOLATION">
         <Toast v-if="showToast && successMessage" :key="toastKey" :message="successMessage" @dismiss="showToast = false" />
 
-        <PageBanner title="Demander un devis" intro="Décrivez votre projet, nous vous recontactons rapidement." />
+        <PageBanner title="Demander un devis" intro="Décrivez votre projet : nous vous répondons sous 48 h." />
         <section class="mx-auto max-w-2xl px-4 py-16">
             <form class="space-y-6" @submit.prevent="submit">
                 <UiInput v-model="form.name" name="name" autocomplete="name" label="Nom complet" :error="form.errors.name" required />

@@ -26,11 +26,14 @@ return [
         [
             'icone' => 'fire',
             'titre' => 'Une installation plus sûre',
-            'texte' => 'Les habillages coupe-feu limitent la propagation du feu et des fumées par les conduits.',
+            'texte' => "L'habillage de protection incendie des gaines contribue à limiter la propagation du feu par les conduits.",
         ],
     ],
 
-    // Matériaux réellement posés par MBK : liste vide = section masquée.
-    // À remplir avec les réponses au questionnaire (ex. ['nom' => 'Laine de roche', 'usage' => '…']).
-    'materiaux' => [],
+    // Matériaux réellement posés par MBK (réponses du questionnaire, 09/11/2026).
+    'materiaux' => [
+        ['nom' => 'Laine de verre', 'usage' => 'Notre spécialité pour le calorifuge des gaines de ventilation.'],
+        ['nom' => 'Finition aluminium', 'usage' => "Protège l'isolant et donne un rendu propre et durable."],
+        ['nom' => 'Autres isolants', 'usage' => 'Selon les contraintes du réseau, nous posons tous types d\'isolants.'],
+    ],
 ];

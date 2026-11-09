@@ -29,7 +29,7 @@ const departements = ['Paris (75)', 'Seine-et-Marne (77)', 'Yvelines (78)', 'Ess
             <div>
                 <Logo variant="light" size="md" />
                 <p class="mt-4 max-w-xs leading-relaxed">
-                    Calorifuge, isolation acoustique et protection incendie des réseaux aérauliques, à Paris et en Île-de-France.
+                    Calorifuge, isolation acoustique et protection incendie des gaines de ventilation, en direct ou en sous-traitance pour les entreprises de génie climatique.
                 </p>
                 <Link
                     href="/devis"
@@ -54,16 +54,17 @@ const departements = ['Paris (75)', 'Seine-et-Marne (77)', 'Yvelines (78)', 'Ess
                 <ul class="mt-4 space-y-2">
                     <li v-if="company.email"><a :href="`mailto:${company.email}`" :class="linkClass">{{ company.email }}</a></li>
                     <li v-if="company.phone"><a :href="phoneHref" :class="linkClass">{{ company.phone }}</a></li>
-                    <li v-if="company.area">{{ company.area }}</li>
+                    <li>Réponse aux demandes de devis sous 48 h</li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="font-semibold text-white">Zone d'intervention</h2>
+                <h2 class="font-semibold text-white">Basés en Île-de-France</h2>
                 <div class="mt-4 max-w-xs">
                     <IleDeFranceMap />
                 </div>
                 <p class="mt-3 text-xs leading-relaxed text-marine-200">{{ departements.join(' · ') }}</p>
+                <p class="mt-2 text-xs font-semibold text-white">Interventions dans toute l'Europe.</p>
             </div>
         </div>
         <div class="border-t border-marine-800">

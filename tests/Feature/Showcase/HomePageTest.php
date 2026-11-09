@@ -32,13 +32,14 @@ class HomePageTest extends TestCase
             ->where('services.0.image', 'images/services/calorifuge-thermique'));
     }
 
-    public function test_home_presents_benefits_and_hides_materials_until_confirmed(): void
+    public function test_home_presents_benefits_and_confirmed_materials(): void
     {
         $this->get(route('home'))->assertInertia(fn ($page) => $page
             ->has('gains', 4)
             ->where('gains.0.titre', 'Moins de pertes d\'énergie')
             ->has('gains.0.texte')
             ->has('gains.0.icone')
-            ->has('materiaux', 0));
+            ->has('materiaux', 3)
+            ->where('materiaux.0.nom', 'Laine de verre'));
     }
 }

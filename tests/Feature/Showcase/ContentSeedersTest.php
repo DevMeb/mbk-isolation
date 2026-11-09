@@ -74,4 +74,14 @@ class ContentSeedersTest extends TestCase
         $this->assertFalse(Chantier::query()->where('slug', 'orphelin')->exists());
         $this->assertFalse(Certification::query()->where('slug', 'orphelin')->exists());
     }
+
+    public function test_fire_protection_makes_no_unproven_compliance_claim(): void
+    {
+        // Aucun procès-verbal de résistance au feu identifié : pas de promesse de conformité
+        $this->seed(DatabaseSeeder::class);
+        $service = Service::query()->where('slug', 'protection-incendie')->first();
+
+        $this->assertStringNotContainsString('normes en vigueur', $service->summary.$service->description);
+        $this->assertStringNotContainsString('certifi', $service->summary.$service->description);
+    }
 }

@@ -30,17 +30,18 @@ import { Link } from '@inertiajs/vue3';
                 L'isolation de vos réseaux aérauliques en Île-de-France
             </h1>
             <p class="mt-6 max-w-2xl text-lg text-marine-200">
-                MBK ISOLATION réalise le calorifuge thermique, l'isolation acoustique et la
-                protection incendie de vos gaines de ventilation, pour les professionnels,
-                industriels, collectivités et particuliers.
+                Calorifuge, isolation acoustique et protection incendie des gaines de ventilation,
+                pour l'industrie, les entrepôts, les écoles et les hôpitaux. En direct ou en sous-traitance
+                pour les entreprises de génie climatique. Basés en Île-de-France, nous intervenons dans toute l'Europe.
             </p>
-            <div class="mt-10">
+            <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link
                     href="/devis"
                     class="inline-block rounded-sm bg-accent-600 px-7 py-3.5 text-lg font-semibold text-white transition-colors duration-150 hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-marine-900"
                 >
                     Demander un devis
                 </Link>
+                <p class="font-semibold text-white">Réponse sous 48 h</p>
             </div>
         </div>
     </section>
