@@ -15,7 +15,7 @@ FROM php:8.4.27-fpm-alpine AS base
 RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.27", ">=") ? 0 : 1);'
 RUN apk add --no-cache git curl zip unzip libpng-dev libjpeg-turbo-dev freetype-dev icu-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo pdo_mysql bcmath opcache gd intl
+    && docker-php-ext-install pdo pdo_mysql bcmath opcache gd intl pcntl
 COPY --from=composer:2.11.1 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 

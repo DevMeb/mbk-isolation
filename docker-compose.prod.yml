@@ -45,7 +45,9 @@ services:
     restart: unless-stopped
     # www-data : les fichiers écrits dans storage restent lisibles par PHP-FPM
     user: www-data
-    command: ["php", "artisan", "queue:work", "--tries=5", "--backoff=60", "--max-time=3600"]
+    command: ["php", "artisan", "queue:work", "--tries=5", "--backoff=60", "--timeout=60", "--max-time=3600"]
+    # Laisse le temps au job en cours (envoi SMTP) de se terminer avant SIGKILL
+    stop_grace_period: 30s
     volumes:
       - mbk_storage:/var/www/html/storage
     depends_on:

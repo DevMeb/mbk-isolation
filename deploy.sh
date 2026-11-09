@@ -14,6 +14,13 @@ SKIP_GIT_PULL="${SKIP_GIT_PULL:-0}"
 CURL="${CURL:-curl}"
 WWW_DATA_UID=82   # www-data dans php:8.4.27-fpm-alpine
 
+# Un seul déploiement à la fois (CD et lancement manuel)
+exec 9>/tmp/mbk-deploy.lock
+if ! flock -n 9; then
+    echo "Erreur : un déploiement est déjà en cours." >&2
+    exit 1
+fi
+
 cd "$APP_DIR"
 
 artisan() { $COMPOSE exec -T app php artisan "$@"; }
@@ -81,8 +88,10 @@ artisan view:cache
 $COMPOSE exec -T app chown -R www-data:www-data storage bootstrap/cache
 
 # 11. Worker : relance avec le nouveau code et le nouveau .env
-$COMPOSE restart queue
+# (queue:restart avant le restart, sinon le worker neuf s'arrêterait une fois de plus)
 artisan queue:restart
+QUEUE_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+$COMPOSE restart queue
 
 # 12. Contrôle de santé (site + worker)
 resolve_args=()
@@ -102,8 +111,16 @@ if [ "$code" != "200" ]; then
     echo "Erreur : $HEALTH_URL répond '$code' au lieu de 200." >&2
     exit 1
 fi
-if [ "$(docker inspect -f '{{.State.Running}}' "$QUEUE_CONTAINER")" != "true" ]; then
-    echo "Erreur : le worker $QUEUE_CONTAINER ne tourne pas (emails de devis bloqués)." >&2
+# Le worker doit tourner, rester stable ET ne pas journaliser d'erreur : un worker
+# mal configuré (base, file, SMTP) reste souvent "running" en réessayant sans fin.
+restarts_before=$(docker inspect -f '{{.RestartCount}}' "$QUEUE_CONTAINER")
+sleep 10
+worker_errors=$(docker logs --since "$QUEUE_STARTED_AT" "$QUEUE_CONTAINER" 2>&1 | grep -c -E "\.(ERROR|CRITICAL|ALERT|EMERGENCY):|Exception" || true)
+if [ "$(docker inspect -f '{{.State.Running}}' "$QUEUE_CONTAINER")" != "true" ] \
+    || [ "$(docker inspect -f '{{.RestartCount}}' "$QUEUE_CONTAINER")" != "$restarts_before" ] \
+    || [ "$worker_errors" != "0" ]; then
+    echo "Erreur : le worker $QUEUE_CONTAINER est arrêté, redémarre en boucle ou journalise des erreurs (emails de devis bloqués)." >&2
+    docker logs --tail 20 "$QUEUE_CONTAINER" >&2 || true
     exit 1
 fi
 

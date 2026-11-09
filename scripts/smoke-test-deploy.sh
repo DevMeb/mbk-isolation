@@ -104,6 +104,11 @@ echo "== 5. Isolation réseau"
 $CURL -s -o /dev/null --max-time 5 http://mbk_app:9000/ >/dev/null 2>&1; rc=$?
 if [ "$rc" != 0 ]; then pass "mbk_app injoignable depuis sites_network (curl rc=$rc)"; else fail "mbk_app joignable depuis sites_network"; fi
 
+echo "== 6. Worker en échec permanent : le déploiement doit échouer"
+sed -i "s|^QUEUE_CONNECTION=.*|QUEUE_CONNECTION=redis|" .env
+run_deploy "$LOG_DIR/deploy3.log"; rc=$?
+if [ "$rc" != 0 ] && grep -q "worker" "$LOG_DIR/deploy3.log"; then pass "deploy.sh échoue sur worker en boucle (rc=$rc)"; else fail "worker en boucle non détecté (rc=$rc)"; tail -5 "$LOG_DIR/deploy3.log"; fi
+
 rm -rf "$LOG_DIR"
 echo "== Résultat : $FAILS échec(s)"
 exit "$FAILS"

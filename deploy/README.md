@@ -60,9 +60,15 @@ cp /var/www/mbk-isolation/deploy/proxy/mbkisolation.com.conf /var/www/proxy/conf
 docker exec nginx_proxy nginx -t && docker exec nginx_proxy nginx -s reload
 ```
 
-Si `nginx -t` échoue, **ne pas recharger** : le proxy continue de servir les autres sites avec l'ancienne configuration. Le renouvellement est ensuite assuré par la cron existante (`/usr/local/bin/renew-certbot.sh`, 3 h).
+**Si `nginx -t` échoue : ne pas recharger, et retirer le fichier immédiatement**, sinon le proxy partagé refusera de redémarrer (cron des certificats à 3 h, reboot) et **tous les sites tomberont** :
 
-Tant que l'étape 4 n'est pas faite, `https://mbkisolation.com` renvoie une erreur 502 (le container `mbk_web` n'existe pas encore) : c'est normal.
+```bash
+rm /var/www/proxy/conf.d/mbkisolation.com.conf && docker exec nginx_proxy nginx -t
+```
+
+Le renouvellement du certificat est ensuite assuré par la cron existante (`/usr/local/bin/renew-certbot.sh`, 3 h).
+
+Tant que l'étape 4 n'est pas faite, `https://mbkisolation.com` renvoie une erreur 502 (le container `mbk_web` n'existe pas encore) : c'est normal, et sans effet sur les autres sites (le proxy résout `mbk_web` à chaque requête, pas au démarrage).
 
 ## 4. Premier déploiement
 

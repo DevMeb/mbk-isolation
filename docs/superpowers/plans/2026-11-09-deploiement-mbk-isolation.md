@@ -83,7 +83,7 @@
   - `app` : build target `production`, volume `mbk_storage:/var/www/html/storage`, réseau `mbk`.
   - `web` : build target `nginx`, `expose: ["80"]`, volume `mbk_storage`, réseaux `mbk` + `sites_network`.
   - `db` : `image: mysql:8.4.13`, `MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"`, `MYSQL_DATABASE: "${DB_DATABASE}"`, `MYSQL_USER: "${DB_USERNAME}"`, `MYSQL_PASSWORD: "${DB_PASSWORD}"`, volume `mbk_db_data:/var/lib/mysql`, réseau `mbk`, healthcheck `mysqladmin ping -h 127.0.0.1`.
-  - `queue` : même `build` que `app` (target `production`), `user: www-data` (les fichiers qu'il écrit dans `storage` restent lisibles par PHP-FPM), `command: php artisan queue:work --tries=5 --backoff=60 --max-time=3600`, volume `mbk_storage`, réseau `mbk`, `depends_on: db (service_healthy)`.
+  - `queue` : même `build` que `app` (target `production`), `user: www-data` (les fichiers qu'il écrit dans `storage` restent lisibles par PHP-FPM), `command: php artisan queue:work --tries=5 --backoff=60 --timeout=60 --max-time=3600`, volume `mbk_storage`, réseau `mbk`, `depends_on: db (service_healthy)`.
   - Réseaux : `mbk` (bridge), `sites_network` (`external: true`). Volumes : `mbk_db_data`, `mbk_storage`. Aucun `ports:`, aucun `env_file:`.
 
 - [ ] **Step 1: Écrire le fichier** selon l'Interfaces block.
