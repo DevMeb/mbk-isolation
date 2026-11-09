@@ -1,0 +1,110 @@
+#!/bin/bash
+# Déploiement de MBK ISOLATION sur le VPS (modèle : site lum).
+# Lancé par le CD (GitHub Actions → SSH) ou à la main : bash /var/www/mbk-isolation/deploy.sh
+set -euo pipefail
+
+APP_DIR="${APP_DIR:-/var/www/mbk-isolation}"
+COMPOSE="docker compose -p mbk-isolation -f docker-compose.prod.yml"
+APP_CONTAINER="mbk_app"
+QUEUE_CONTAINER="mbk_queue"
+HEALTH_URL="${HEALTH_URL:-https://mbkisolation.com/}"
+# Vide = pas de --resolve (smoke test local) ; par défaut, on passe par le proxy local
+HEALTH_RESOLVE="${HEALTH_RESOLVE-mbkisolation.com:443:127.0.0.1}"
+SKIP_GIT_PULL="${SKIP_GIT_PULL:-0}"
+CURL="${CURL:-curl}"
+WWW_DATA_UID=82   # www-data dans php:8.4.27-fpm-alpine
+
+cd "$APP_DIR"
+
+artisan() { $COMPOSE exec -T app php artisan "$@"; }
+
+# Dépose le .env dans un container (démarré ou non), propriétaire www-data, mode 600.
+# Pas de docker exec : fonctionne avant le premier démarrage du worker.
+inject_env() {
+    tar -C "$APP_DIR" --owner="$WWW_DATA_UID" --group="$WWW_DATA_UID" --mode=600 -cf - .env \
+        | docker cp -a - "$1":/var/www/html/
+}
+
+# 1. Code + images
+if [ "$SKIP_GIT_PULL" != "1" ]; then
+    git pull origin main
+fi
+$COMPOSE build
+
+# 2. Containers créés sans démarrer, .env injecté, puis démarrage
+$COMPOSE up -d --no-start
+inject_env "$APP_CONTAINER"
+inject_env "$QUEUE_CONTAINER"
+$COMPOSE up -d
+
+# 3. Un cache de config précédent peut contenir des valeurs obsolètes
+artisan config:clear
+
+# 4. Attente de MySQL (bornée à ~2 min)
+for i in $(seq 1 40); do
+    if artisan db:show > /dev/null 2>&1; then
+        break
+    fi
+    if [ "$i" -eq 40 ]; then
+        echo "Erreur : base de données injoignable après 2 min (vérifier le .env)." >&2
+        exit 1
+    fi
+    echo "Attente de la base de données... ($i/40)"
+    sleep 3
+done
+
+# 5. Clé Laravel (première fois seulement)
+if ! grep -q "^APP_KEY=base64:" .env; then
+    APP_KEY=$(artisan key:generate --show)
+    sed -i "s|^APP_KEY=.*|APP_KEY=$APP_KEY|" .env
+    inject_env "$APP_CONTAINER"
+    inject_env "$QUEUE_CONTAINER"
+    artisan config:clear
+fi
+
+# 6. Lien de stockage public
+artisan storage:link 2>/dev/null || true
+
+# 7. Migrations + seeders de contenu (idempotents : updateOrCreate sur slug)
+artisan migrate --force
+artisan db:seed --force
+
+# 8. Purge du cache applicatif (entrées d'un déploiement précédent)
+artisan cache:clear
+
+# 9. Caches Laravel (après le .env complet et les migrations)
+artisan config:cache
+artisan route:cache
+artisan view:cache
+
+# 10. Permissions storage (les commandes artisan tournent en root)
+$COMPOSE exec -T app chown -R www-data:www-data storage bootstrap/cache
+
+# 11. Worker : relance avec le nouveau code et le nouveau .env
+$COMPOSE restart queue
+artisan queue:restart
+
+# 12. Contrôle de santé (site + worker)
+resolve_args=()
+if [ -n "$HEALTH_RESOLVE" ]; then
+    resolve_args=(--resolve "$HEALTH_RESOLVE")
+fi
+code=""
+for _ in $(seq 1 10); do
+    # shellcheck disable=SC2086 # CURL peut être une commande composée (smoke test)
+    code=$($CURL -s -o /dev/null -w '%{http_code}' "${resolve_args[@]}" "$HEALTH_URL" || true)
+    if [ "$code" = "200" ]; then
+        break
+    fi
+    sleep 3
+done
+if [ "$code" != "200" ]; then
+    echo "Erreur : $HEALTH_URL répond '$code' au lieu de 200." >&2
+    exit 1
+fi
+if [ "$(docker inspect -f '{{.State.Running}}' "$QUEUE_CONTAINER")" != "true" ]; then
+    echo "Erreur : le worker $QUEUE_CONTAINER ne tourne pas (emails de devis bloqués)." >&2
+    exit 1
+fi
+
+echo "Déploiement terminé avec succès."

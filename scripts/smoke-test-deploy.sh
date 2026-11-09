@@ -1,0 +1,109 @@
+#!/bin/bash
+# Smoke test LOCAL de deploy.sh, de bout en bout (jamais utilisé en production).
+# Lance deploy.sh deux fois sur une stack Docker locale, puis vérifie : site
+# joignable, worker actif, contenu non dupliqué, devis réellement traité par la
+# file, app injoignable depuis sites_network. Nettoie tout à la fin (down -v).
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT" || exit 1
+
+COMPOSE="docker compose -p mbk-isolation -f docker-compose.prod.yml"
+CURL_IMAGE="curlimages/curl:8.17.0"
+export CURL="docker run --rm --network sites_network $CURL_IMAGE"
+FAILS=0
+CREATED_NETWORK=0
+ENV_BACKUP=""
+
+pass() { echo "  OK   $1"; }
+fail() { echo "  FAIL $1"; FAILS=$((FAILS + 1)); }
+check() { if [ "$2" = "$3" ]; then pass "$1 ($2)"; else fail "$1 : attendu '$3', obtenu '$2'"; fi; }
+
+# shellcheck disable=SC2329 # appelée par trap EXIT
+cleanup() {
+    echo "== Nettoyage"
+    $COMPOSE down -v --remove-orphans >/dev/null 2>&1
+    [ "$CREATED_NETWORK" = 1 ] && docker network rm sites_network >/dev/null 2>&1
+    rm -f .env
+    if [ -n "$ENV_BACKUP" ]; then mv "$ENV_BACKUP" .env; fi
+}
+trap cleanup EXIT
+
+# Réseau externe attendu par le compose (existe sur le VPS)
+if ! docker network inspect sites_network >/dev/null 2>&1; then
+    docker network create sites_network >/dev/null
+    CREATED_NETWORK=1
+fi
+
+# .env de test (le .env de développement local est mis de côté puis restauré)
+if [ -f .env ]; then
+    ENV_BACKUP="$(mktemp "$ROOT/.env.smoke-backup.XXXXXX")"
+    mv .env "$ENV_BACKUP"
+fi
+ROOT_PW="$(head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9)"
+sed -e "s|^APP_URL=.*|APP_URL=http://mbk_web|" \
+    -e "s|^MAIL_MAILER=.*|MAIL_MAILER=log|" \
+    -e "s|^SESSION_SECURE_COOKIE=.*|SESSION_SECURE_COOKIE=false|" \
+    -e "s|^DB_PASSWORD=.*|DB_PASSWORD=$(head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9)|" \
+    -e "s|^DB_ROOT_PASSWORD=.*|DB_ROOT_PASSWORD=$ROOT_PW|" \
+    .env.production.example > .env
+chmod 600 .env
+
+run_deploy() {
+    SKIP_GIT_PULL=1 APP_DIR="$ROOT" HEALTH_URL="http://mbk_web/" HEALTH_RESOLVE="" ./deploy.sh > "$1" 2>&1
+}
+count() { docker exec mbk_db mysql -uroot -p"$ROOT_PW" -N -e "SELECT COUNT(*) FROM mbk_isolation.$1" 2>/dev/null; }
+http() { $CURL -s -o /dev/null -w '%{http_code}' "$1"; }
+
+LOG_DIR="$(mktemp -d)"
+
+echo "== 1. Premier déploiement"
+run_deploy "$LOG_DIR/deploy1.log"; rc=$?
+check "deploy.sh (1) code de sortie" "$rc" 0
+[ "$rc" = 0 ] || tail -20 "$LOG_DIR/deploy1.log"
+check "mbk_queue en marche" "$(docker inspect -f '{{.State.Running}}' mbk_queue 2>/dev/null)" true
+check "GET /" "$(http http://mbk_web/)" 200
+check "GET /services" "$(http http://mbk_web/services)" 200
+if $CURL -s http://mbk_web/ | grep -q "MBK ISOLATION"; then pass "accueil contient MBK ISOLATION"; else fail "accueil sans MBK ISOLATION"; fi
+
+echo "== 2. Contenu seedé"
+check "services" "$(count services)" 4
+check "chantiers" "$(count chantiers)" 4
+check "certifications" "$(count certifications)" 2
+
+echo "== 3. Second déploiement (base conservée, pas de doublon)"
+run_deploy "$LOG_DIR/deploy2.log"; rc=$?
+check "deploy.sh (2) code de sortie" "$rc" 0
+[ "$rc" = 0 ] || tail -20 "$LOG_DIR/deploy2.log"
+check "services après redéploiement" "$(count services)" 4
+check "chantiers après redéploiement" "$(count chantiers)" 4
+check "certifications après redéploiement" "$(count certifications)" 2
+
+echo "== 4. Devis traité par la file d'attente"
+SERVICE_ID="$(docker exec mbk_db mysql -uroot -p"$ROOT_PW" -N -e "SELECT id FROM mbk_isolation.services ORDER BY id LIMIT 1" 2>/dev/null)"
+code=$(docker run --rm --network sites_network --entrypoint sh "$CURL_IMAGE" -c '
+    j=/tmp/jar
+    curl -s -c $j -b $j -o /dev/null http://mbk_web/devis
+    t=$(grep XSRF-TOKEN $j | awk "{print \$7}" | sed "s/%3D/=/g")
+    curl -s -c $j -b $j -o /dev/null -w "%{http_code}" -X POST http://mbk_web/devis \
+      -H "X-XSRF-TOKEN: $t" -H "Referer: http://mbk_web/devis" \
+      --data-urlencode "name=Jean Test" --data-urlencode "email=jean.test@example.com" \
+      --data-urlencode "phone=0601020304" --data-urlencode "client_type=professionnel" \
+      --data-urlencode "service_id='"$SERVICE_ID"'" --data-urlencode "location=Lyon" \
+      --data-urlencode "message=Smoke test du déploiement"')
+check "POST /devis" "$code" 302
+done_seen=0
+for _ in $(seq 1 15); do
+    if docker logs mbk_queue 2>&1 | grep -q "NewQuoteRequestMail.*DONE"; then done_seen=1; break; fi
+    sleep 2
+done
+check "mail traité par mbk_queue (DONE)" "$done_seen" 1
+check "table jobs vide" "$(count jobs)" 0
+
+echo "== 5. Isolation réseau"
+$CURL -s -o /dev/null --max-time 5 http://mbk_app:9000/ >/dev/null 2>&1; rc=$?
+if [ "$rc" != 0 ]; then pass "mbk_app injoignable depuis sites_network (curl rc=$rc)"; else fail "mbk_app joignable depuis sites_network"; fi
+
+rm -rf "$LOG_DIR"
+echo "== Résultat : $FAILS échec(s)"
+exit "$FAILS"
