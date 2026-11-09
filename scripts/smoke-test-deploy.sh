@@ -68,6 +68,21 @@ check "GET /services" "$(http http://mbk_web/services)" 200
 home_html=$($CURL -s http://mbk_web/)
 if grep -q "MBK ISOLATION" <<<"$home_html"; then pass "accueil contient MBK ISOLATION"; else fail "accueil sans MBK ISOLATION"; fi
 
+echo "== 1b. app recréé seul avec une autre IP (déploiement de code PHP seul) : le site doit répondre"
+APP_NET=$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}' mbk_app)
+ip_avant=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' mbk_app)
+docker rm -f mbk_app >/dev/null
+# Un container de passage prend l'IP libérée : app en reçoit forcément une autre
+docker run -d --rm --name mbk_ip-test --network "$APP_NET" "$CURL_IMAGE" sleep 120 >/dev/null
+$COMPOSE up -d --no-start --no-deps app >/dev/null 2>&1
+tar -C "$ROOT" --owner=82 --group=82 --mode=600 -cf - .env | docker cp -a - mbk_app:/var/www/html/
+$COMPOSE start app >/dev/null 2>&1
+ip_apres=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' mbk_app)
+if [ "$ip_avant" != "$ip_apres" ]; then pass "IP de app changée ($ip_avant → $ip_apres)"; else fail "IP de app inchangée, test non concluant"; fi
+code=""; for _ in $(seq 1 10); do code=$(http http://mbk_web/); [ "$code" = 200 ] && break; sleep 2; done
+check "GET / après recréation de app seul" "$code" 200
+docker rm -f mbk_ip-test >/dev/null 2>&1
+
 echo "== 2. Contenu seedé"
 check "services" "$(count services)" 4
 check "chantiers" "$(count chantiers)" 4
