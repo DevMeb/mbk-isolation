@@ -23,4 +23,12 @@ class HomePageTest extends TestCase
             ->component('Home')
             ->has('services', 4));
     }
+
+    public function test_home_service_cards_get_their_illustration(): void
+    {
+        Service::factory()->create(['image' => 'images/services/calorifuge-thermique', 'image_credit' => 'Compagnons / Unsplash']);
+
+        $this->get(route('home'))->assertInertia(fn ($page) => $page
+            ->where('services.0.image', 'images/services/calorifuge-thermique'));
+    }
 }

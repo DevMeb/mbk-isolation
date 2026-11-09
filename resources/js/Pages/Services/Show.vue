@@ -2,6 +2,7 @@
 import PageBanner from '@/components/brand/PageBanner.vue';
 import { Link } from '@inertiajs/vue3';
 import PublicLayout from '@/layouts/PublicLayout.vue';
+import ServiceImage from '@/components/showcase/ServiceImage.vue';
 
 defineProps({
     service: { type: Object, required: true },
@@ -11,6 +12,14 @@ defineProps({
 <template>
     <PublicLayout :title="`${service.title} — MBK ISOLATION`" :description="service.summary">
         <PageBanner :title="service.title" :intro="service.summary" />
+        <figure v-if="service.image" class="mx-auto max-w-5xl px-4 pt-12">
+            <div class="overflow-hidden rounded-sm bg-marine-50">
+                <ServiceImage :image="service.image" sizes="(min-width: 1024px) 1024px, 100vw" eager />
+            </div>
+            <figcaption class="mt-2 text-xs text-neutre-600">
+                Photo d'illustration<span v-if="service.image_credit"> — {{ service.image_credit }}</span>
+            </figcaption>
+        </figure>
         <section class="mx-auto max-w-3xl px-4 py-16">
             <p class="whitespace-pre-line text-lg leading-relaxed text-neutre-700">{{ service.description }}</p>
             <Link

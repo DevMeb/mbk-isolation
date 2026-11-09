@@ -10,7 +10,7 @@ class Service extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['slug', 'title', 'summary', 'description', 'icon', 'order'];
+    protected $fillable = ['slug', 'title', 'summary', 'description', 'icon', 'image', 'image_credit', 'order'];
 
     public function getRouteKeyName(): string
     {
