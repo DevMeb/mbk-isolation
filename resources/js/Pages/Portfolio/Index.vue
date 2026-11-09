@@ -1,4 +1,5 @@
 <script setup>
+import PageBanner from '@/components/brand/PageBanner.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import PortfolioFilter from '@/components/showcase/PortfolioFilter.vue';
 import ChantierCard from '@/components/showcase/ChantierCard.vue';
@@ -12,10 +13,9 @@ defineProps({
 
 <template>
     <PublicLayout title="Nos réalisations — MBK ISOLATION">
-        <section class="mx-auto max-w-6xl px-4 py-16">
-            <h1 class="text-3xl font-bold text-marine-900">Nos réalisations</h1>
-
-            <div class="mt-6">
+        <PageBanner title="Nos réalisations" />
+        <section class="mx-auto max-w-6xl px-4 py-12">
+            <div>
                 <PortfolioFilter :services="services" :filters="filters" />
             </div>
 

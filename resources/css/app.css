@@ -50,3 +50,9 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
 }
+
+/* Bas des bandeaux marine : coupe en diagonale, angle constant quelle que soit la largeur
+   (hauteur de la coupe bornée entre 24 et 72 px). Prévoir un padding bas plus grand que la coupe. */
+@utility coupe-diagonale {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - clamp(24px, 5vw, 72px)), 0 100%);
+}

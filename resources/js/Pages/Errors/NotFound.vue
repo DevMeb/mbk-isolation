@@ -1,16 +1,15 @@
 <script setup>
+import PageBanner from '@/components/brand/PageBanner.vue';
 import { Link } from '@inertiajs/vue3';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 </script>
 
 <template>
     <PublicLayout title="Page introuvable — MBK ISOLATION">
-        <section class="mx-auto max-w-2xl px-4 py-24 text-center">
-            <h1 class="text-3xl font-bold text-marine-900 sm:text-4xl">404</h1>
-            <p class="mt-4 text-neutre-600">Cette page n'existe pas ou a été déplacée.</p>
-            <Link href="/" class="mt-6 inline-block rounded-md bg-accent-600 px-4 py-2 text-white transition-colors duration-150 hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2">
+        <PageBanner title="404" intro="Cette page n'existe pas ou a été déplacée.">
+            <Link href="/" class="mt-8 inline-block rounded-sm bg-accent-600 px-5 py-2.5 font-semibold text-white transition-colors duration-150 hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-marine-900">
                 Retour à l'accueil
             </Link>
-        </section>
+        </PageBanner>
     </PublicLayout>
 </template>

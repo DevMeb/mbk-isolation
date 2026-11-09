@@ -1,4 +1,5 @@
 <script setup>
+import PageBanner from '@/components/brand/PageBanner.vue';
 import { Link } from '@inertiajs/vue3';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 
@@ -9,12 +10,12 @@ defineProps({
 
 <template>
     <PublicLayout :title="`${service.title} — MBK ISOLATION`" :description="service.summary">
+        <PageBanner :title="service.title" :intro="service.summary" />
         <section class="mx-auto max-w-3xl px-4 py-16">
-            <h1 class="text-3xl font-bold text-marine-900">{{ service.title }}</h1>
-            <p class="mt-6 whitespace-pre-line text-neutre-700">{{ service.description }}</p>
+            <p class="whitespace-pre-line text-lg leading-relaxed text-neutre-700">{{ service.description }}</p>
             <Link
                 href="/devis"
-                class="mt-8 inline-block rounded-md bg-accent-600 px-4 py-2 text-white transition-colors duration-150 hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
+                class="mt-10 inline-block rounded-sm bg-accent-600 px-5 py-2.5 font-semibold text-white transition-colors duration-150 hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
             >
                 Demander un devis pour ce service
             </Link>

@@ -1,4 +1,5 @@
 <script setup>
+import PageBanner from '@/components/brand/PageBanner.vue';
 import { computed, ref } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import PublicLayout from '@/layouts/PublicLayout.vue';
@@ -41,13 +42,9 @@ const serviceOptions = computed(() =>
     <PublicLayout title="Demande de devis — MBK ISOLATION">
         <Toast v-if="showToast && successMessage" :key="toastKey" :message="successMessage" @dismiss="showToast = false" />
 
+        <PageBanner title="Demander un devis" intro="Décrivez votre projet, nous vous recontactons rapidement." />
         <section class="mx-auto max-w-2xl px-4 py-16">
-            <h1 class="text-3xl font-bold text-marine-900">Demander un devis</h1>
-            <p class="mt-2 text-neutre-600">
-                Décrivez votre projet, nous vous recontactons rapidement.
-            </p>
-
-            <form class="mt-8 space-y-6" @submit.prevent="submit">
+            <form class="space-y-6" @submit.prevent="submit">
                 <UiInput v-model="form.name" name="name" autocomplete="name" label="Nom complet" :error="form.errors.name" required />
                 <UiInput v-model="form.email" name="email" autocomplete="email" type="email" label="Email" :error="form.errors.email" required />
                 <UiInput v-model="form.phone" name="phone" autocomplete="tel" type="tel" label="Téléphone" :error="form.errors.phone" required />
