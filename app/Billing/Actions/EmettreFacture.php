@@ -12,6 +12,7 @@ use App\Billing\RegimeTva;
 use App\Billing\TypeFacture;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Émission commune à toutes les factures : contrôle des informations légales AVANT de prendre
@@ -26,6 +27,9 @@ class EmettreFacture
     public function handle(TypeFacture $type, Devis $devis, RegimeTva $regime, array $lignes, array $extra = []): Facture
     {
         InformationsLegales::exigerPourFacturer();
+        if (blank($devis->client->code_postal) || blank($devis->chantier_code_postal)) {
+            throw ValidationException::withMessages(['facture' => "Complétez le code postal du client et celui du chantier (devis {$devis->numero}) avant de facturer."]);
+        }
 
         return DB::transaction(function () use ($type, $devis, $regime, $lignes, $extra) {
             $calculees = [];

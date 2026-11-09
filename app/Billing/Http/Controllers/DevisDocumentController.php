@@ -33,6 +33,9 @@ class DevisDocumentController
         if (! in_array($devis->statut, [StatutDevis::Brouillon, StatutDevis::Envoye], true)) {
             throw ValidationException::withMessages(['destinataire' => 'Ce devis ne peut plus être envoyé.']);
         }
+        if (blank($devis->chantier_code_postal)) {
+            throw ValidationException::withMessages(['destinataire' => "Complétez l'adresse du chantier (code postal) avant d'envoyer le devis."]);
+        }
 
         $action->handle($devis, $destinataire);
 

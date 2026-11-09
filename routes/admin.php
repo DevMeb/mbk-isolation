@@ -5,6 +5,7 @@ use App\Auth\Http\Controllers\LoginController;
 use App\Billing\Http\Controllers\AvoirController;
 use App\Billing\Http\Controllers\CatalogueItemController;
 use App\Billing\Http\Controllers\ClientController;
+use App\Billing\Http\Controllers\DemandeController;
 use App\Billing\Http\Controllers\DevisController;
 use App\Billing\Http\Controllers\DevisDocumentController;
 use App\Billing\Http\Controllers\DevisStatutController;
@@ -22,6 +23,8 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('demandes', [DemandeController::class, 'index'])->name('demandes.index');
+    Route::post('demandes/{demande}/devis', [DemandeController::class, 'devis'])->name('demandes.devis');
     Route::resource('clients', ClientController::class)->except(['show', 'destroy']);
     Route::resource('catalogue', CatalogueItemController::class)->except(['show', 'destroy']);
     Route::resource('devis', DevisController::class)->except(['destroy'])->parameters(['devis' => 'devis']);

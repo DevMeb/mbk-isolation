@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('adresse')->nullable();
-            $table->string('code_postal', 5);
+            $table->string('code_postal', 5)->nullable();
             $table->string('ville')->nullable();
             $table->string('siren', 9)->nullable();
             $table->string('email')->nullable();

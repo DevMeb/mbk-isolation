@@ -7,6 +7,7 @@ APP_DIR="${APP_DIR:-/var/www/mbk-isolation}"
 COMPOSE="docker compose -p mbk-isolation -f docker-compose.prod.yml"
 APP_CONTAINER="mbk_app"
 QUEUE_CONTAINER="mbk_queue"
+SCHEDULER_CONTAINER="mbk_scheduler"
 HEALTH_URL="${HEALTH_URL:-https://mbkisolation.com/}"
 # Vide = pas de --resolve (smoke test local) ; par défaut, on passe par le proxy local
 HEALTH_RESOLVE="${HEALTH_RESOLVE-mbkisolation.com:443:127.0.0.1}"
@@ -56,6 +57,7 @@ $COMPOSE up -d --no-start app
 $COMPOSE up -d --no-start
 inject_env "$APP_CONTAINER"
 inject_env "$QUEUE_CONTAINER"
+inject_env "$SCHEDULER_CONTAINER"
 $COMPOSE up -d
 
 # 3. Un cache de config précédent peut contenir des valeurs obsolètes
@@ -80,6 +82,7 @@ if ! grep -q "^APP_KEY=base64:" .env; then
     sed -i "s|^APP_KEY=.*|APP_KEY=$APP_KEY|" .env
     inject_env "$APP_CONTAINER"
     inject_env "$QUEUE_CONTAINER"
+    inject_env "$SCHEDULER_CONTAINER"
     artisan config:clear
 fi
 
@@ -106,6 +109,8 @@ $COMPOSE exec -T app chown -R www-data:www-data storage bootstrap/cache
 artisan queue:restart
 QUEUE_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 $COMPOSE restart queue
+# Planificateur (purge des demandes de devis de plus de 12 mois)
+$COMPOSE restart scheduler
 
 # 12. Contrôle de santé (site + worker)
 resolve_args=()
@@ -135,6 +140,12 @@ if [ "$(docker inspect -f '{{.State.Running}}' "$QUEUE_CONTAINER")" != "true" ] 
     || [ "$worker_errors" != "0" ]; then
     echo "Erreur : le worker $QUEUE_CONTAINER est arrêté, redémarre en boucle ou journalise des erreurs (emails de devis bloqués)." >&2
     docker logs --tail 20 "$QUEUE_CONTAINER" >&2 || true
+    exit 1
+fi
+
+if [ "$(docker inspect -f '{{.State.Running}}' "$SCHEDULER_CONTAINER")" != "true" ]; then
+    echo "Erreur : le planificateur $SCHEDULER_CONTAINER est arrêté (tâches planifiées non exécutées)." >&2
+    docker logs --tail 20 "$SCHEDULER_CONTAINER" >&2 || true
     exit 1
 fi
 

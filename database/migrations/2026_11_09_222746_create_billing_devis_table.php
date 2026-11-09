@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('numero')->unique();
             $table->foreignId('client_id')->constrained('billing_clients')->restrictOnDelete();
             $table->string('chantier_adresse')->nullable();
-            $table->string('chantier_code_postal', 5);
+            $table->string('chantier_code_postal', 5)->nullable();
             $table->string('chantier_ville')->nullable();
             $table->date('date');
             $table->date('valide_jusqu_au');

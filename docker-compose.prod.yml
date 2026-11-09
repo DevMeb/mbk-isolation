@@ -1,8 +1,8 @@
 # Production MBK ISOLATION (modèle : site lum).
 # Le .env du dossier projet fournit les variables ${...} ci-dessous ; deploy.sh
-# l'injecte ensuite dans mbk_app et mbk_queue par `docker cp` (jamais env_file).
-# Seul `web` est sur sites_network (joint par le reverse proxy) : app, queue et
-# db restent sur le réseau interne `mbk`.
+# l'injecte ensuite dans mbk_app, mbk_queue et mbk_scheduler par `docker cp` (jamais env_file).
+# Seul `web` est sur sites_network (joint par le reverse proxy) : app, queue, scheduler
+# et db restent sur le réseau interne `mbk`.
 services:
   app:
     build:
@@ -47,6 +47,25 @@ services:
     user: www-data
     command: ["php", "artisan", "queue:work", "--tries=5", "--backoff=60", "--timeout=60", "--max-time=3600"]
     # Laisse le temps au job en cours (envoi SMTP) de se terminer avant SIGKILL
+    stop_grace_period: 30s
+    volumes:
+      - mbk_storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - mbk
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: production
+    container_name: mbk_scheduler
+    restart: unless-stopped
+    user: www-data
+    # Tâches planifiées (routes/console.php) : purge des demandes de devis de plus de 12 mois
+    command: ["php", "artisan", "schedule:work"]
     stop_grace_period: 30s
     volumes:
       - mbk_storage:/var/www/html/storage

@@ -45,6 +45,9 @@ class SubmitQuoteRequestTest extends TestCase
         Mail::assertQueued(NewQuoteRequestMail::class, function (NewQuoteRequestMail $mail) {
             return $mail->data['email'] === 'jean.dupont@example.com';
         });
+        $this->assertDatabaseHas('quote_requests', [
+            'email' => 'jean.dupont@example.com', 'service_id' => $service->id, 'service_title' => $service->title, 'location' => 'Lyon', 'devis_id' => null,
+        ]);
     }
 
     public function test_invalid_submission_returns_validation_errors(): void
@@ -64,6 +67,7 @@ class SubmitQuoteRequestTest extends TestCase
         $response->assertSessionHasErrors(['name', 'email', 'phone', 'client_type', 'service_id', 'location', 'message']);
 
         Mail::assertNothingQueued();
+        $this->assertDatabaseCount('quote_requests', 0);
     }
 
     public function test_sixth_submission_within_a_minute_is_throttled(): void

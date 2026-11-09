@@ -48,6 +48,10 @@ sed -e "s|^APP_URL=.*|APP_URL=http://mbk_web|" \
     -e "s|^DB_ROOT_PASSWORD=.*|DB_ROOT_PASSWORD=$ROOT_PW|" \
     -e "s|^ADMIN_EMAIL=.*|ADMIN_EMAIL=gerant@example.com|" \
     -e "s|^ADMIN_PASSWORD=.*|ADMIN_PASSWORD=Smoke-test-gerant-42|" \
+    -e "s|^COMPANY_LEGAL_FORM=.*|COMPANY_LEGAL_FORM=SAS|" \
+    -e "s|^COMPANY_ADDRESS=.*|COMPANY_ADDRESS=\"1 rue du Test, 75001 Paris\"|" \
+    -e "s|^COMPANY_SIRET=.*|COMPANY_SIRET=12345678900011|" \
+    -e "s|^COMPANY_VAT=.*|COMPANY_VAT=FR00123456789|" \
     .env.production.example > .env
 chmod 600 .env
 
@@ -64,6 +68,10 @@ run_deploy "$LOG_DIR/deploy1.log"; rc=$?
 check "deploy.sh (1) code de sortie" "$rc" 0
 [ "$rc" = 0 ] || tail -20 "$LOG_DIR/deploy1.log"
 check "mbk_queue en marche" "$(docker inspect -f '{{.State.Running}}' mbk_queue 2>/dev/null)" true
+check "mbk_scheduler en marche" "$(docker inspect -f '{{.State.Running}}' mbk_scheduler 2>/dev/null)" true
+check "GET /login" "$(http http://mbk_web/login)" 200
+check "GET /admin sans connexion → redirection" "$(http http://mbk_web/admin)" 302
+check "compte de gestion créé" "$(count users)" 1
 check "GET /" "$(http http://mbk_web/)" 200
 check "GET /services" "$(http http://mbk_web/services)" 200
 # lecture complète avant grep : `grep -q` fermerait le tube en cours de transfert (pipefail → faux échec)
@@ -118,6 +126,19 @@ for _ in $(seq 1 15); do
 done
 check "mail traité par mbk_queue (DONE)" "$done_seen" 1
 check "table jobs vide" "$(count jobs)" 0
+check "demande enregistrée" "$(count quote_requests)" 1
+
+echo "== 4b. Demande → devis → facture d'acompte, PDF conservé dans le volume storage"
+facture=$(docker exec -u www-data mbk_app php artisan tinker --execute='
+    $devis = app(App\Billing\Actions\CreerDevisDepuisDemande::class)->handle(App\Quotes\Models\QuoteRequest::firstOrFail());
+    $devis = app(App\Billing\Actions\EnregistrerDevis::class)->handle(["client_id" => $devis->client_id, "chantier_code_postal" => "69001", "chantier_ville" => "Lyon",
+        "lignes" => [["designation" => "Calorifuge", "quantite" => "100", "unite" => "m²", "prix_unitaire_centimes" => 1300]]], $devis);
+    $devis->client->update(["code_postal" => "69001"]);
+    $devis->update(["statut" => App\Billing\StatutDevis::Accepte]);
+    $f = app(App\Billing\Actions\EmettreFactureAcompte::class)->handle($devis->fresh());
+    echo $f->numero, " ", strlen(Illuminate\Support\Facades\Storage::disk("local")->get($f->pdf_path));' 2>&1 | tail -1)
+check "facture F-AAAA-001 émise" "$(cut -d' ' -f1 <<<"$facture")" "F-$(date +%Y)-001"
+if [ "$(cut -d' ' -f2 <<<"$facture")" -gt 10000 ] 2>/dev/null; then pass "PDF de facture non vide ($(cut -d' ' -f2 <<<"$facture") octets)"; else fail "PDF de facture absent : $facture"; fi
 
 echo "== 5. Isolation réseau"
 $CURL -s -o /dev/null --max-time 5 http://mbk_app:9000/ >/dev/null 2>&1; rc=$?
