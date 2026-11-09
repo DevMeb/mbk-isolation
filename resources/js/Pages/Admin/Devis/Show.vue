@@ -1,0 +1,98 @@
+<script setup>
+import { router } from '@inertiajs/vue3';
+import AdminLayout from '@/layouts/AdminLayout.vue';
+import BoutonLien from '@/components/admin/BoutonLien.vue';
+import StatutBadge from '@/components/admin/StatutBadge.vue';
+import Button from '@/components/ui/Button.vue';
+import { euros } from '@/utils/montants';
+
+const props = defineProps({
+    devis: { type: Object, required: true },
+});
+
+const date = (iso) => new Date(iso).toLocaleDateString('fr-FR');
+const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+
+function statut(valeur) {
+    router.patch(`/admin/devis/${props.devis.id}/statut`, { statut: valeur }, { preserveScroll: true });
+}
+function dupliquer() {
+    router.post(`/admin/devis/${props.devis.id}/dupliquer`);
+}
+</script>
+
+<template>
+    <AdminLayout :title="`Devis ${devis.numero}`">
+        <template #actions>
+            <div class="flex flex-wrap gap-2">
+                <BoutonLien v-if="devis.modifiable" :href="`/admin/devis/${devis.id}/edit`">Modifier</BoutonLien>
+                <Button variant="secondary" @click="dupliquer">Dupliquer</Button>
+            </div>
+        </template>
+
+        <div class="space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+                <StatutBadge :statut="devis.statut" :libelle="devis.statut_libelle" />
+                <span class="text-sm text-neutre-600">Du {{ date(devis.date) }}, valable jusqu'au {{ date(devis.valide_jusqu_au) }}</span>
+            </div>
+
+            <div v-if="devis.statut === 'envoye'" class="flex flex-wrap items-center gap-3 rounded-sm border border-neutre-200 bg-white p-4">
+                <span class="font-semibold">Réponse du client :</span>
+                <Button size="sm" @click="statut('accepte')">Accepté</Button>
+                <Button size="sm" variant="secondary" @click="statut('refuse')">Refusé</Button>
+            </div>
+
+            <dl class="grid gap-4 rounded-sm border border-neutre-200 bg-white p-4 sm:grid-cols-2">
+                <div>
+                    <dt class="text-sm text-neutre-600">Client</dt>
+                    <dd class="font-semibold">{{ devis.client.nom }}<span v-if="devis.client.sous_traitance" class="ml-2 text-sm font-normal text-neutre-600">(sous-traitance)</span></dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-neutre-600">Chantier</dt>
+                    <dd>{{ [devis.chantier_adresse, [devis.chantier_code_postal, devis.chantier_ville].filter(Boolean).join(' ')].filter(Boolean).join(', ') }}</dd>
+                </div>
+            </dl>
+
+            <ul class="space-y-3 sm:hidden">
+                <li v-for="l in devis.lignes" :key="l.id" class="rounded-sm border border-l-4 border-neutre-200 border-l-accent-500 bg-white p-4 text-sm">
+                    <strong class="block">{{ l.designation }}</strong>
+                    <span v-if="l.description" class="mt-1 block text-neutre-600">{{ l.description }}</span>
+                    <span class="mt-2 flex justify-between">
+                        <span>{{ quantite(l.quantite) }} {{ l.unite }} × {{ euros(l.prix_unitaire_centimes) }}</span>
+                        <strong>{{ euros(l.total_ht_centimes) }} HT</strong>
+                    </span>
+                </li>
+            </ul>
+
+            <div class="hidden overflow-x-auto rounded-sm border border-neutre-200 bg-white sm:block">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-marine-900 text-white">
+                        <tr>
+                            <th scope="col" class="px-4 py-3">Désignation</th>
+                            <th scope="col" class="px-4 py-3 text-right">Qté</th>
+                            <th scope="col" class="px-4 py-3 text-right">PU HT</th>
+                            <th scope="col" class="px-4 py-3 text-right">Total HT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="l in devis.lignes" :key="l.id" class="border-b border-neutre-100 last:border-0 align-top">
+                            <td class="px-4 py-3"><strong>{{ l.designation }}</strong><span v-if="l.description" class="block text-neutre-600">{{ l.description }}</span></td>
+                            <td class="whitespace-nowrap px-4 py-3 text-right">{{ quantite(l.quantite) }} {{ l.unite }}</td>
+                            <td class="whitespace-nowrap px-4 py-3 text-right">{{ euros(l.prix_unitaire_centimes) }}</td>
+                            <td class="whitespace-nowrap px-4 py-3 text-right font-semibold">{{ euros(l.total_ht_centimes) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <dl class="ml-auto max-w-xs space-y-1 text-sm">
+                <div class="flex justify-between"><dt>Total HT</dt><dd class="font-semibold">{{ euros(devis.total_ht_centimes) }}</dd></div>
+                <div class="flex justify-between"><dt>{{ devis.regime_tva_libelle }}</dt><dd>{{ devis.regime_tva === 'autoliquidation' ? '—' : euros(devis.total_tva_centimes) }}</dd></div>
+                <div class="flex justify-between bg-marine-900 px-2 py-1 text-white"><dt>Total TTC</dt><dd class="font-semibold">{{ euros(devis.total_ttc_centimes) }}</dd></div>
+                <p v-if="devis.mention_tva" class="pt-2 text-xs text-neutre-600">{{ devis.mention_tva }}</p>
+            </dl>
+
+            <p v-if="devis.notes_internes" class="whitespace-pre-line rounded-sm bg-neutre-100 p-4 text-sm text-neutre-700"><strong>Notes internes :</strong> {{ devis.notes_internes }}</p>
+        </div>
+    </AdminLayout>
+</template>

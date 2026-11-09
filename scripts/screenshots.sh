@@ -9,9 +9,14 @@ APP=shots-app
 PW_IMAGE="mcr.microsoft.com/playwright:v1.64.1-noble"
 mkdir -p "$OUT"
 docker rm -f "$APP" >/dev/null 2>&1 || true
-~/.local/bin/dphp php artisan migrate --force >/dev/null
-~/.local/bin/dphp php artisan db:seed --force >/dev/null
-docker run -d --name "$APP" -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/app" -w /app mbk-php-dev \
+# Compte de gestion de démonstration (base locale uniquement) pour capturer l'espace /admin
+DEMO_ENV=(-e HOME=/tmp -e ADMIN_EMAIL=demo@mbk.test -e ADMIN_PASSWORD=Demo-captures-42)
+dartisan() { docker run --rm -u "$(id -u):$(id -g)" "${DEMO_ENV[@]}" -v "$ROOT:/app" -w /app mbk-php-dev php artisan "$@"; }
+dartisan migrate --force >/dev/null
+dartisan db:seed --force >/dev/null
+# Client et devis d'exemple (base locale) si aucun devis n'existe
+dartisan tinker --execute='if (! App\Billing\Models\Devis::exists()) { $c = App\Billing\Models\Client::firstOrCreate(["nom" => "Climatech SAS (exemple)"], ["code_postal" => "75012", "ville" => "Paris", "email" => "exemple@climatech.test", "sous_traitance" => true]); app(App\Billing\Actions\EnregistrerDevis::class)->handle(["client_id" => $c->id, "chantier_adresse" => "Hôpital, bâtiment B", "chantier_code_postal" => "92100", "chantier_ville" => "Boulogne-Billancourt", "lignes" => [["designation" => "Calorifuge laine de verre 25 mm", "description" => "Réseau rectangulaire et circulaire, coudes et local technique compris. Hors fourniture.", "quantite" => "420", "unite" => "m²", "prix_unitaire_centimes" => 1300], ["designation" => "Calorifuge laine de verre 50 mm", "description" => null, "quantite" => "150", "unite" => "m²", "prix_unitaire_centimes" => 1600]]]); }' >/dev/null
+docker run -d --name "$APP" -u "$(id -u):$(id -g)" "${DEMO_ENV[@]}" -v "$ROOT:/app" -w /app mbk-php-dev \
     php artisan serve --host=0.0.0.0 --port=8000 >/dev/null
 trap 'docker rm -f "$APP" >/dev/null 2>&1' EXIT
 sleep 3
@@ -50,6 +55,22 @@ for (const [size, viewport] of Object.entries(sizes)) {
     await page.click('button[type="submit"]');
     await page.waitForTimeout(1500);
     await page.screenshot({ path: '/out/desktop-devis-erreurs.png', fullPage: true });
+  }
+  // Espace de gestion (connexion avec le compte de démonstration local)
+  await page.goto(base + '/login', { waitUntil: 'networkidle' });
+  await page.screenshot({ path: `/out/${size}-admin-connexion.png`, fullPage: true });
+  await page.fill('input[name="email"]', 'demo@mbk.test');
+  await page.fill('input[name="password"]', 'Demo-captures-42');
+  await Promise.all([page.waitForURL('**/admin'), page.click('button[type="submit"]')]);
+  for (const [name, url] of [['admin-devis', '/admin/devis'], ['admin-devis-nouveau', '/admin/devis/create'], ['admin-devis-detail', '/admin/devis/1'], ['admin-clients', '/admin/clients'], ['admin-catalogue', '/admin/catalogue']]) {
+    await page.goto(base + url, { waitUntil: 'networkidle' });
+    if (name === 'admin-devis-nouveau') {
+      await page.getByRole('button', { name: 'Calorifuge laine de verre 25 mm' }).click();
+      await page.getByRole('button', { name: 'Calorifuge laine de verre 50 mm' }).click();
+      await page.fill('input[name="lignes.0.quantite"]', '420');
+      await page.fill('input[name="lignes.1.quantite"]', '150');
+    }
+    await page.screenshot({ path: `/out/${size}-${name}.png`, fullPage: true });
   }
   await page.close();
 }

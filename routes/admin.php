@@ -4,6 +4,9 @@ use App\Admin\Http\Controllers\DashboardController;
 use App\Auth\Http\Controllers\LoginController;
 use App\Billing\Http\Controllers\CatalogueItemController;
 use App\Billing\Http\Controllers\ClientController;
+use App\Billing\Http\Controllers\DevisController;
+use App\Billing\Http\Controllers\DevisStatutController;
+use App\Billing\Http\Controllers\DupliquerDevisController;
 use Illuminate\Support\Facades\Route;
 
 // Chargé par App\Admin\AdminServiceProvider (groupe « web »). Pas d'inscription publique.
@@ -15,4 +18,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('clients', ClientController::class)->except(['show', 'destroy']);
     Route::resource('catalogue', CatalogueItemController::class)->except(['show', 'destroy']);
+    Route::resource('devis', DevisController::class)->except(['destroy'])->parameters(['devis' => 'devis']);
+    Route::patch('devis/{devis}/statut', DevisStatutController::class)->name('devis.statut');
+    Route::post('devis/{devis}/dupliquer', DupliquerDevisController::class)->name('devis.dupliquer');
 });
