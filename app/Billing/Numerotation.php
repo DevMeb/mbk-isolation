@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Billing;
+
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Numéros légaux, continus et sans doublon : D-AAAA-NNN (devis), F-AAAA-NNN (factures et avoirs).
+ * À appeler DANS la transaction qui enregistre le document : si elle est annulée,
+ * le numéro n'est pas consommé. La ligne de séquence est verrouillée (lockForUpdate).
+ */
+final class Numerotation
+{
+    private const PREFIXES = ['devis' => 'D', 'facture' => 'F'];
+
+    public static function suivant(string $cle, int $annee): string
+    {
+        if (! isset(self::PREFIXES[$cle])) {
+            throw new \InvalidArgumentException("Séquence inconnue : {$cle}");
+        }
+
+        $depart = $cle === 'facture' ? max(1, (int) config('billing.invoice_start')) : 1;
+
+        DB::table('billing_sequences')->insertOrIgnore([
+            'cle' => $cle, 'annee' => $annee, 'dernier_numero' => $depart - 1,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        $sequence = DB::table('billing_sequences')->where('cle', $cle)->where('annee', $annee)->lockForUpdate()->first();
+        $numero = $sequence->dernier_numero + 1;
+
+        DB::table('billing_sequences')->where('id', $sequence->id)->update(['dernier_numero' => $numero, 'updated_at' => now()]);
+
+        return sprintf('%s-%d-%03d', self::PREFIXES[$cle], $annee, $numero);
+    }
+}
