@@ -58,7 +58,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                     :href="link.href"
                     :aria-current="ariaCurrent(link.href)"
                     class="rounded-sm text-[0.95rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-marine-950"
-                    :class="isActive(link.href) ? 'text-accent-500' : 'text-marine-100 hover:text-white'"
+                    :class="isActive(link.href) ? 'text-accent-500 underline decoration-2 underline-offset-8' : 'text-marine-100 hover:text-white'"
                 >
                     {{ link.label }}
                 </Link>
@@ -98,7 +98,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                 :href="link.href"
                 :aria-current="ariaCurrent(link.href)"
                 class="block rounded-sm px-2 py-3 text-base font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
-                :class="isActive(link.href) ? 'text-accent-500' : 'text-marine-100 hover:text-white'"
+                :class="isActive(link.href) ? 'text-accent-500 underline decoration-2 underline-offset-8' : 'text-marine-100 hover:text-white'"
                 @click="mobileOpen = false"
             >
                 {{ link.label }}

@@ -53,6 +53,33 @@ for (const [size, viewport] of Object.entries(sizes)) {
   }
   await page.close();
 }
+// Contrôle géométrique : aucun élément décoratif (flèches, aria-hidden) ne doit chevaucher le h1
+let overlaps = 0;
+for (const width of [320, 390, 640, 768, 1024, 1280]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  for (const [name, url] of pages) {
+    await page.goto(base + url, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const hit = await page.evaluate(() => {
+      const h1 = document.querySelector('h1');
+      if (!h1) return null;
+      const r = document.createRange(); r.selectNodeContents(h1);
+      const lines = [...r.getClientRects()];
+      const decos = [...document.querySelectorAll('section [aria-hidden="true"]')].filter((e) => e.offsetParent !== null || getComputedStyle(e).display !== 'none');
+      for (const d of decos) {
+        const b = d.getBoundingClientRect();
+        if (b.width === 0 || getComputedStyle(d).display === 'none') continue;
+        for (const l of lines) {
+          if (b.left < l.right && b.right > l.left && b.top < l.bottom && b.bottom > l.top) return true;
+        }
+      }
+      return false;
+    });
+    if (hit) { console.log(`CHEVAUCHEMENT flèche/titre : ${width}px ${url}`); overlaps++; }
+  }
+  await page.close();
+}
+console.log(`chevauchements : ${overlaps}`);
 await browser.close();
 JS
 

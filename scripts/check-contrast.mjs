@@ -43,6 +43,7 @@ const PAIRS = [
     ['marine-700', 'marine-50', 4.5],
     ['accent-600', 'blanc', 3],
     ['accent-500', 'marine-950', 3],
+    ['neutre-500', 'blanc', 3], // bordure des champs de formulaire (WCAG 1.4.11)
 ];
 
 // Fichiers dont tout le contenu est sur fond marine (texte orange clair autorisé)
@@ -80,6 +81,17 @@ for (const file of walk(jsDir)) {
     readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
         if (LIGHT_ORANGE_TEXT.test(line) && !line.includes('bg-marine-')) {
             console.log(`KO  texte orange clair hors fond marine : ${rel}:${i + 1}`);
+            failed = true;
+        }
+    });
+}
+
+// Bordure des champs de formulaire : ≥ 3:1 sur blanc (WCAG 1.4.11) → neutre-500 minimum
+const FIELDS = ['components/ui/Input.vue', 'components/ui/Select.vue', 'components/ui/Textarea.vue', 'components/showcase/PortfolioFilter.vue'];
+for (const rel of FIELDS) {
+    readFileSync(join(jsDir, rel), 'utf8').split('\n').forEach((line, i) => {
+        if (/border-neutre-(?:50|100|200|300|400)\b/.test(line)) {
+            console.log(`KO  bordure de champ trop pâle (< 3:1) : ${rel}:${i + 1}`);
             failed = true;
         }
     });
