@@ -32,6 +32,14 @@ class NumerotationTest extends TestCase
         $this->assertSame('F-2026-016', $this->suivant('facture', 2026));
     }
 
+    public function test_configured_start_applies_only_to_the_very_first_invoice(): void
+    {
+        config(['billing.invoice_start' => 15]);
+        $this->suivant('facture', 2026);
+
+        $this->assertSame('F-2027-001', $this->suivant('facture', 2027));
+    }
+
     public function test_rolled_back_transaction_does_not_consume_a_number(): void
     {
         try {

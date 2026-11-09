@@ -19,7 +19,10 @@ final class Numerotation
             throw new \InvalidArgumentException("Séquence inconnue : {$cle}");
         }
 
-        $depart = $cle === 'facture' ? max(1, (int) config('billing.invoice_start')) : 1;
+        // Le numéro de départ configuré ne vaut que pour la toute première facture (reprise d'une
+        // numérotation existante) ; les années suivantes repartent de 1.
+        $premiereFacture = $cle === 'facture' && ! DB::table('billing_sequences')->where('cle', 'facture')->exists();
+        $depart = $premiereFacture ? max(1, (int) config('billing.invoice_start')) : 1;
 
         DB::table('billing_sequences')->insertOrIgnore([
             'cle' => $cle, 'annee' => $annee, 'dernier_numero' => $depart - 1,

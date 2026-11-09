@@ -104,8 +104,36 @@ Tant que `DEPLOY_ENABLED` n'est pas défini, le workflow `Deploy` est ignoré (l
 - Un commit sur `main` déclenche `CI` puis `Deploy`, tous deux verts.
 - Le lendemain, `/var/backups/mysql/backup.log` contient une ligne `OK mbk_db`.
 
+## 7. Espace de gestion (devis et factures)
+
+L'espace privé `https://mbkisolation.com/admin` (connexion sur `/login`) sert à créer devis, factures d'acompte, factures finales et avoirs. Depuis cette version, `deploy.sh` lance `admin:check` **avant** de mettre la nouvelle version en ligne : sans compte de gestion dans le `.env`, le déploiement s'arrête et l'ancienne version reste en ligne. Avant le premier déploiement de cette version, compléter le `.env` du VPS :
+
+```bash
+cd /var/www/mbk-isolation
+openssl rand -base64 24   # un mot de passe par compte (12 caractères minimum en production)
+nano .env
+```
+
+| Variable | Rôle |
+|---|---|
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | compte du gérant (obligatoire) |
+| `ADMIN2_NAME`, `ADMIN2_EMAIL`, `ADMIN2_PASSWORD` | second compte, facultatif (Mehdi) ; vider `ADMIN2_EMAIL` puis redéployer supprime ce compte |
+| `COMPANY_LEGAL_FORM`, `COMPANY_ADDRESS`, `COMPANY_SIRET`, `COMPANY_VAT` (+ `COMPANY_NAME`) | mentions obligatoires des factures : **tant qu'elles manquent, aucune facture ne peut être émise** (les devis restent possibles) |
+| `COMPANY_CAPITAL`, `COMPANY_RCS` | affichés en pied de page s'ils sont renseignés |
+| `COMPANY_INSURANCE_NAME`, `COMPANY_INSURANCE_POLICY`, `COMPANY_INSURANCE_ZONE` | assurance professionnelle, affichée si renseignée |
+| `BILLING_INVOICE_START` | numéro de la **toute première** facture (ex. `15` pour continuer une numérotation Word arrêtée à F-2026-014) ; les années suivantes repartent de 1. À fixer **avant** la première facture : il n'a plus d'effet ensuite |
+
+Les comptes sont alignés sur le `.env` à chaque déploiement (mot de passe changé = appliqué). Un changement de `.env` seul se prend en compte par un redéploiement : `bash deploy.sh`.
+
+Points à connaître :
+
+- Une facture émise ne se modifie ni ne se supprime (obligation légale) : on la corrige par un avoir. La numérotation des factures et avoirs est continue, sans trou.
+- Le PDF de chaque facture est conservé à l'émission dans le volume `mbk_storage` (`storage/app/private/factures/`) : c'est lui qui part par mail. Ce volume n'est pas encore dans la sauvegarde nocturne (seule la base l'est) ; les factures restent régénérables depuis la base.
+- Les demandes du formulaire du site sont enregistrées en base (en plus du mail), visibles dans « Demandes » et purgées après 12 mois par le service `mbk_scheduler` (`model:prune` quotidien). À mentionner dans la politique de confidentialité.
+
 ## En cas de problème
 
-- Logs : `docker logs mbk_app`, `docker logs mbk_queue`, `docker logs mbk_web` (ou Dozzle).
+- Logs : `docker logs mbk_app`, `docker logs mbk_queue`, `docker logs mbk_scheduler`, `docker logs mbk_web` (ou Dozzle).
+- Déploiement refusé par `admin:check` : compléter `ADMIN_*` dans le `.env` (section 7) puis relancer `bash deploy.sh`.
 - Emails de devis en attente : `docker exec mbk_app php artisan queue:failed`.
 - Le déploiement n'affecte que les containers `mbk_*` ; le proxy n'est jamais rechargé par `deploy.sh`.
