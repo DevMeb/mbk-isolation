@@ -1,17 +1,11 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
+import ServiceIcon from '@/components/brand/ServiceIcon.vue';
 import ServiceImage from '@/components/showcase/ServiceImage.vue';
 
 defineProps({
     service: { type: Object, required: true },
 });
-
-const icons = {
-    thermometer: '🌡️',
-    'speaker-wave': '🔊',
-    fire: '🔥',
-    wrench: '🔧',
-};
 </script>
 
 <template>
@@ -23,7 +17,9 @@ const icons = {
             <ServiceImage :image="service.image" class="transition-transform duration-300 group-hover:scale-[1.03]" />
         </div>
         <div class="border-l-4 border-l-accent-500 p-6">
-            <span class="text-3xl" aria-hidden="true">{{ icons[service.icon] ?? '🛠️' }}</span>
+            <span class="inline-flex size-12 items-center justify-center rounded-sm bg-marine-900 text-accent-500">
+                <ServiceIcon :name="service.icon" class="size-6" />
+            </span>
             <h3 class="mt-4 text-lg font-semibold text-marine-900">{{ service.title }}</h3>
             <p class="mt-2 text-sm text-neutre-600">{{ service.summary }}</p>
         </div>
