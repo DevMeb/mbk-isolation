@@ -14,8 +14,9 @@ const allLinks = [
     { href: '/certifications', label: 'Certifications' },
     { href: '/devis', label: 'Demander un devis' },
 ];
-// « Réalisations » masqué tant qu'aucun vrai chantier n'est publié
-const links = computed(() => allLinks.filter((link) => link.href !== '/realisations' || usePage().props.hasRealisations));
+// « Réalisations » et « Certifications » masqués tant qu'il n'y a rien de réel à montrer
+const links = computed(() => allLinks.filter((link) => (link.href !== '/realisations' || usePage().props.hasRealisations)
+    && (link.href !== '/certifications' || usePage().props.hasCertifications)));
 </script>
 
 <template>

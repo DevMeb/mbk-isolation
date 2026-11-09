@@ -16,22 +16,12 @@ class CertificationSeeder extends Seeder
 {
     public function run(): void
     {
-        $certifications = [
-            [
-                'slug' => 'qualibat',
-                'name' => 'Qualibat',
-                'issuing_body' => 'Qualibat',
-                'logo' => 'images/certifications/qualibat.png',
-                'order' => 1,
-            ],
-            [
-                'slug' => 'nf-incendie',
-                'name' => 'Norme incendie NF',
-                'issuing_body' => 'AFNOR',
-                'logo' => 'images/certifications/nf-incendie.png',
-                'order' => 2,
-            ],
-        ];
+        // Uniquement les certifications CONFIRMÉES par MBK, avec le logo officiel fourni par
+        // l'organisme (marque protégée : jamais de logo sans certification réelle).
+        // En attente de confirmation (09/11/2026) — à remettre seulement si MBK les détient :
+        // ['slug' => 'qualibat', 'name' => 'Qualibat', 'issuing_body' => 'Qualibat', 'logo' => 'images/certifications/qualibat.png', 'order' => 1],
+        // ['slug' => 'nf-incendie', 'name' => 'Norme incendie NF', 'issuing_body' => 'AFNOR', 'logo' => 'images/certifications/nf-incendie.png', 'order' => 2],
+        $certifications = [];
 
         foreach ($certifications as $certification) {
             Certification::query()->updateOrCreate(['slug' => $certification['slug']], Arr::except($certification, 'slug'));

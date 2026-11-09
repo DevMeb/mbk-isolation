@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import ServiceIcon from '@/components/brand/ServiceIcon.vue';
 
 defineProps({
     certification: { type: Object, required: true },
@@ -18,11 +19,9 @@ const logoFailed = ref(false);
             class="h-16 object-contain"
             @error="logoFailed = true"
         >
-        <div
-            v-else
-            class="flex size-16 items-center justify-center rounded-full bg-marine-50 text-xl font-semibold text-marine-700"
-            aria-hidden="true"
-        >{{ certification.name.charAt(0) }}</div>
+        <span v-else class="inline-flex size-16 items-center justify-center rounded-sm bg-marine-900 text-accent-500">
+            <ServiceIcon name="certification" class="size-8" />
+        </span>
         <p class="font-semibold text-marine-900">{{ certification.name }}</p>
         <p v-if="certification.issuing_body" class="text-sm text-neutre-600">{{ certification.issuing_body }}</p>
     </div>

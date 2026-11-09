@@ -86,7 +86,7 @@ docker rm -f mbk_ip-test >/dev/null 2>&1
 echo "== 2. Contenu seedé"
 check "services" "$(count services)" 4
 check "chantiers" "$(count chantiers)" 0
-check "certifications" "$(count certifications)" 2
+check "certifications" "$(count certifications)" 0
 
 echo "== 3. Second déploiement (base conservée, pas de doublon)"
 run_deploy "$LOG_DIR/deploy2.log"; rc=$?
@@ -94,7 +94,7 @@ check "deploy.sh (2) code de sortie" "$rc" 0
 [ "$rc" = 0 ] || tail -20 "$LOG_DIR/deploy2.log"
 check "services après redéploiement" "$(count services)" 4
 check "chantiers après redéploiement" "$(count chantiers)" 0
-check "certifications après redéploiement" "$(count certifications)" 2
+check "certifications après redéploiement" "$(count certifications)" 0
 
 echo "== 4. Devis traité par la file d'attente"
 SERVICE_ID="$(docker exec mbk_db mysql -uroot -p"$ROOT_PW" -N -e "SELECT id FROM mbk_isolation.services ORDER BY id LIMIT 1" 2>/dev/null)"

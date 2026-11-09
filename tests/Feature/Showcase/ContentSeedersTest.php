@@ -20,7 +20,7 @@ class ContentSeedersTest extends TestCase
 
         $this->assertSame(4, Service::query()->count());
         $this->assertSame(0, Chantier::query()->count());
-        $this->assertSame(2, Certification::query()->count());
+        $this->assertSame(0, Certification::query()->count());
     }
 
     public function test_no_fictitious_chantier_is_published(): void
@@ -33,17 +33,25 @@ class ContentSeedersTest extends TestCase
         $this->assertSame(0, Chantier::query()->count());
     }
 
+    public function test_unconfirmed_certifications_are_not_published(): void
+    {
+        // Qualibat et « Norme incendie NF » non confirmées : retirées de la production au redéploiement
+        Certification::factory()->create(['slug' => 'qualibat']);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame(0, Certification::query()->count());
+    }
+
     public function test_edited_rows_are_restored_on_reseed(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         Service::query()->where('slug', 'calorifuge-thermique')->update(['title' => 'Modifié']);
-        Certification::query()->where('slug', 'qualibat')->update(['name' => 'Modifié']);
 
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame('Calorifuge thermique', Service::query()->where('slug', 'calorifuge-thermique')->value('title'));
-        $this->assertSame('Qualibat', Certification::query()->where('slug', 'qualibat')->value('name'));
     }
 
     public function test_rows_absent_from_seeders_are_deleted_on_reseed(): void
@@ -61,7 +69,7 @@ class ContentSeedersTest extends TestCase
 
         $this->assertSame(4, Service::query()->count());
         $this->assertSame(0, Chantier::query()->count());
-        $this->assertSame(2, Certification::query()->count());
+        $this->assertSame(0, Certification::query()->count());
         $this->assertFalse(Service::query()->where('slug', 'orphelin')->exists());
         $this->assertFalse(Chantier::query()->where('slug', 'orphelin')->exists());
         $this->assertFalse(Certification::query()->where('slug', 'orphelin')->exists());

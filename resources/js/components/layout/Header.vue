@@ -19,8 +19,9 @@ const allLinks = [
     { href: '/realisations', label: 'Réalisations' },
     { href: '/certifications', label: 'Certifications' },
 ];
-// « Réalisations » masqué tant qu'aucun vrai chantier n'est publié
-const links = computed(() => allLinks.filter((link) => link.href !== '/realisations' || page.props.hasRealisations));
+// « Réalisations » et « Certifications » masqués tant qu'il n'y a rien de réel à montrer
+const links = computed(() => allLinks.filter((link) => (link.href !== '/realisations' || page.props.hasRealisations)
+    && (link.href !== '/certifications' || page.props.hasCertifications)));
 
 const currentPath = computed(() => page.url.split('?')[0]);
 

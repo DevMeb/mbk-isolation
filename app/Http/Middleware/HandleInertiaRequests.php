@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Showcase\Models\Certification;
 use App\Showcase\Models\Chantier;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -21,6 +22,8 @@ class HandleInertiaRequests extends Middleware
             ],
             // Le lien « Réalisations » n'apparaît que s'il existe de vrais chantiers à montrer
             'hasRealisations' => fn () => Chantier::query()->exists(),
+            // Idem pour « Certifications » : rien n'est affiché tant qu'aucune n'est confirmée
+            'hasCertifications' => fn () => Certification::query()->exists(),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
             ],
