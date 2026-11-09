@@ -3,5 +3,5 @@
 return [
     'email' => env('COMPANY_EMAIL'),
     'phone' => env('COMPANY_PHONE'),
-    'area' => 'Intervention partout en France',
+    'area' => 'Intervention en Île-de-France',
 ];

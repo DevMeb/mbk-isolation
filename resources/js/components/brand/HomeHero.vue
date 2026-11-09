@@ -27,7 +27,7 @@ import { Link } from '@inertiajs/vue3';
         ></span>
         <div class="relative mx-auto flex max-w-6xl flex-col justify-center px-4 pb-28 pt-32 md:min-h-[70vh] md:pb-36 md:pt-40">
             <h1 class="max-w-3xl font-display text-4xl font-extrabold italic leading-[1.05] sm:text-6xl">
-                L'isolation de vos réseaux aérauliques, partout en France
+                L'isolation de vos réseaux aérauliques en Île-de-France
             </h1>
             <p class="mt-6 max-w-2xl text-lg text-marine-200">
                 MBK ISOLATION réalise le calorifuge thermique, l'isolation acoustique et la
