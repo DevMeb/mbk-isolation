@@ -20,7 +20,7 @@ const links = [
     <footer class="bg-marine-950 text-marine-200">
         <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-sm sm:grid-cols-2">
             <div>
-                <Logo variant="light" size="sm" />
+                <Logo variant="light" size="md" />
                 <p class="mt-4 max-w-sm">Calorifuge aéraulique — intervention sur toute la France.</p>
                 <ul class="mt-4 space-y-1">
                     <li v-if="company.area">{{ company.area }}</li>
