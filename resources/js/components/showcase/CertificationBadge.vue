@@ -9,7 +9,7 @@ const logoFailed = ref(false);
 </script>
 
 <template>
-    <div class="flex flex-col items-center gap-3 rounded-lg border border-neutre-200 p-6 text-center">
+    <div class="flex flex-col items-center gap-3 rounded-sm border border-neutre-200 bg-white p-6 text-center">
         <img
             v-if="certification.logo && !logoFailed"
             :src="`/${certification.logo}`"
@@ -20,7 +20,7 @@ const logoFailed = ref(false);
         >
         <div
             v-else
-            class="flex size-16 items-center justify-center rounded-full bg-neutre-100 text-xl font-semibold text-neutre-600"
+            class="flex size-16 items-center justify-center rounded-full bg-marine-50 text-xl font-semibold text-marine-700"
             aria-hidden="true"
         >{{ certification.name.charAt(0) }}</div>
         <p class="font-semibold text-marine-900">{{ certification.name }}</p>

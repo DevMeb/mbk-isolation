@@ -16,7 +16,7 @@ const icons = {
 <template>
     <Link
         :href="`/services/${service.slug}`"
-        class="block rounded-lg border border-neutre-200 p-6 transition-shadow duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
+        class="block rounded-sm border border-l-4 border-neutre-200 border-l-accent-500 bg-white p-6 transition-shadow duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
     >
         <span class="text-3xl" aria-hidden="true">{{ icons[service.icon] ?? '🛠️' }}</span>
         <h3 class="mt-4 text-lg font-semibold text-marine-900">{{ service.title }}</h3>

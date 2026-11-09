@@ -28,7 +28,7 @@ function applyFilter(key, value) {
             <span class="sr-only">Filtrer par service</span>
             <select
                 :value="filters.service_id ?? ''"
-                class="rounded-md border border-neutre-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500 transition-colors duration-150"
+                class="rounded-md border border-neutre-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600 transition-colors duration-150"
                 @change="applyFilter('service_id', $event.target.value)"
             >
                 <option value="">Tous les services</option>
@@ -42,7 +42,7 @@ function applyFilter(key, value) {
             <span class="sr-only">Filtrer par secteur</span>
             <select
                 :value="filters.sector ?? ''"
-                class="rounded-md border border-neutre-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500 transition-colors duration-150"
+                class="rounded-md border border-neutre-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600 transition-colors duration-150"
                 @change="applyFilter('sector', $event.target.value)"
             >
                 <option v-for="sector in sectors" :key="sector.value" :value="sector.value">

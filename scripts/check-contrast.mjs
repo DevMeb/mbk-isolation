@@ -40,6 +40,7 @@ const PAIRS = [
     ['marine-200', 'marine-900', 4.5],
     ['marine-100', 'marine-950', 4.5],
     ['marine-100', 'marine-900', 4.5],
+    ['marine-700', 'marine-50', 4.5],
     ['accent-600', 'blanc', 3],
     ['accent-500', 'marine-950', 3],
 ];

@@ -20,7 +20,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 <template>
     <div
         role="status"
-        class="fixed inset-x-4 top-4 z-50 mx-auto flex w-fit max-w-full sm:inset-x-0 items-center rounded-md bg-accent-600 px-4 py-3 text-white shadow-lg"
+        class="fixed inset-x-4 top-4 z-50 mx-auto flex w-fit max-w-full sm:inset-x-0 items-center rounded-sm border-l-4 border-accent-500 bg-marine-900 px-4 py-3 text-white shadow-lg"
     >
         {{ message }}
         <button type="button" class="ml-3 rounded-sm text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="Fermer" @click="emit('dismiss')"><span aria-hidden="true">×</span></button>

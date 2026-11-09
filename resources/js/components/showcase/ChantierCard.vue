@@ -9,7 +9,7 @@ const imageFailed = ref(false);
 </script>
 
 <template>
-    <article class="overflow-hidden rounded-lg border border-neutre-200">
+    <article class="overflow-hidden rounded-sm border border-neutre-200 bg-white">
         <img
             v-if="chantier.cover_image && !imageFailed"
             :src="`/${chantier.cover_image}`"
@@ -20,7 +20,7 @@ const imageFailed = ref(false);
         >
         <div
             v-else
-            class="flex h-48 w-full items-center justify-center bg-neutre-100 text-sm text-neutre-600"
+            class="flex h-48 w-full items-center justify-center bg-marine-50 text-sm text-marine-700"
             aria-hidden="true"
         >Photo à venir</div>
         <div class="p-4">
