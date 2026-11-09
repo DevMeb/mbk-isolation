@@ -82,8 +82,18 @@ La dernière ligne doit être `Déploiement terminé avec succès.` Le script s'
 
 Sur GitHub, dépôt `DevMeb/mbk-isolation` → **Settings → Secrets and variables → Actions** :
 
-- **Secrets** (mêmes valeurs que pour le site `lum`) : `VPS_HOST`, `VPS_USERNAME`, `VPS_SSH_KEY`.
+Le CD utilise une **clé SSH dédiée, restreinte à `deploy.sh`** (elle ne permet ni shell, ni tunnel). Sur le VPS :
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/mbk_cd -N "" -C "github-cd-mbk-isolation"
+echo "command=\"bash /var/www/mbk-isolation/deploy.sh\",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty $(cat ~/.ssh/mbk_cd.pub)" >> ~/.ssh/authorized_keys
+cat ~/.ssh/mbk_cd   # à copier dans le secret VPS_SSH_KEY, puis : rm ~/.ssh/mbk_cd
+```
+
+- **Secrets** : `VPS_HOST` = `87.106.98.119`, `VPS_USERNAME` = `mehdi`, `VPS_SSH_KEY` = la clé privée ci-dessus (de `-----BEGIN` à `-----END` inclus).
 - **Variables** : `DEPLOY_ENABLED` = `true`.
+
+Pour révoquer le CD : supprimer la ligne `github-cd-mbk-isolation` de `~/.ssh/authorized_keys` sur le VPS.
 
 Tant que `DEPLOY_ENABLED` n'est pas défini, le workflow `Deploy` est ignoré (la CI tourne quand même).
 
