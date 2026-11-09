@@ -8,9 +8,9 @@ defineProps({
 });
 
 const variants = {
-    primary: 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:outline-primary-600',
-    secondary: 'bg-secondary-100 text-secondary-900 hover:bg-secondary-200 focus-visible:outline-secondary-400',
-    ghost: 'bg-transparent text-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600',
+    primary: 'bg-accent-600 text-white hover:bg-accent-700 focus-visible:outline-accent-600',
+    secondary: 'bg-neutre-100 text-marine-900 hover:bg-neutre-200 focus-visible:outline-neutre-400',
+    ghost: 'bg-transparent text-accent-700 hover:bg-accent-50 focus-visible:outline-accent-600',
     danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600',
 };
 

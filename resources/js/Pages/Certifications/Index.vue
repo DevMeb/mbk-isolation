@@ -10,7 +10,7 @@ defineProps({
 <template>
     <PublicLayout title="Certifications & normes — MBK ISOLATION">
         <section class="mx-auto max-w-6xl px-4 py-16">
-            <h1 class="text-3xl font-bold text-secondary-900">Certifications & normes</h1>
+            <h1 class="text-3xl font-bold text-marine-900">Certifications & normes</h1>
             <div v-if="certifications.length" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <CertificationBadge
                     v-for="certification in certifications"
@@ -18,7 +18,7 @@ defineProps({
                     :certification="certification"
                 />
             </div>
-            <p v-else class="mt-8 text-secondary-600">Nos certifications seront bientôt présentées ici.</p>
+            <p v-else class="mt-8 text-neutre-600">Nos certifications seront bientôt présentées ici.</p>
         </section>
     </PublicLayout>
 </template>
