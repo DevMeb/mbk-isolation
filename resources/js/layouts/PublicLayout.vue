@@ -1,7 +1,12 @@
 <script setup>
-import { Head } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { Head, usePage } from '@inertiajs/vue3';
 import Header from '@/components/layout/Header.vue';
 import Footer from '@/components/layout/Footer.vue';
+
+const page = usePage();
+// Sur l'accueil, le header se pose en transparent sur le grand bandeau marine
+const overlayHeader = computed(() => page.component === 'Home');
 
 defineProps({
     title: { type: String, default: 'MBK ISOLATION — Calorifuge aéraulique' },
@@ -26,7 +31,7 @@ defineProps({
             href="#contenu"
             class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-marine-900 focus:ring-2 focus:ring-accent-600"
         >Aller au contenu</a>
-        <Header />
+        <Header :overlay="overlayHeader" />
         <main id="contenu" class="flex-1">
             <slot />
         </main>

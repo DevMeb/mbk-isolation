@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#001E36">
     <title inertia>MBK ISOLATION — Calorifuge aéraulique</title>
     <meta data-inertia="description" name="description" content="MBK ISOLATION réalise l'isolation thermique, acoustique et la protection incendie de vos réseaux aérauliques, partout en France.">
     <meta data-inertia="og:title" property="og:title" content="MBK ISOLATION — Calorifuge aéraulique">

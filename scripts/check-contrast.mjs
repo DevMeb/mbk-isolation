@@ -38,6 +38,8 @@ const PAIRS = [
     ['blanc', 'marine-950', 4.5],
     ['marine-200', 'marine-950', 4.5],
     ['marine-200', 'marine-900', 4.5],
+    ['marine-100', 'marine-950', 4.5],
+    ['marine-100', 'marine-900', 4.5],
     ['accent-600', 'blanc', 3],
     ['accent-500', 'marine-950', 3],
 ];
@@ -45,6 +47,7 @@ const PAIRS = [
 // Fichiers dont tout le contenu est sur fond marine (texte orange clair autorisé)
 const DARK_CONTEXT = [
     'components/layout/Footer.vue',
+    'components/layout/Header.vue',
     'components/brand/Logo.vue',
     'components/brand/PageBanner.vue',
     'components/brand/HomeHero.vue',

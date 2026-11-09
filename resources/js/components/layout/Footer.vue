@@ -1,24 +1,43 @@
 <script setup>
 import { computed } from 'vue';
-import { usePage } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
+import Logo from '@/components/brand/Logo.vue';
 
 const company = computed(() => usePage().props.company ?? {});
 const phoneHref = computed(() => `tel:${(company.value.phone ?? '').replace(/[^\d+]/g, '')}`);
 
-const linkClass = 'rounded-sm underline-offset-2 transition-colors duration-150 hover:text-marine-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600';
+const linkClass = 'rounded-sm underline-offset-2 transition-colors duration-150 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-marine-950';
+
+const links = [
+    { href: '/services', label: 'Services' },
+    { href: '/realisations', label: 'Réalisations' },
+    { href: '/certifications', label: 'Certifications' },
+    { href: '/devis', label: 'Demander un devis' },
+];
 </script>
 
 <template>
-    <footer class="border-t border-neutre-200 bg-neutre-50">
-        <div class="mx-auto max-w-6xl px-4 py-10 text-sm text-neutre-600">
-            <p class="font-semibold text-marine-900">MBK ISOLATION</p>
-            <p class="mt-2">Calorifuge aéraulique — intervention sur toute la France.</p>
-            <ul class="mt-4 space-y-1">
-                <li v-if="company.area">{{ company.area }}</li>
-                <li v-if="company.email"><a :href="`mailto:${company.email}`" :class="linkClass">{{ company.email }}</a></li>
-                <li v-if="company.phone"><a :href="phoneHref" :class="linkClass">{{ company.phone }}</a></li>
-            </ul>
-            <p class="mt-4">&copy; {{ new Date().getFullYear() }} MBK ISOLATION. Tous droits réservés.</p>
+    <footer class="bg-marine-950 text-marine-200">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-sm sm:grid-cols-2">
+            <div>
+                <Logo variant="light" size="sm" />
+                <p class="mt-4 max-w-sm">Calorifuge aéraulique — intervention sur toute la France.</p>
+                <ul class="mt-4 space-y-1">
+                    <li v-if="company.area">{{ company.area }}</li>
+                    <li v-if="company.email"><a :href="`mailto:${company.email}`" :class="linkClass">{{ company.email }}</a></li>
+                    <li v-if="company.phone"><a :href="phoneHref" :class="linkClass">{{ company.phone }}</a></li>
+                </ul>
+            </div>
+            <nav aria-label="Navigation de pied de page" class="sm:justify-self-end">
+                <ul class="space-y-2">
+                    <li v-for="link in links" :key="link.href">
+                        <Link :href="link.href" :class="linkClass">{{ link.label }}</Link>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="border-t border-marine-800">
+            <p class="mx-auto max-w-6xl px-4 py-4 text-xs">&copy; {{ new Date().getFullYear() }} MBK ISOLATION. Tous droits réservés.</p>
         </div>
     </footer>
 </template>
