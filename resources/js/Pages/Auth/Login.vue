@@ -23,7 +23,7 @@ function submit() {
                 <Input v-model="form.email" label="Adresse e-mail" type="email" name="email" autocomplete="username" required :error="form.errors.email" />
                 <Input v-model="form.password" label="Mot de passe" type="password" name="password" autocomplete="current-password" required :error="form.errors.password" />
                 <label class="flex items-center gap-2 text-sm text-neutre-700">
-                    <input v-model="form.remember" type="checkbox" name="remember" class="size-4 rounded-sm border-neutre-500 text-accent-600 focus:ring-accent-600">
+                    <input v-model="form.remember" type="checkbox" name="remember" class="size-4 rounded-sm border-neutre-500 accent-accent-600 focus:ring-accent-600">
                     Rester connecté
                 </label>
                 <Button type="submit" class="w-full" :loading="form.processing">Se connecter</Button>

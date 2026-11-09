@@ -53,6 +53,7 @@ const DARK_CONTEXT = [
     'components/brand/Logo.vue',
     'components/brand/PageBanner.vue',
     'components/brand/HomeHero.vue',
+    'layouts/AdminLayout.vue', // texte orange uniquement dans l'en-tête marine-950
 ];
 
 let failed = false;

@@ -41,7 +41,7 @@ function enregistrer() {
             <Input v-model="form.email" label="Adresse e-mail" type="email" name="email" :error="form.errors.email" />
             <Input v-model="form.telephone" label="Téléphone" type="tel" name="telephone" :error="form.errors.telephone" />
             <label class="flex items-start gap-3 rounded-sm border border-neutre-200 bg-white p-4">
-                <input v-model="form.sous_traitance" type="checkbox" name="sous_traitance" class="mt-1 size-5 rounded-sm border-neutre-500 text-accent-600 focus:ring-accent-600">
+                <input v-model="form.sous_traitance" type="checkbox" name="sous_traitance" class="mt-1 size-5 rounded-sm border-neutre-500 accent-accent-600 focus:ring-accent-600">
                 <span>
                     <span class="block font-semibold">Donneur d'ordre en sous-traitance</span>
                     <span class="block text-sm text-neutre-600">L'autoliquidation de la TVA sera proposée par défaut sur ses devis.</span>

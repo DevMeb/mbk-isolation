@@ -38,7 +38,7 @@ function enregistrer() {
                 <Input v-model="form.prix_unitaire" label="Prix HT habituel (€)" name="prix_unitaire" inputmode="decimal" :error="form.errors.prix_unitaire" />
             </div>
             <label class="flex items-center gap-3">
-                <input v-model="form.actif" type="checkbox" name="actif" class="size-5 rounded-sm border-neutre-500 text-accent-600 focus:ring-accent-600">
+                <input v-model="form.actif" type="checkbox" name="actif" class="size-5 rounded-sm border-neutre-500 accent-accent-600 focus:ring-accent-600">
                 Proposée dans les devis
             </label>
             <Button type="submit" :loading="form.processing">Enregistrer</Button>
