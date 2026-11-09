@@ -2,6 +2,7 @@
 
 use App\Admin\Http\Controllers\DashboardController;
 use App\Auth\Http\Controllers\LoginController;
+use App\Billing\Http\Controllers\AvoirController;
 use App\Billing\Http\Controllers\CatalogueItemController;
 use App\Billing\Http\Controllers\ClientController;
 use App\Billing\Http\Controllers\DevisController;
@@ -10,6 +11,7 @@ use App\Billing\Http\Controllers\DevisStatutController;
 use App\Billing\Http\Controllers\DupliquerDevisController;
 use App\Billing\Http\Controllers\FactureAcompteController;
 use App\Billing\Http\Controllers\FactureController;
+use App\Billing\Http\Controllers\FactureFinaleController;
 use Illuminate\Support\Facades\Route;
 
 // Chargé par App\Admin\AdminServiceProvider (groupe « web »). Pas d'inscription publique.
@@ -27,7 +29,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('devis/{devis}/pdf', [DevisDocumentController::class, 'pdf'])->name('devis.pdf');
     Route::post('devis/{devis}/envoyer', [DevisDocumentController::class, 'envoyer'])->name('devis.envoyer');
     Route::post('devis/{devis}/acompte', FactureAcompteController::class)->name('devis.acompte');
+    Route::post('devis/{devis}/finale', FactureFinaleController::class)->name('devis.finale');
     Route::get('factures', [FactureController::class, 'index'])->name('factures.index');
     Route::get('factures/{facture}', [FactureController::class, 'show'])->name('factures.show');
     Route::get('factures/{facture}/pdf', [FactureController::class, 'pdf'])->name('factures.pdf');
+    Route::post('factures/{facture}/avoir', AvoirController::class)->name('factures.avoir');
 });

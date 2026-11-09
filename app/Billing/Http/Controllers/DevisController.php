@@ -7,6 +7,7 @@ use App\Billing\Http\Requests\SaveDevisRequest;
 use App\Billing\Models\CatalogueItem;
 use App\Billing\Models\Client;
 use App\Billing\Models\Devis;
+use App\Billing\Models\Facture;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -38,9 +39,12 @@ class DevisController
 
     public function show(Devis $devis): Response
     {
-        $devis->load('client', 'lignes');
+        $devis->load('client', 'lignes', 'factures.client:id,nom');
 
-        return Inertia::render('Admin/Devis/Show', ['devis' => $this->presenter($devis)]);
+        return Inertia::render('Admin/Devis/Show', [
+            'devis' => $this->presenter($devis),
+            'factures' => $devis->factures->map(fn (Facture $f) => FactureController::resume($f)),
+        ]);
     }
 
     public function edit(Devis $devis): Response|RedirectResponse

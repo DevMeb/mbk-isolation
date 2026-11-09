@@ -7,6 +7,7 @@ use App\Billing\TypeFacture;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 /**
  * Facture, facture d'acompte ou avoir ÉMIS. Obligation légale : une fois émise, elle n'est
@@ -63,6 +64,30 @@ class Facture extends Model
     public function avoirs(): HasMany
     {
         return $this->hasMany(self::class, 'facture_origine_id');
+    }
+
+    /** Montant HT encore dû après les avoirs émis sur cette facture (centimes). */
+    public function resteHtCentimes(): int
+    {
+        return $this->total_ht_centimes + (int) $this->avoirs()->sum('total_ht_centimes');
+    }
+
+    /** Montant TTC encore dû après les avoirs émis sur cette facture (centimes). */
+    public function resteTtcCentimes(): int
+    {
+        return $this->total_ttc_centimes + (int) $this->avoirs()->sum('total_ttc_centimes');
+    }
+
+    /**
+     * Acomptes du même devis émis avant cette facture et non entièrement annulés par un avoir.
+     *
+     * @return Collection<int, Facture>
+     */
+    public function acomptesDeduits(): Collection
+    {
+        return self::query()->where('devis_id', $this->devis_id)->where('type', TypeFacture::Acompte)
+            ->when($this->exists, fn ($q) => $q->where('id', '<', $this->id))
+            ->orderBy('id')->get()->filter(fn (Facture $a) => $a->resteTtcCentimes() > 0)->values();
     }
 
     public function lignes(): HasMany

@@ -4,6 +4,7 @@ namespace App\Billing\Http\Controllers;
 
 use App\Billing\Models\Facture;
 use App\Billing\Pdf;
+use App\Billing\TypeFacture;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -34,6 +35,7 @@ class FactureController
                 'total_tva_centimes' => $facture->total_tva_centimes, 'total_ttc_centimes' => $facture->total_ttc_centimes,
                 'deductions_centimes' => $facture->deductions_centimes, 'retenue_centimes' => $facture->retenue_centimes,
                 'date_prestation' => $facture->date_prestation->toDateString(),
+                'reste_ht_centimes' => $facture->type === TypeFacture::Avoir ? 0 : $facture->resteHtCentimes(),
                 'lignes' => $facture->lignes->map->only(['id', 'designation', 'description', 'quantite', 'unite', 'prix_unitaire_centimes', 'total_ht_centimes']),
             ],
         ]);

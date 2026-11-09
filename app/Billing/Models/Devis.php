@@ -33,6 +33,11 @@ class Devis extends Model
         return $this->belongsTo(Client::class);
     }
 
+    public function factures(): HasMany
+    {
+        return $this->hasMany(Facture::class)->orderBy('id');
+    }
+
     public function lignes(): HasMany
     {
         return $this->hasMany(DevisLigne::class)->orderBy('ordre');

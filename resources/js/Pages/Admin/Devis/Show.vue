@@ -1,5 +1,5 @@
 <script setup>
-import { router, useForm } from '@inertiajs/vue3';
+import { Link, router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import BoutonLien from '@/components/admin/BoutonLien.vue';
 import StatutBadge from '@/components/admin/StatutBadge.vue';
@@ -9,6 +9,7 @@ import { euros } from '@/utils/montants';
 
 const props = defineProps({
     devis: { type: Object, required: true },
+    factures: { type: Array, default: () => [] },
 });
 
 const date = (iso) => new Date(iso).toLocaleDateString('fr-FR');
@@ -22,6 +23,14 @@ const acompte = useForm({ montant: '' });
 function facturerAcompte() {
     acompte.post(`/admin/devis/${props.devis.id}/acompte`);
 }
+const finale = useForm({
+    quantites: Object.fromEntries(props.devis.lignes.map((l) => [l.id, String(Number(l.quantite)).replace(".", ",")])),
+    retenue: false,
+});
+function facturerFinale() {
+    finale.post(`/admin/devis/${props.devis.id}/finale`);
+}
+const erreurFinale = (id) => finale.errors[`quantites.${id}`];
 function envoyer() {
     envoi.post(`/admin/devis/${props.devis.id}/envoyer`, { preserveScroll: true });
 }
@@ -82,6 +91,46 @@ function dupliquer() {
                 </div>
                 <Button type="submit" :loading="acompte.processing">Facturer l'acompte</Button>
             </form>
+
+            <form
+                v-if="devis.statut === 'accepte'"
+                class="space-y-4 rounded-sm border border-neutre-200 bg-white p-4"
+                novalidate
+                @submit.prevent="facturerFinale"
+            >
+                <h2 class="font-semibold">Facture finale</h2>
+                <p class="text-sm text-neutre-600">Ajustez les quantités réellement posées (0 retire la ligne). Les acomptes déjà facturés sont déduits.</p>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <Input
+                        v-for="l in devis.lignes"
+                        :key="l.id"
+                        v-model="finale.quantites[l.id]"
+                        :label="`${l.designation} (${l.unite})`"
+                        :name="`quantites[${l.id}]`"
+                        inputmode="decimal"
+                        :error="erreurFinale(l.id)"
+                    />
+                </div>
+                <label class="flex items-start gap-3">
+                    <input v-model="finale.retenue" type="checkbox" name="retenue" class="mt-1 size-5 rounded-sm border-neutre-500 accent-accent-600 focus:ring-accent-600">
+                    <span>
+                        <span class="block font-semibold">Retenue de garantie de 5 %</span>
+                        <span class="block text-sm text-neutre-600">Déduite du net à payer, encaissée plus tard.</span>
+                    </span>
+                </label>
+                <p v-if="finale.errors.facture || finale.errors.quantites" class="text-sm font-semibold text-red-700" role="alert">{{ finale.errors.facture || finale.errors.quantites }}</p>
+                <Button type="submit" :loading="finale.processing">Émettre la facture finale</Button>
+            </form>
+
+            <section v-if="factures.length" class="rounded-sm border border-neutre-200 bg-white p-4">
+                <h2 class="font-semibold">Factures de ce devis</h2>
+                <ul class="mt-2 divide-y divide-neutre-100 text-sm">
+                    <li v-for="f in factures" :key="f.id" class="flex flex-wrap justify-between gap-2 py-2">
+                        <Link :href="`/admin/factures/${f.id}`" class="font-semibold text-accent-700 underline">{{ f.type_libelle }} {{ f.numero }}</Link>
+                        <span>{{ euros(f.net_a_payer_centimes) }}</span>
+                    </li>
+                </ul>
+            </section>
 
             <dl class="grid gap-4 rounded-sm border border-neutre-200 bg-white p-4 sm:grid-cols-2">
                 <div>

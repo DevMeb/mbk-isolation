@@ -77,7 +77,7 @@
         <tr><td>Total TTC</td><td class="droite">{{ Format::euros($facture->total_ttc_centimes) }}</td></tr>
     @endif
     @if ($facture->deductions_centimes)
-        <tr><td>Acomptes déjà facturés</td><td class="droite">− {{ Format::euros($facture->deductions_centimes) }}</td></tr>
+        <tr><td>Acomptes déjà facturés <span style="white-space:nowrap">({{ $facture->acomptesDeduits()->pluck('numero')->implode(', ') }})</span></td><td class="droite">− {{ Format::euros($facture->deductions_centimes) }}</td></tr>
     @endif
     @if ($facture->retenue_centimes)
         <tr><td>Retenue de garantie ({{ Format::pourcentage($facture->retenue_garantie_pourcentage) }})</td><td class="droite">− {{ Format::euros($facture->retenue_centimes) }}</td></tr>

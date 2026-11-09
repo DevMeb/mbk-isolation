@@ -81,8 +81,6 @@ class EmettreFacture
     /** Régime de TVA des factures d'un devis : celui de la première facture émise, sinon celui du devis. */
     public static function regimeDuDevis(Devis $devis): RegimeTva
     {
-        return Facture::query()->where('devis_id', $devis->id)->orderBy('id')->value('regime_tva') !== null
-            ? RegimeTva::from(Facture::query()->where('devis_id', $devis->id)->orderBy('id')->value('regime_tva'))
-            : $devis->regime_tva;
+        return Facture::query()->where('devis_id', $devis->id)->orderBy('id')->first()?->regime_tva ?? $devis->regime_tva;
     }
 }

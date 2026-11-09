@@ -1,11 +1,18 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import Button from '@/components/ui/Button.vue';
+import Input from '@/components/ui/Input.vue';
 import { euros } from '@/utils/montants';
 
-defineProps({
+const props = defineProps({
     facture: { type: Object, required: true },
 });
+
+const avoir = useForm({ montant: '', motif: '' });
+function emettreAvoir() {
+    avoir.post(`/admin/factures/${props.facture.id}/avoir`);
+}
 
 const date = (iso) => new Date(iso).toLocaleDateString('fr-FR');
 const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
@@ -50,7 +57,26 @@ const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigit
                 <p v-if="facture.mention_tva" class="pt-2 text-xs text-neutre-600">{{ facture.mention_tva }}</p>
             </dl>
 
-            <p class="text-xs text-neutre-600">Une facture émise ne se modifie pas : pour la corriger, émettez un avoir.</p>
+            <ul v-if="facture.avoirs.length" class="space-y-1 text-sm">
+                <li v-for="a in facture.avoirs" :key="a.id">
+                    Avoir <Link :href="`/admin/factures/${a.id}`" class="font-semibold text-accent-700 underline">{{ a.numero }}</Link> : {{ euros(a.net_a_payer_centimes) }}
+                </li>
+            </ul>
+
+            <form
+                v-if="facture.reste_ht_centimes > 0"
+                class="space-y-3 rounded-sm border border-neutre-200 bg-white p-4"
+                novalidate
+                @submit.prevent="emettreAvoir"
+            >
+                <h2 class="font-semibold">Émettre un avoir</h2>
+                <p class="text-sm text-neutre-600">Une facture émise ne se modifie pas : pour la corriger, émettez un avoir (au plus {{ euros(facture.reste_ht_centimes) }} HT).</p>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <Input v-model="avoir.montant" label="Montant HT de l'avoir" name="montant" inputmode="decimal" required :error="avoir.errors.montant" />
+                    <Input v-model="avoir.motif" label="Motif" name="motif" required :error="avoir.errors.motif" />
+                </div>
+                <Button type="submit" variant="secondary" :loading="avoir.processing">Émettre l'avoir</Button>
+            </form>
         </div>
     </AdminLayout>
 </template>
