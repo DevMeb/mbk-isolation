@@ -5,6 +5,7 @@ use App\Auth\Http\Controllers\LoginController;
 use App\Billing\Http\Controllers\CatalogueItemController;
 use App\Billing\Http\Controllers\ClientController;
 use App\Billing\Http\Controllers\DevisController;
+use App\Billing\Http\Controllers\DevisDocumentController;
 use App\Billing\Http\Controllers\DevisStatutController;
 use App\Billing\Http\Controllers\DupliquerDevisController;
 use Illuminate\Support\Facades\Route;
@@ -21,4 +22,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('devis', DevisController::class)->except(['destroy'])->parameters(['devis' => 'devis']);
     Route::patch('devis/{devis}/statut', DevisStatutController::class)->name('devis.statut');
     Route::post('devis/{devis}/dupliquer', DupliquerDevisController::class)->name('devis.dupliquer');
+    Route::get('devis/{devis}/pdf', [DevisDocumentController::class, 'pdf'])->name('devis.pdf');
+    Route::post('devis/{devis}/envoyer', [DevisDocumentController::class, 'envoyer'])->name('devis.envoyer');
 });

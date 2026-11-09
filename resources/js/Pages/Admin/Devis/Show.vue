@@ -1,9 +1,10 @@
 <script setup>
-import { router } from '@inertiajs/vue3';
+import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import BoutonLien from '@/components/admin/BoutonLien.vue';
 import StatutBadge from '@/components/admin/StatutBadge.vue';
 import Button from '@/components/ui/Button.vue';
+import Input from '@/components/ui/Input.vue';
 import { euros } from '@/utils/montants';
 
 const props = defineProps({
@@ -16,6 +17,11 @@ const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigit
 function statut(valeur) {
     router.patch(`/admin/devis/${props.devis.id}/statut`, { statut: valeur }, { preserveScroll: true });
 }
+const envoi = useForm({ destinataire: props.devis.client.email ?? '' });
+function envoyer() {
+    envoi.post(`/admin/devis/${props.devis.id}/envoyer`, { preserveScroll: true });
+}
+
 function dupliquer() {
     router.post(`/admin/devis/${props.devis.id}/dupliquer`);
 }
@@ -26,6 +32,12 @@ function dupliquer() {
         <template #actions>
             <div class="flex flex-wrap gap-2">
                 <BoutonLien v-if="devis.modifiable" :href="`/admin/devis/${devis.id}/edit`">Modifier</BoutonLien>
+                <a
+                    :href="`/admin/devis/${devis.id}/pdf`"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center rounded-sm border border-marine-900 px-4 py-2.5 font-semibold text-marine-900 transition-colors duration-150 hover:bg-marine-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2"
+                >Aperçu PDF</a>
                 <Button variant="secondary" @click="dupliquer">Dupliquer</Button>
             </div>
         </template>
@@ -35,6 +47,19 @@ function dupliquer() {
                 <StatutBadge :statut="devis.statut" :libelle="devis.statut_libelle" />
                 <span class="text-sm text-neutre-600">Du {{ date(devis.date) }}, valable jusqu'au {{ date(devis.valide_jusqu_au) }}</span>
             </div>
+
+            <form
+                v-if="devis.statut === 'brouillon' || devis.statut === 'envoye'"
+                class="flex flex-wrap items-end gap-3 rounded-sm border border-neutre-200 bg-white p-4"
+                novalidate
+                @submit.prevent="envoyer"
+            >
+                <div class="min-w-64 flex-1">
+                    <Input v-model="envoi.destinataire" label="Envoyer le devis à" type="email" name="destinataire" required :error="envoi.errors.destinataire" />
+                </div>
+                <Button type="submit" :loading="envoi.processing">{{ devis.statut === 'envoye' ? 'Renvoyer' : 'Envoyer' }}</Button>
+                <p v-if="devis.envoye_le" class="w-full text-sm text-neutre-600">Envoyé le {{ new Date(devis.envoye_le).toLocaleString('fr-FR') }}. Une copie part à l'adresse de MBK.</p>
+            </form>
 
             <div v-if="devis.statut === 'envoye'" class="flex flex-wrap items-center gap-3 rounded-sm border border-neutre-200 bg-white p-4">
                 <span class="font-semibold">Réponse du client :</span>
