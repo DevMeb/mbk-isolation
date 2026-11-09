@@ -46,16 +46,16 @@ nano .env                 # remplir DB_PASSWORD, DB_ROOT_PASSWORD, MAIL_PASSWORD
 
 ## 3. Certificat HTTPS
 
-```bash
-# 3a. Configuration HTTP seule (sert le challenge Let's Encrypt)
-cp /var/www/mbk-isolation/deploy/proxy/mbkisolation.com.http-only.conf /var/www/proxy/conf.d/mbkisolation.com.conf
-docker exec nginx_proxy nginx -t && docker exec nginx_proxy nginx -s reload
+Pré-requis : `mbkisolation.com` et `www.mbkisolation.com` pointent vers le VPS (vérifier : `getent hosts mbkisolation.com www.mbkisolation.com`). Le challenge Let's Encrypt est servi par le site par défaut du proxy (`00-default.conf`), aucun fichier provisoire n'est à poser.
 
-# 3b. Obtention du certificat (mbkisolation.com + www)
+```bash
+# 3a. Obtention du certificat (mbkisolation.com + www) ; --dry-run d'abord pour ne pas consommer le quota en cas d'erreur
+docker compose -f /var/www/proxy/docker-compose.yaml run --rm certbot certonly --dry-run \
+  --webroot -w /var/www/certbot -d mbkisolation.com -d www.mbkisolation.com
 docker compose -f /var/www/proxy/docker-compose.yaml run --rm certbot certonly \
   --webroot -w /var/www/certbot -d mbkisolation.com -d www.mbkisolation.com
 
-# 3c. Configuration finale HTTPS
+# 3b. Configuration HTTPS
 cp /var/www/mbk-isolation/deploy/proxy/mbkisolation.com.conf /var/www/proxy/conf.d/mbkisolation.com.conf
 docker exec nginx_proxy nginx -t && docker exec nginx_proxy nginx -s reload
 ```
