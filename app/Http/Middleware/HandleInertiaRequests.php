@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Showcase\Models\Chantier;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -18,6 +19,8 @@ class HandleInertiaRequests extends Middleware
                 'phone' => config('company.phone'),
                 'area' => config('company.area'),
             ],
+            // Le lien « Réalisations » n'apparaît que s'il existe de vrais chantiers à montrer
+            'hasRealisations' => fn () => Chantier::query()->exists(),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
             ],

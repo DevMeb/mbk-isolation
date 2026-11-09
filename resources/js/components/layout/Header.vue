@@ -13,12 +13,14 @@ const mobileOpen = ref(false);
 const menuButton = ref(null);
 const page = usePage();
 
-const links = [
+const allLinks = [
     { href: '/', label: 'Accueil' },
     { href: '/services', label: 'Services' },
     { href: '/realisations', label: 'Réalisations' },
     { href: '/certifications', label: 'Certifications' },
 ];
+// « Réalisations » masqué tant qu'aucun vrai chantier n'est publié
+const links = computed(() => allLinks.filter((link) => link.href !== '/realisations' || page.props.hasRealisations));
 
 const currentPath = computed(() => page.url.split('?')[0]);
 

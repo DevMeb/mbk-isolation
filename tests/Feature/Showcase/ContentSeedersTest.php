@@ -19,8 +19,18 @@ class ContentSeedersTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame(4, Service::query()->count());
-        $this->assertSame(4, Chantier::query()->count());
+        $this->assertSame(0, Chantier::query()->count());
         $this->assertSame(2, Certification::query()->count());
+    }
+
+    public function test_no_fictitious_chantier_is_published(): void
+    {
+        // Les exemples fictifs des débuts doivent disparaître de la production au redéploiement
+        Chantier::factory()->create(['slug' => 'entrepot-logistique-lyon', 'service_id' => Service::factory()->create()->id]);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame(0, Chantier::query()->count());
     }
 
     public function test_edited_rows_are_restored_on_reseed(): void
@@ -28,13 +38,11 @@ class ContentSeedersTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         Service::query()->where('slug', 'calorifuge-thermique')->update(['title' => 'Modifié']);
-        Chantier::query()->where('slug', 'entrepot-logistique-lyon')->update(['title' => 'Modifié']);
         Certification::query()->where('slug', 'qualibat')->update(['name' => 'Modifié']);
 
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame('Calorifuge thermique', Service::query()->where('slug', 'calorifuge-thermique')->value('title'));
-        $this->assertSame('Isolation thermique — entrepôt logistique Lyon', Chantier::query()->where('slug', 'entrepot-logistique-lyon')->value('title'));
         $this->assertSame('Qualibat', Certification::query()->where('slug', 'qualibat')->value('name'));
     }
 
@@ -52,7 +60,7 @@ class ContentSeedersTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame(4, Service::query()->count());
-        $this->assertSame(4, Chantier::query()->count());
+        $this->assertSame(0, Chantier::query()->count());
         $this->assertSame(2, Certification::query()->count());
         $this->assertFalse(Service::query()->where('slug', 'orphelin')->exists());
         $this->assertFalse(Chantier::query()->where('slug', 'orphelin')->exists());

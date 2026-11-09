@@ -47,4 +47,13 @@ class PortfolioPageTest extends TestCase
             ->component('Portfolio/Index')
             ->has('chantiers', 0));
     }
+
+    public function test_realisations_link_is_shown_only_when_real_chantiers_exist(): void
+    {
+        $this->get(route('home'))->assertInertia(fn (Assert $page) => $page->where('hasRealisations', false));
+
+        Chantier::factory()->create();
+
+        $this->get(route('home'))->assertInertia(fn (Assert $page) => $page->where('hasRealisations', true));
+    }
 }

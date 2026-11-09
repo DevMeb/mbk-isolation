@@ -8,12 +8,14 @@ const phoneHref = computed(() => `tel:${(company.value.phone ?? '').replace(/[^\
 
 const linkClass = 'rounded-sm underline-offset-2 transition-colors duration-150 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-marine-950';
 
-const links = [
+const allLinks = [
     { href: '/services', label: 'Services' },
     { href: '/realisations', label: 'Réalisations' },
     { href: '/certifications', label: 'Certifications' },
     { href: '/devis', label: 'Demander un devis' },
 ];
+// « Réalisations » masqué tant qu'aucun vrai chantier n'est publié
+const links = computed(() => allLinks.filter((link) => link.href !== '/realisations' || usePage().props.hasRealisations));
 </script>
 
 <template>
