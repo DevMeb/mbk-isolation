@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('code_postal', 5)->nullable();
             $table->string('ville')->nullable();
             $table->string('siren', 9)->nullable();
+            // N° de TVA intracommunautaire : obligatoire sur une facture en autoliquidation
+            $table->string('tva_intracom', 20)->nullable();
             $table->string('email')->nullable();
             $table->string('telephone', 30)->nullable();
             // Donneur d'ordre en sous-traitance : autoliquidation proposée par défaut sur ses devis

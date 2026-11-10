@@ -133,12 +133,21 @@ facture=$(docker exec -u www-data mbk_app php artisan tinker --execute='
     $devis = app(App\Billing\Actions\CreerDevisDepuisDemande::class)->handle(App\Quotes\Models\QuoteRequest::firstOrFail());
     $devis = app(App\Billing\Actions\EnregistrerDevis::class)->handle(["client_id" => $devis->client_id, "chantier_code_postal" => "69001", "chantier_ville" => "Lyon",
         "lignes" => [["designation" => "Calorifuge", "quantite" => "100", "unite" => "m²", "prix_unitaire_centimes" => 1300]]], $devis);
-    $devis->client->update(["code_postal" => "69001"]);
+    $devis->client->update(["adresse" => "1 rue du Test", "code_postal" => "69001", "ville" => "Lyon", "siren" => "123456789"]);
     $devis->update(["statut" => App\Billing\StatutDevis::Accepte]);
     $f = app(App\Billing\Actions\EmettreFactureAcompte::class)->handle($devis->fresh());
     echo $f->numero, " ", strlen(Illuminate\Support\Facades\Storage::disk("local")->get($f->pdf_path));' 2>&1 | tail -1)
 check "facture F-AAAA-001 émise" "$(cut -d' ' -f1 <<<"$facture")" "F-$(date +%Y)-001"
 if [ "$(cut -d' ' -f2 <<<"$facture")" -gt 10000 ] 2>/dev/null; then pass "PDF de facture non vide ($(cut -d' ' -f2 <<<"$facture") octets)"; else fail "PDF de facture absent : $facture"; fi
+
+echo "== 4c. Deux émissions simultanées (MySQL) : numéros distincts et consécutifs, aucune erreur"
+emettre() { docker exec -u www-data mbk_app php artisan tinker --execute='
+    echo app(App\Billing\Actions\EmettreFactureAcompte::class)->handle(App\Billing\Models\Devis::firstOrFail(), 1000)->numero;' 2>&1 | tail -1; }
+emettre > "$LOG_DIR/conc1" & p1=$!
+emettre > "$LOG_DIR/conc2" & p2=$!
+wait "$p1" "$p2"
+numeros=$(cat "$LOG_DIR/conc1" "$LOG_DIR/conc2" | sort | tr '\n' ' ')
+check "numéros des émissions simultanées" "$numeros" "F-$(date +%Y)-002 F-$(date +%Y)-003 "
 
 echo "== 5. Isolation réseau"
 $CURL -s -o /dev/null --max-time 5 http://mbk_app:9000/ >/dev/null 2>&1; rc=$?

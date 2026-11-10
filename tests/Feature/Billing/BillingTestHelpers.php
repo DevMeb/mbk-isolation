@@ -20,7 +20,8 @@ trait BillingTestHelpers
 
     protected function devisAccepte(string $regime = 'autoliquidation'): Devis
     {
-        $client = Client::create(['nom' => 'Climatech SAS', 'code_postal' => '75012', 'ville' => 'Paris', 'siren' => '123456789', 'email' => 'compta@climatech.test', 'sous_traitance' => $regime === 'autoliquidation']);
+        $client = Client::create(['nom' => 'Climatech SAS', 'adresse' => '12 rue Exemple', 'code_postal' => '75012', 'ville' => 'Paris', 'siren' => '123456789',
+            'tva_intracom' => 'FR12123456789', 'email' => 'compta@climatech.test', 'sous_traitance' => $regime === 'autoliquidation']);
         $devis = app(EnregistrerDevis::class)->handle([
             'client_id' => $client->id, 'chantier_adresse' => 'Hôpital, bâtiment B', 'chantier_code_postal' => '92100', 'chantier_ville' => 'Boulogne-Billancourt',
             'regime_tva' => $regime,

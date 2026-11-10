@@ -39,7 +39,7 @@ class DevisController
 
     public function show(Devis $devis): Response
     {
-        $devis->load('client', 'lignes', 'factures.client:id,nom');
+        $devis->load('client', 'lignes', 'factures');
 
         return Inertia::render('Admin/Devis/Show', [
             'devis' => $this->presenter($devis),

@@ -18,16 +18,10 @@ class EmettreFactureFinale
     public function __construct(private EmettreFacture $emettre) {}
 
     /** @param  array<int|string, string>  $quantites  [id de ligne du devis => quantité réellement posée] */
-    public function handle(Devis $devis, array $quantites, bool $retenue = false): Facture
+    public function handle(Devis $devis, array $quantites, bool $retenue = false, ?int $delaiJours = null): Facture
     {
         if ($devis->statut !== StatutDevis::Accepte) {
             throw ValidationException::withMessages(['facture' => "Le devis {$devis->numero} doit être accepté avant de facturer."]);
-        }
-
-        $existante = Facture::query()->where('devis_id', $devis->id)->where('type', TypeFacture::Finale)->orderBy('id')->get()
-            ->first(fn (Facture $f) => $f->resteHtCentimes() > 0);
-        if ($existante) {
-            throw ValidationException::withMessages(['facture' => "La facture finale {$existante->numero} existe déjà : émettez d'abord un avoir pour l'annuler."]);
         }
 
         $lignes = [];
@@ -46,19 +40,34 @@ class EmettreFactureFinale
         }
 
         $regime = EmettreFacture::regimeDuDevis($devis);
-        $acomptes = (new Facture(['devis_id' => $devis->id]))->acomptesDeduits();
-        $deductions = $acomptes->sum(fn (Facture $a) => $a->resteTtcCentimes());
         $pourcentageRetenue = $retenue ? (int) config('billing.retenue_garantie_pourcentage') : null;
-
         $ttc = Montants::totaux(array_map(fn ($l) => Montants::ligne($l['quantite'], $l['prix_unitaire_centimes']), $lignes), $regime)['ttc'];
         $montantRetenue = $pourcentageRetenue ? Montants::pourcentage($ttc, $pourcentageRetenue) : 0;
-        if ($ttc - $deductions - $montantRetenue < 0) {
-            throw ValidationException::withMessages(['facture' => 'Le total des acomptes dépasse la facture finale : émettez un avoir.']);
-        }
 
-        return $this->emettre->handle(TypeFacture::Finale, $devis, $regime, $lignes, [
-            'deductions_centimes' => $deductions,
+        // Sous verrou du devis : pas de seconde finale, déductions calculées sur les acomptes du moment
+        $controles = function (Devis $verrouille) use ($ttc, $montantRetenue) {
+            if ($existante = self::finaleActive($verrouille)) {
+                throw ValidationException::withMessages(['facture' => "La facture finale {$existante->numero} existe déjà : émettez d'abord un avoir pour l'annuler."]);
+            }
+            $acomptes = (new Facture(['devis_id' => $verrouille->id]))->acomptesDeduits();
+            $deductions = $acomptes->sum(fn (Facture $a) => $a->resteTtcCentimes());
+            if ($ttc - $deductions - $montantRetenue < 0) {
+                throw ValidationException::withMessages(['facture' => 'Le total des acomptes dépasse la facture finale : émettez un avoir.']);
+            }
+
+            return ['deductions_centimes' => $deductions, 'acomptes_deduits' => $acomptes->pluck('numero')->implode(', ') ?: null];
+        };
+
+        return $this->emettre->handle(TypeFacture::Finale, $devis, $regime, $lignes, array_filter([
             'retenue_garantie_pourcentage' => $pourcentageRetenue,
-        ]);
+            'delai_paiement_jours' => $delaiJours,
+        ], fn ($v) => $v !== null), $controles);
+    }
+
+    /** Facture finale du devis non entièrement annulée par avoir. */
+    public static function finaleActive(Devis $devis): ?Facture
+    {
+        return Facture::query()->where('devis_id', $devis->id)->where('type', TypeFacture::Finale)->orderBy('id')->get()
+            ->first(fn (Facture $f) => $f->resteHtCentimes() > 0);
     }
 }

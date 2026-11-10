@@ -14,6 +14,7 @@ const form = useForm({
     code_postal: props.client?.code_postal ?? '',
     ville: props.client?.ville ?? '',
     siren: props.client?.siren ?? '',
+    tva_intracom: props.client?.tva_intracom ?? '',
     email: props.client?.email ?? '',
     telephone: props.client?.telephone ?? '',
     sous_traitance: props.client?.sous_traitance ?? false,
@@ -38,6 +39,7 @@ function enregistrer() {
                 <Input v-model="form.ville" label="Ville" name="ville" autocomplete="address-level2" :error="form.errors.ville" />
             </div>
             <Input v-model="form.siren" label="SIREN" name="siren" inputmode="numeric" :error="form.errors.siren" />
+            <Input v-model="form.tva_intracom" label="N° de TVA intracommunautaire" name="tva_intracom" autocapitalize="characters" :error="form.errors.tva_intracom" />
             <Input v-model="form.email" label="Adresse e-mail" type="email" name="email" :error="form.errors.email" />
             <Input v-model="form.telephone" label="Téléphone" type="tel" name="telephone" :error="form.errors.telephone" />
             <label class="flex items-start gap-3 rounded-sm border border-neutre-200 bg-white p-4">

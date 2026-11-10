@@ -13,7 +13,7 @@ class Client extends Model
 {
     protected $table = 'billing_clients';
 
-    protected $fillable = ['nom', 'adresse', 'code_postal', 'ville', 'siren', 'email', 'telephone', 'sous_traitance'];
+    protected $fillable = ['nom', 'adresse', 'code_postal', 'ville', 'siren', 'tva_intracom', 'email', 'telephone', 'sous_traitance'];
 
     protected function casts(): array
     {

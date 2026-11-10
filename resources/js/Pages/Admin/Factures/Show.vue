@@ -1,10 +1,12 @@
 <script setup>
 import { Link, useForm } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import StatutBadge from '@/components/admin/StatutBadge.vue';
+import ConfirmerEmission from '@/components/admin/ConfirmerEmission.vue';
 import Button from '@/components/ui/Button.vue';
 import Input from '@/components/ui/Input.vue';
-import { euros } from '@/utils/montants';
+import { euros, totalLigneCentimes } from '@/utils/montants';
 
 const props = defineProps({
     facture: { type: Object, required: true },
@@ -27,8 +29,20 @@ function encaisser() {
         onSuccess: () => paiement.defaults({ montant: enEuros(props.facture.reste_a_encaisser_centimes || props.facture.retenue_a_encaisser_centimes), date: aujourdhui() }).reset(),
     });
 }
+const confirmerAvoir = ref(false);
+const recapAvoir = computed(() => [
+    { libelle: 'Montant HT', valeur: `− ${euros(totalLigneCentimes(avoir.montant, 100))}` },
+    { libelle: 'Sur la facture', valeur: props.facture.numero },
+    { libelle: 'Motif', valeur: avoir.motif },
+]);
+function demanderAvoir() {
+    avoir.clearErrors();
+    if (avoir.montant.trim() === '') avoir.setError('montant', "Le montant HT de l'avoir est obligatoire.");
+    if (avoir.motif.trim() === '') avoir.setError('motif', 'Le motif est obligatoire.');
+    confirmerAvoir.value = !avoir.hasErrors;
+}
 function emettreAvoir() {
-    avoir.post(`/admin/factures/${props.facture.id}/avoir`);
+    avoir.post(`/admin/factures/${props.facture.id}/avoir`, { onError: () => (confirmerAvoir.value = false) });
 }
 
 const date = (iso) => new Date(iso).toLocaleDateString('fr-FR');
@@ -115,7 +129,7 @@ const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigit
                 v-if="facture.reste_ht_centimes > 0"
                 class="space-y-3 rounded-sm border border-neutre-200 bg-white p-4"
                 novalidate
-                @submit.prevent="emettreAvoir"
+                @submit.prevent="demanderAvoir"
             >
                 <h2 class="font-semibold">Émettre un avoir</h2>
                 <p class="text-sm text-neutre-600">Une facture émise ne se modifie pas : pour la corriger, émettez un avoir (au plus {{ euros(facture.reste_ht_centimes) }} HT).</p>
@@ -123,7 +137,15 @@ const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigit
                     <Input v-model="avoir.montant" label="Montant HT de l'avoir" name="montant" inputmode="decimal" required :error="avoir.errors.montant" />
                     <Input v-model="avoir.motif" label="Motif" name="motif" required :error="avoir.errors.motif" />
                 </div>
-                <Button type="submit" variant="secondary" :loading="avoir.processing">Émettre l'avoir</Button>
+                <Button v-if="!confirmerAvoir" type="submit" variant="secondary">Émettre l'avoir</Button>
+                <ConfirmerEmission
+                    v-else
+                    titre="Émettre cet avoir ?"
+                    :lignes="recapAvoir"
+                    :processing="avoir.processing"
+                    @confirmer="emettreAvoir"
+                    @annuler="confirmerAvoir = false"
+                />
             </form>
         </div>
     </AdminLayout>

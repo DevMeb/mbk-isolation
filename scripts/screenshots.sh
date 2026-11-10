@@ -15,7 +15,7 @@ dartisan() { docker run --rm -u "$(id -u):$(id -g)" "${DEMO_ENV[@]}" -v "$ROOT:/
 dartisan migrate --force >/dev/null
 dartisan db:seed --force >/dev/null
 # Client et devis d'exemple (base locale) si aucun devis n'existe
-dartisan tinker --execute='if (! App\Billing\Models\Devis::exists()) { $c = App\Billing\Models\Client::firstOrCreate(["nom" => "Climatech SAS (exemple)"], ["code_postal" => "75012", "ville" => "Paris", "email" => "exemple@climatech.test", "sous_traitance" => true]); app(App\Billing\Actions\EnregistrerDevis::class)->handle(["client_id" => $c->id, "chantier_adresse" => "Hôpital, bâtiment B", "chantier_code_postal" => "92100", "chantier_ville" => "Boulogne-Billancourt", "lignes" => [["designation" => "Calorifuge laine de verre 25 mm", "description" => "Réseau rectangulaire et circulaire, coudes et local technique compris. Hors fourniture.", "quantite" => "420", "unite" => "m²", "prix_unitaire_centimes" => 1300], ["designation" => "Calorifuge laine de verre 50 mm", "description" => null, "quantite" => "150", "unite" => "m²", "prix_unitaire_centimes" => 1600]]]); }' >/dev/null
+dartisan tinker --execute='if (! App\Billing\Models\Devis::exists()) { $c = App\Billing\Models\Client::firstOrCreate(["nom" => "Climatech SAS (exemple)"], ["adresse" => "12 rue Exemple", "code_postal" => "75012", "ville" => "Paris", "siren" => "123456789", "tva_intracom" => "FR12123456789", "email" => "exemple@climatech.test", "sous_traitance" => true]); app(App\Billing\Actions\EnregistrerDevis::class)->handle(["client_id" => $c->id, "chantier_adresse" => "Hôpital, bâtiment B", "chantier_code_postal" => "92100", "chantier_ville" => "Boulogne-Billancourt", "lignes" => [["designation" => "Calorifuge laine de verre 25 mm", "description" => "Réseau rectangulaire et circulaire, coudes et local technique compris. Hors fourniture.", "quantite" => "420", "unite" => "m²", "prix_unitaire_centimes" => 1300], ["designation" => "Calorifuge laine de verre 50 mm", "description" => null, "quantite" => "150", "unite" => "m²", "prix_unitaire_centimes" => 1600]]]); }' >/dev/null
 docker run -d --name "$APP" -u "$(id -u):$(id -g)" "${DEMO_ENV[@]}" -v "$ROOT:/app" -w /app mbk-php-dev \
     php artisan serve --host=0.0.0.0 --port=8000 >/dev/null
 trap 'docker rm -f "$APP" >/dev/null 2>&1' EXIT
@@ -71,6 +71,12 @@ for (const [size, viewport] of Object.entries(sizes)) {
       await page.fill('input[name="lignes.1.quantite"]', '150');
     }
     await page.screenshot({ path: `/out/${size}-${name}.png`, fullPage: true });
+    // Récapitulatif avant émission (devis accepté seulement)
+    if (name === 'admin-devis-detail' && await page.getByRole('button', { name: "Facturer l'acompte" }).count()) {
+      await page.getByRole('button', { name: "Facturer l'acompte" }).click();
+      await page.getByRole('alertdialog').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `/out/${size}-admin-confirmation-acompte.png`, fullPage: false });
+    }
   }
   await page.close();
 }

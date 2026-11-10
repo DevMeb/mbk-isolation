@@ -24,12 +24,17 @@ final class Numerotation
         $premiereFacture = $cle === 'facture' && ! DB::table('billing_sequences')->where('cle', 'facture')->exists();
         $depart = $premiereFacture ? max(1, (int) config('billing.invoice_start')) : 1;
 
-        DB::table('billing_sequences')->insertOrIgnore([
-            'cle' => $cle, 'annee' => $annee, 'dernier_numero' => $depart - 1,
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
-
-        $sequence = DB::table('billing_sequences')->where('cle', $cle)->where('annee', $annee)->lockForUpdate()->first();
+        // Verrou exclusif d'abord : un insertOrIgnore systématique poserait un verrou partagé sur la
+        // ligne existante, et deux émissions simultanées s'interbloqueraient (MySQL, erreur 1213).
+        $requete = fn () => DB::table('billing_sequences')->where('cle', $cle)->where('annee', $annee)->lockForUpdate()->first();
+        $sequence = $requete();
+        if ($sequence === null) {
+            DB::table('billing_sequences')->insertOrIgnore([
+                'cle' => $cle, 'annee' => $annee, 'dernier_numero' => $depart - 1,
+                'created_at' => now(), 'updated_at' => now(),
+            ]);
+            $sequence = $requete();
+        }
         $numero = $sequence->dernier_numero + 1;
 
         DB::table('billing_sequences')->where('id', $sequence->id)->update(['dernier_numero' => $numero, 'updated_at' => now()]);

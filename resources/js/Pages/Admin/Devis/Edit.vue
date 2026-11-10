@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button.vue';
 import Input from '@/components/ui/Input.vue';
 import Select from '@/components/ui/Select.vue';
 import Textarea from '@/components/ui/Textarea.vue';
-import { euros, saisieEuros } from '@/utils/montants';
+import { euros, saisieEuros, totalLigneCentimes } from '@/utils/montants';
 
 const props = defineProps({
     devis: { type: Object, default: null },
@@ -53,9 +53,9 @@ function retirer(index) {
     form.lignes.splice(index, 1);
 }
 
-// Totaux affichés pendant la saisie (indicatifs : le serveur recalcule au centime près)
+// Totaux affichés pendant la saisie : même arrondi que le serveur (entiers, sans flottant)
 const nombre = (v) => Number(String(v ?? '').replace(/\s/g, '').replace(',', '.')) || 0;
-const totalLigne = (l) => Math.round(nombre(l.quantite) * Math.round(nombre(l.prix_unitaire) * 100));
+const totalLigne = (l) => totalLigneCentimes(l.quantite, Math.round(nombre(l.prix_unitaire) * 100));
 const totalHt = computed(() => form.lignes.reduce((s, l) => s + totalLigne(l), 0));
 const taux = computed(() => ({ taux_20: 0.2, taux_10: 0.1, autoliquidation: 0 })[form.regime_tva]);
 const tva = computed(() => Math.round(totalHt.value * taux.value));

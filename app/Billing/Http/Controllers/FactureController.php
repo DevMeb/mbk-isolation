@@ -20,7 +20,7 @@ class FactureController
         $statut = StatutFacture::tryFrom((string) $request->query('statut'));
         $client = $request->integer('client') ?: null;
 
-        $factures = Facture::query()->with('client:id,nom', 'avoirs')
+        $factures = Facture::query()->with('avoirs')
             ->when($client, fn ($q) => $q->where('client_id', $client))
             ->latest('date_emission')->latest('id')->get()
             ->when($statut, fn ($liste) => $liste->filter(fn (Facture $f) => $f->statut() === $statut));
@@ -72,7 +72,7 @@ class FactureController
     {
         return [
             'id' => $f->id, 'numero' => $f->numero, 'type' => $f->type->value, 'type_libelle' => $f->type->libelle(),
-            'client' => $f->client->nom, 'date_emission' => $f->date_emission->toDateString(), 'echeance' => $f->echeance->toDateString(),
+            'client' => $f->client_nom, 'date_emission' => $f->date_emission->toDateString(), 'echeance' => $f->echeance->toDateString(),
             'total_ht_centimes' => $f->total_ht_centimes, 'net_a_payer_centimes' => $f->net_a_payer_centimes,
             'montant_encaisse_centimes' => $f->montant_encaisse_centimes,
             'envoye_le' => $f->envoye_le?->toDateTimeString(), 'paye_le' => $f->paye_le?->toDateTimeString(),

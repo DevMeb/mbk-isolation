@@ -29,13 +29,16 @@
         <td style="vertical-align:top; width:46%">
             <div class="encadre">
                 <strong>Client</strong><br>
-                {{ $facture->client->nom }}<br>
-                @if ($facture->client->adresse)
-                    {{ $facture->client->adresse }}<br>
+                {{ $facture->client_nom }}<br>
+                @if ($facture->client_adresse)
+                    {{ $facture->client_adresse }}<br>
                 @endif
-                {{ $facture->client->code_postal }} {{ $facture->client->ville }}
-                @if ($facture->client->siren)
-                    <br>SIREN {{ trim(chunk_split($facture->client->siren, 3, ' ')) }}
+                {{ $facture->client_code_postal }} {{ $facture->client_ville }}
+                @if ($facture->client_siren)
+                    <br>SIREN {{ trim(chunk_split($facture->client_siren, 3, ' ')) }}
+                @endif
+                @if ($facture->client_tva)
+                    <br>TVA {{ $facture->client_tva }}
                 @endif
             </div>
         </td>
@@ -77,7 +80,7 @@
         <tr><td>Total TTC</td><td class="droite">{{ Format::euros($facture->total_ttc_centimes) }}</td></tr>
     @endif
     @if ($facture->deductions_centimes)
-        <tr><td>Acomptes déjà facturés <span style="white-space:nowrap">({{ $facture->acomptesDeduits()->pluck('numero')->implode(', ') }})</span></td><td class="droite">− {{ Format::euros($facture->deductions_centimes) }}</td></tr>
+        <tr><td>Acomptes déjà facturés <span style="white-space:nowrap">({{ $facture->acomptes_deduits }})</span></td><td class="droite">− {{ Format::euros($facture->deductions_centimes) }}</td></tr>
     @endif
     @if ($facture->retenue_centimes)
         <tr><td>Retenue de garantie ({{ Format::pourcentage($facture->retenue_garantie_pourcentage) }})</td><td class="droite">− {{ Format::euros($facture->retenue_centimes) }}</td></tr>

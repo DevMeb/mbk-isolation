@@ -19,6 +19,13 @@ return new class extends Migration
             $table->foreignId('devis_id')->nullable()->constrained('billing_devis')->restrictOnDelete();
             $table->foreignId('client_id')->constrained('billing_clients')->restrictOnDelete();
             $table->foreignId('facture_origine_id')->nullable()->constrained('billing_factures')->restrictOnDelete();
+            // Identité du client figée à l'émission (la fiche client peut changer ensuite)
+            $table->string('client_nom');
+            $table->string('client_adresse')->nullable();
+            $table->string('client_code_postal', 5)->nullable();
+            $table->string('client_ville')->nullable();
+            $table->string('client_siren', 9)->nullable();
+            $table->string('client_tva', 20)->nullable();
             $table->string('regime_tva');
             $table->date('date_emission');
             $table->date('date_prestation');
@@ -30,6 +37,7 @@ return new class extends Migration
             $table->bigInteger('total_tva_centimes');
             $table->bigInteger('total_ttc_centimes');
             $table->bigInteger('deductions_centimes')->default(0);
+            $table->string('acomptes_deduits')->nullable();
             $table->unsignedInteger('retenue_garantie_pourcentage')->nullable();
             $table->bigInteger('retenue_centimes')->default(0);
             $table->bigInteger('net_a_payer_centimes');

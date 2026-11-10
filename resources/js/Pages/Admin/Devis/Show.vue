@@ -1,11 +1,13 @@
 <script setup>
 import { Link, router, useForm } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import BoutonLien from '@/components/admin/BoutonLien.vue';
+import ConfirmerEmission from '@/components/admin/ConfirmerEmission.vue';
 import StatutBadge from '@/components/admin/StatutBadge.vue';
 import Button from '@/components/ui/Button.vue';
 import Input from '@/components/ui/Input.vue';
-import { euros } from '@/utils/montants';
+import { euros, totalLigneCentimes } from '@/utils/montants';
 
 const props = defineProps({
     devis: { type: Object, required: true },
@@ -19,16 +21,49 @@ function statut(valeur) {
     router.patch(`/admin/devis/${props.devis.id}/statut`, { statut: valeur }, { preserveScroll: true });
 }
 const envoi = useForm({ destinataire: props.devis.client.email ?? '' });
-const acompte = useForm({ montant: '' });
+// Émission en deux temps : récapitulatif, puis « Émettre définitivement » (numéro légal irréversible)
+const aConfirmer = ref(null); // 'acompte' | 'finale' | null
+const tauxTva = { taux_20: 2000, taux_10: 1000, autoliquidation: 0 }[props.devis.regime_tva] ?? 0;
+const avecTva = (ht) => ht + Math.floor((ht * tauxTva + 5000) / 10000);
+const echeance = (jours) => {
+    const n = Number(jours) || 0;
+    if (n === 0) return 'à réception';
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return `le ${d.toLocaleDateString('fr-FR')} (${n} jours)`;
+};
+const ligneTva = (ht) => props.devis.regime_tva === 'autoliquidation'
+    ? { libelle: 'TVA', valeur: 'Autoliquidation' }
+    : { libelle: 'Total TTC', valeur: euros(avecTva(ht)) };
+
+const acompte = useForm({ montant: '', delai_jours: '0' });
+const acompteHt = computed(() => (acompte.montant.trim() === ''
+    ? Math.floor((props.devis.total_ht_centimes * props.devis.acompte_pourcentage + 50) / 100)
+    : totalLigneCentimes(acompte.montant, 100)));
+const recapAcompte = computed(() => [
+    { libelle: 'Acompte HT', valeur: euros(acompteHt.value) },
+    ligneTva(acompteHt.value),
+    { libelle: 'Échéance', valeur: echeance(acompte.delai_jours) },
+]);
 function facturerAcompte() {
-    acompte.post(`/admin/devis/${props.devis.id}/acompte`);
+    acompte.post(`/admin/devis/${props.devis.id}/acompte`, { onError: () => (aConfirmer.value = null) });
 }
+
 const finale = useForm({
-    quantites: Object.fromEntries(props.devis.lignes.map((l) => [l.id, String(Number(l.quantite)).replace(".", ",")])),
+    quantites: Object.fromEntries(props.devis.lignes.map((l) => [l.id, String(Number(l.quantite)).replace('.', ',')])),
     retenue: false,
+    delai_jours: '0',
 });
+const finaleHt = computed(() => props.devis.lignes.reduce((s, l) => s + totalLigneCentimes(finale.quantites[l.id], l.prix_unitaire_centimes), 0));
+const recapFinale = computed(() => [
+    { libelle: 'Total HT', valeur: euros(finaleHt.value) },
+    ligneTva(finaleHt.value),
+    { libelle: 'Acomptes déjà facturés', valeur: props.factures.some((f) => f.type === 'acompte') ? 'déduits' : 'aucun' },
+    { libelle: 'Retenue de garantie', valeur: finale.retenue ? '5 %' : 'non' },
+    { libelle: 'Échéance', valeur: echeance(finale.delai_jours) },
+]);
 function facturerFinale() {
-    finale.post(`/admin/devis/${props.devis.id}/finale`);
+    finale.post(`/admin/devis/${props.devis.id}/finale`, { onError: () => (aConfirmer.value = null) });
 }
 const erreurFinale = (id) => finale.errors[`quantites.${id}`];
 function envoyer() {
@@ -84,19 +119,31 @@ function dupliquer() {
                 v-if="devis.statut === 'accepte'"
                 class="flex flex-wrap items-end gap-3 rounded-sm border border-neutre-200 bg-white p-4"
                 novalidate
-                @submit.prevent="facturerAcompte"
+                @submit.prevent="aConfirmer = 'acompte'"
             >
                 <div class="min-w-48 flex-1">
                     <Input v-model="acompte.montant" :label="`Acompte HT (vide = ${devis.acompte_pourcentage} % du devis)`" name="montant" inputmode="decimal" :error="acompte.errors.montant || acompte.errors.facture" />
                 </div>
-                <Button type="submit" :loading="acompte.processing">Facturer l'acompte</Button>
+                <div class="w-40">
+                    <Input v-model="acompte.delai_jours" label="Délai (jours)" type="number" min="0" max="60" name="delai_jours" inputmode="numeric" :error="acompte.errors.delai_jours" />
+                </div>
+                <Button v-if="aConfirmer !== 'acompte'" type="submit">Facturer l'acompte</Button>
+                <ConfirmerEmission
+                    v-else
+                    class="w-full"
+                    titre="Émettre cette facture d'acompte ?"
+                    :lignes="recapAcompte"
+                    :processing="acompte.processing"
+                    @confirmer="facturerAcompte"
+                    @annuler="aConfirmer = null"
+                />
             </form>
 
             <form
                 v-if="devis.statut === 'accepte'"
                 class="space-y-4 rounded-sm border border-neutre-200 bg-white p-4"
                 novalidate
-                @submit.prevent="facturerFinale"
+                @submit.prevent="aConfirmer = 'finale'"
             >
                 <h2 class="font-semibold">Facture finale</h2>
                 <p class="text-sm text-neutre-600">Ajustez les quantités réellement posées (0 retire la ligne). Les acomptes déjà facturés sont déduits.</p>
@@ -118,8 +165,19 @@ function dupliquer() {
                         <span class="block text-sm text-neutre-600">Déduite du net à payer, encaissée plus tard.</span>
                     </span>
                 </label>
+                <div class="w-40">
+                    <Input v-model="finale.delai_jours" label="Délai de paiement (jours)" type="number" min="0" max="60" name="delai_jours" inputmode="numeric" :error="finale.errors.delai_jours" />
+                </div>
                 <p v-if="finale.errors.facture || finale.errors.quantites" class="text-sm font-semibold text-red-700" role="alert">{{ finale.errors.facture || finale.errors.quantites }}</p>
-                <Button type="submit" :loading="finale.processing">Émettre la facture finale</Button>
+                <Button v-if="aConfirmer !== 'finale'" type="submit">Émettre la facture finale</Button>
+                <ConfirmerEmission
+                    v-else
+                    titre="Émettre cette facture finale ?"
+                    :lignes="recapFinale"
+                    :processing="finale.processing"
+                    @confirmer="facturerFinale"
+                    @annuler="aConfirmer = null"
+                />
             </form>
 
             <section v-if="factures.length" class="rounded-sm border border-neutre-200 bg-white p-4">

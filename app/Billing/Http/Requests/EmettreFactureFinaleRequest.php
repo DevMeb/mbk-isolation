@@ -17,17 +17,26 @@ class EmettreFactureFinaleRequest extends FormRequest
             'quantites' => ['nullable', 'array'],
             'quantites.*' => ['required', 'regex:/^\d+([.,]\d{1,2})?$/'],
             'retenue' => ['nullable', 'boolean'],
+            'delai_jours' => ['nullable', 'integer', 'min:0', 'max:60'],
         ];
     }
 
     public function messages(): array
     {
-        return ['quantites.*.regex' => 'La quantité posée doit être un nombre (2 décimales au plus).'];
+        return [
+            'quantites.*.regex' => 'La quantité posée doit être un nombre (2 décimales au plus).',
+            'delai_jours.max' => 'Le délai de paiement ne peut pas dépasser 60 jours.',
+        ];
     }
 
     public function attributes(): array
     {
-        return ['quantites.*' => 'quantité posée', 'retenue' => 'retenue de garantie'];
+        return ['quantites.*' => 'quantité posée', 'retenue' => 'retenue de garantie', 'delai_jours' => 'délai de paiement'];
+    }
+
+    public function delaiJours(): ?int
+    {
+        return filled($this->validated('delai_jours')) ? (int) $this->validated('delai_jours') : null;
     }
 
     /** @return array<int|string, string> quantités au point décimal, par id de ligne du devis */

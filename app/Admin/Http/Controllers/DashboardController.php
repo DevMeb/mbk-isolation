@@ -15,7 +15,7 @@ class DashboardController
 {
     public function __invoke(): Response
     {
-        $factures = Facture::query()->with('client:id,nom', 'avoirs')->orderBy('echeance')->orderBy('id')->get();
+        $factures = Facture::query()->with('avoirs')->orderBy('echeance')->orderBy('id')->get();
         $devisEnAttente = Devis::query()->with('client:id,nom')->where('statut', StatutDevis::Envoye)->orderBy('envoye_le')->get();
         $aEncaisser = $factures->filter(fn (Facture $f) => $f->resteAEncaisserCentimes() > 0);
 
