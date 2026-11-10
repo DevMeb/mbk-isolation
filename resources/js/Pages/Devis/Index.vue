@@ -12,6 +12,8 @@ import { useQuoteForm } from '@/composables/useQuoteForm';
 
 const props = defineProps({
     services: { type: Array, required: true },
+    // Service déjà choisi quand on arrive depuis la page d'un service
+    serviceChoisi: { type: Number, default: null },
 });
 
 const page = usePage();
@@ -20,6 +22,7 @@ const showToast = ref(!!successMessage.value);
 const toastKey = ref(0);
 
 const { form, submit } = useQuoteForm({
+    serviceId: props.serviceChoisi,
     onSuccess: () => {
         toastKey.value++;
         showToast.value = true;

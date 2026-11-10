@@ -6,15 +6,20 @@ use App\Quotes\Actions\SubmitQuoteRequest;
 use App\Quotes\Http\Requests\StoreQuoteRequest;
 use App\Showcase\Models\Service;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class QuoteController
 {
-    public function create(): Response
+    public function create(Request $request): Response
     {
         return Inertia::render('Devis/Index', [
             'services' => Service::query()->ordered()->get(['id', 'title']),
+            // Arrivée depuis la page d'un service (/devis?service=slug) : service déjà choisi
+            'serviceChoisi' => $request->filled('service')
+                ? Service::query()->where('slug', $request->string('service'))->value('id')
+                : null,
         ]);
     }
 

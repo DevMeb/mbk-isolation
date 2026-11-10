@@ -66,4 +66,48 @@ class ServicePagesTest extends TestCase
             }
         }
     }
+
+    public function test_service_page_details_what_is_included_and_offers_other_services(): void
+    {
+        $this->seed(ServiceSeeder::class);
+        $service = Service::where('slug', 'calorifuge-thermique')->firstOrFail();
+
+        $this->get(route('services.show', $service))->assertInertia(fn (Assert $page) => $page
+            ->where('gain', "Moins de pertes d'énergie, pas de condensation.")
+            ->where('inclus.0', 'Laine de verre de 25 ou 50 mm')
+            ->has('inclus', 6)
+            ->where('secteurs', 'Industrie, entrepôts, écoles, hôpitaux, bureaux')
+            ->has('methode', 4)
+            ->has('autres', 3)
+            ->where('autres.0.slug', 'isolation-acoustique'));
+    }
+
+    public function test_every_seeded_service_has_its_inclusions_and_benefit(): void
+    {
+        $this->seed(ServiceSeeder::class);
+
+        foreach (Service::all() as $service) {
+            $this->assertNotEmpty(config("showcase.inclus.{$service->slug}"), "{$service->slug} sans « ce que comprend la prestation »");
+            $this->assertNotEmpty(config("showcase.gains.{$service->slug}"), "{$service->slug} sans bénéfice");
+        }
+    }
+
+    public function test_services_index_shows_benefits(): void
+    {
+        $this->seed(ServiceSeeder::class);
+
+        $this->get(route('services.index'))->assertInertia(fn (Assert $page) => $page
+            ->where('gains.protection-incendie', 'Une installation plus sûre.'));
+    }
+
+    public function test_quote_form_preselects_the_service_from_the_link(): void
+    {
+        $this->seed(ServiceSeeder::class);
+        $service = Service::where('slug', 'isolation-acoustique')->firstOrFail();
+
+        $this->get('/devis?service=isolation-acoustique')->assertInertia(fn (Assert $page) => $page
+            ->where('serviceChoisi', $service->id));
+        $this->get('/devis?service=inconnu')->assertInertia(fn (Assert $page) => $page->where('serviceChoisi', null));
+        $this->get('/devis')->assertInertia(fn (Assert $page) => $page->where('serviceChoisi', null));
+    }
 }
