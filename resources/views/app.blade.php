@@ -8,6 +8,8 @@
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+    {{-- Adresse de référence sans paramètres (ex. /devis?service=… → /devis) --}}
+    <link rel="canonical" href="{{ url()->current() }}">
     <title inertia>MBK ISOLATION — Calorifuge aéraulique</title>
     <meta data-inertia="description" name="description" content="MBK ISOLATION réalise l'isolation thermique, acoustique et la protection incendie de vos réseaux aérauliques. Basés en Île-de-France, nous intervenons dans toute l'Europe.">
     <meta data-inertia="og:title" property="og:title" content="MBK ISOLATION — Calorifuge aéraulique">
