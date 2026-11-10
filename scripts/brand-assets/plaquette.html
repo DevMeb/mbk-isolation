@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MBK ISOLATION — Plaquette</title>
+<!-- Gabarit de la plaquette commerciale (4 pages A4). La carte est insérée par plaquette.py ;
+     le PDF est produit par render.sh (Chromium). Contenu : uniquement des faits vrais pour MBK,
+     repris du site (config/showcase.php, ServiceSeeder) — aucune certification ni aucun chiffre non mesuré. -->
+<style>
+@font-face { font-family: 'Barlow'; font-weight: 400; src: url('../../node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; src: url('../../node_modules/@fontsource/barlow/files/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 800; src: url('../../node_modules/@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-800-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 700; src: url('../../node_modules/@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-italic.woff2') format('woff2'); }
+
+@page { size: A4; margin: 0; }
+:root { --marine: #001E36; --marine-fonce: #00111F; --marine-clair: #D7E3EE; --marine-moyen: #AFC6DB; --orange: #E8650A; --orange-fonce: #C2540A; --gris: #4B5A6E; --clair: #EBF0F4; --trait: #D9E1E8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; color: var(--marine); font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+h1, h2, h3 { font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif; font-style: italic; margin: 0; line-height: 1.05; }
+h2 { font-weight: 800; font-size: 25pt; }
+h3 { font-weight: 700; font-size: 13.5pt; }
+p { margin: 0; }
+.barre { display: block; width: 14mm; height: 2mm; background: var(--orange); transform: skewX(-35deg); margin: 0 0 5mm 1mm; }
+.pied { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--gris); }
+.pied b { color: var(--marine); }
+
+/* 1 — Couverture */
+.couverture { background: var(--marine); color: #fff; }
+.couverture .photo { position: absolute; inset: 0 0 auto 0; height: 190mm; background: url('../../public/images/accueil/bandeau-1280.webp') center / cover; }
+.couverture .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,17,31,.55) 0%, rgba(0,30,54,.35) 45%, rgba(0,30,54,.9) 100%); }
+.couverture .coupe { position: absolute; left: 0; right: 0; top: 160mm; height: 60mm; background: var(--marine); clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 100%); }
+.couverture .logo { position: absolute; left: 18mm; top: 18mm; width: 62mm; }
+.couverture .f1 { position: absolute; right: -14mm; top: 172mm; width: 96mm; height: 7mm; background: var(--orange); transform: skewX(-35deg); }
+.couverture .f2 { position: absolute; right: -20mm; top: 183mm; width: 120mm; height: 1.8mm; background: var(--orange); opacity: .5; transform: skewX(-35deg); }
+.couverture .contenu { position: absolute; left: 18mm; right: 22mm; top: 196mm; }
+.couverture h1 { font-weight: 800; font-size: 38pt; line-height: 1.02; }
+.couverture .sous { margin-top: 6mm; font-size: 13pt; color: var(--marine-clair); max-width: 150mm; }
+.couverture .prestations { position: absolute; left: 18mm; right: 18mm; bottom: 20mm; display: flex; gap: 4mm; flex-wrap: wrap; }
+.couverture .prestations span { border: 0.35mm solid rgba(215,227,238,.45); border-radius: 1mm; padding: 1.6mm 3.5mm; font-size: 9.5pt; font-weight: 600; }
+.couverture .site { position: absolute; left: 18mm; bottom: 9mm; font-size: 9pt; color: var(--marine-moyen); }
+
+/* 2 — Métier et prestations */
+.p2 { padding: 18mm 18mm 0; }
+.intro { display: grid; grid-template-columns: 1fr 64mm; gap: 10mm; align-items: start; }
+.intro .texte { font-size: 11.5pt; }
+.intro .texte p + p { margin-top: 3mm; }
+.encart { background: var(--clair); border-left: 1.2mm solid var(--orange); padding: 5mm 5mm 4mm; font-size: 9.5pt; }
+.encart b { display: block; font-size: 10.5pt; margin-bottom: 1.5mm; }
+.encart ul { margin: 0; padding-left: 4mm; }
+.encart li { margin-bottom: .8mm; }
+.prestations-grille { margin-top: 11mm; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 8mm; }
+.prestation .img { height: 44mm; background-size: cover; background-position: center; border-radius: 1mm; position: relative; overflow: hidden; }
+.prestation .img::after { content: ''; position: absolute; left: 0; bottom: 0; width: 22mm; height: 1.8mm; background: var(--orange); }
+.prestation h3 { margin-top: 4mm; }
+.prestation p { margin-top: 1.5mm; font-size: 9.5pt; color: var(--gris); }
+
+/* 3 — Gains, matériaux, méthode */
+.p3 { display: grid; grid-template-columns: 78mm 1fr; }
+.p3 .gauche { background: var(--marine); color: #fff; padding: 18mm 10mm 18mm 18mm; min-height: 297mm; position: relative; }
+.p3 .gauche h2 { color: #fff; }
+.gain { margin-top: 14mm; }
+.gain .num-ic { display: inline-block; width: 9mm; height: 1.4mm; background: var(--orange); transform: skewX(-35deg); margin-bottom: 2.5mm; }
+.gain h3 { font-size: 13pt; }
+.gain p { margin-top: 1.5mm; font-size: 9.5pt; color: var(--marine-moyen); }
+.p3 .droite { padding: 18mm 18mm 18mm 12mm; }
+.materiaux { margin-top: 7mm; display: grid; gap: 5mm; }
+.materiau { border: 0.3mm solid var(--trait); border-left: 1.2mm solid var(--orange); border-radius: 1mm; padding: 3.5mm 4.5mm; }
+.materiau b { display: block; font-size: 11pt; }
+.materiau span { font-size: 9.5pt; color: var(--gris); }
+.etapes { margin: 6mm 0 0; padding: 0; list-style: none; counter-reset: etape; }
+.etapes li { counter-increment: etape; position: relative; padding: 0 0 9mm 15mm; }
+.etapes li::before { content: counter(etape); position: absolute; left: 0; top: -1mm; width: 9.5mm; height: 9.5mm; border-radius: 1mm; background: var(--marine); color: #fff; font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 800; font-size: 13pt; display: flex; align-items: center; justify-content: center; }
+.etapes li:not(:last-child)::after { content: ''; position: absolute; left: 4.6mm; top: 9.5mm; bottom: 0.5mm; width: 0.4mm; background: var(--trait); }
+.etapes b { display: block; font-size: 11pt; }
+.etapes span { font-size: 9.5pt; color: var(--gris); }
+.secteurs { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 2.5mm; }
+.secteurs span { background: var(--clair); border-radius: 1mm; padding: 1.2mm 3mm; font-size: 9.5pt; font-weight: 600; }
+
+/* 4 — Zone et contact */
+.p4 { padding: 18mm 18mm 0; }
+.zone { display: grid; grid-template-columns: 1fr 98mm; gap: 10mm; align-items: center; margin-top: 2mm; }
+.zone .texte { font-size: 11.5pt; }
+.zone .texte p + p { margin-top: 3mm; }
+.zone .depts { margin-top: 5mm; font-size: 9pt; color: var(--gris); }
+.carte { background: var(--marine); border-radius: 1.5mm; padding: 6mm; }
+.carte svg { display: block; width: 100%; height: auto; }
+.contact { position: absolute; left: 0; right: 0; bottom: 0; height: 140mm; background: var(--marine); color: #fff; clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%); }
+.contact .f1 { position: absolute; right: -14mm; top: 8mm; width: 80mm; height: 6mm; background: var(--orange); transform: skewX(-35deg); }
+.contact .bloc { position: absolute; left: 18mm; right: 18mm; top: 40mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+.contact h2 { color: #fff; font-size: 27pt; }
+.contact .accroche { margin-top: 4mm; font-size: 12pt; color: var(--marine-clair); }
+.contact .cta { display: inline-block; margin-top: 7mm; background: var(--orange-fonce); color: #fff; font-weight: 600; font-size: 12pt; padding: 3mm 6mm; border-radius: 1mm; }
+.contact .coord { border-left: 0.4mm solid rgba(215,227,238,.35); padding-left: 8mm; }
+.contact .nom { font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 800; font-size: 17pt; }
+.contact .titre { color: var(--marine-moyen); font-size: 10.5pt; }
+.contact dl { margin: 6mm 0 0; display: grid; grid-template-columns: 22mm 1fr; row-gap: 2.5mm; font-size: 11pt; }
+.contact dt { color: var(--marine-moyen); font-size: 9.5pt; padding-top: .5mm; }
+.contact dd { margin: 0; font-weight: 600; }
+.contact .logo { position: absolute; left: 18mm; bottom: 16mm; width: 48mm; }
+.contact .credits { position: absolute; right: 18mm; bottom: 16mm; font-size: 7.5pt; color: var(--marine-moyen); text-align: right; max-width: 100mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. Couverture -->
+<section class="page couverture">
+  <div class="photo"></div>
+  <div class="coupe"></div>
+  <img class="logo" src="../../public/images/marque/mbk-isolation-logo-negatif.svg" alt="MBK ISOLATION">
+  <div class="f1"></div><div class="f2"></div>
+  <div class="contenu">
+    <h1>L'isolation de vos réseaux aérauliques</h1>
+    <p class="sous">Calorifuge, isolation acoustique et protection incendie des gaines de ventilation, en direct ou en sous-traitance pour les entreprises de génie climatique.</p>
+  </div>
+  <div class="prestations"><span>Calorifuge thermique</span><span>Isolation acoustique</span><span>Protection incendie</span><span>Maintenance &amp; rénovation</span></div>
+  <div class="site">mbkisolation.com</div>
+</section>
+
+<!-- 2. Métier et prestations -->
+<section class="page p2">
+  <span class="barre"></span>
+  <h2>Notre métier : isoler vos gaines de ventilation</h2>
+  <div class="intro" style="margin-top:6mm">
+    <div class="texte">
+      <p>MBK ISOLATION isole les réseaux de ventilation et de climatisation : calorifuge, traitement acoustique et protection incendie des gaines, ainsi que la reprise d'isolations existantes.</p>
+      <p>Nous travaillons en direct pour les maîtres d'ouvrage comme en sous-traitance pour les entreprises de génie climatique. Basés en Île-de-France, nous intervenons dans toute l'Europe.</p>
+    </div>
+    <div class="encart">
+      <b>Nos secteurs</b>
+      <ul><li>Industrie</li><li>Entrepôts</li><li>Écoles</li><li>Hôpitaux</li><li>Bureaux</li></ul>
+    </div>
+  </div>
+
+  <div class="prestations-grille">
+    <div class="prestation"><div class="img" style="background-image:url('../../public/images/services/calorifuge-thermique-800.webp')"></div>
+      <h3>Calorifuge thermique</h3><p>Notre spécialité. Pose de laine de verre avec finition aluminium sur réseaux rectangulaires et circulaires, au sol et en l'air : moins de pertes d'énergie, pas de condensation.</p></div>
+    <div class="prestation"><div class="img" style="background-image:url('../../public/images/services/isolation-acoustique-800.webp')"></div>
+      <h3>Isolation acoustique</h3><p>Habillage des gaines pour réduire le bruit transmis par les installations de ventilation et de climatisation, là où le calme compte.</p></div>
+    <div class="prestation"><div class="img" style="background-image:url('../../public/images/services/protection-incendie-800.webp')"></div>
+      <h3>Protection incendie</h3><p>Habillage des gaines avec des solutions de protection incendie, mises en œuvre selon les prescriptions de leur fabricant. Précisez le degré de résistance au feu attendu.</p></div>
+    <div class="prestation"><div class="img" style="background-image:url('../../public/images/services/maintenance-renovation-800.webp')"></div>
+      <h3>Maintenance &amp; rénovation</h3><p>Diagnostic, reprise d'isolant abîmé ou remplacement complet : nous redonnons à un réseau existant ses performances thermiques et acoustiques.</p></div>
+  </div>
+  <div class="pied"><span><b>MBK ISOLATION</b> — Isolation des réseaux aérauliques</span><span>2</span></div>
+</section>
+
+<!-- 3. Gains, matériaux, méthode -->
+<section class="page p3">
+  <div class="gauche">
+    <span class="barre"></span>
+    <h2>Ce que vous y gagnez</h2>
+    <div class="gain"><span class="num-ic"></span><h3>Moins de pertes d'énergie</h3><p>Un réseau isolé garde sa chaleur ou sa fraîcheur jusqu'aux locaux : l'installation produit moins pour le même confort.</p></div>
+    <div class="gain"><span class="num-ic"></span><h3>Pas de condensation</h3><p>Sur les réseaux d'air froid, l'isolant empêche la condensation : pas de gouttes, pas de corrosion, pas de moisissures.</p></div>
+    <div class="gain"><span class="num-ic"></span><h3>Des locaux plus calmes</h3><p>Le traitement acoustique des gaines réduit le bruit des installations de ventilation et de climatisation.</p></div>
+    <div class="gain"><span class="num-ic"></span><h3>Une installation plus sûre</h3><p>L'habillage de protection incendie des gaines contribue à limiter la propagation du feu par les conduits.</p></div>
+  </div>
+  <div class="droite">
+    <span class="barre"></span>
+    <h2>Les matériaux que nous posons</h2>
+    <div class="materiaux">
+      <div class="materiau"><b>Laine de verre</b><span>Notre spécialité pour le calorifuge des gaines de ventilation.</span></div>
+      <div class="materiau"><b>Finition aluminium</b><span>Protège l'isolant et donne un rendu propre et durable.</span></div>
+      <div class="materiau"><b>Autres isolants</b><span>Selon les contraintes du réseau, nous posons tous types d'isolants.</span></div>
+    </div>
+
+    <h2 style="margin-top:18mm">Comment nous travaillons</h2>
+    <ol class="etapes">
+      <li><b>Votre demande</b><span>Par le formulaire de mbkisolation.com, par mail ou par téléphone : surface du réseau, type de gaines, adresse du chantier.</span></li>
+      <li><b>Une réponse sous 48 h</b><span>Puis un devis détaillé au m², prestation par prestation.</span></li>
+      <li><b>La pose</b><span>Réseaux au sol et en l'air, rectangulaires et circulaires, coudes et local technique compris.</span></li>
+      <li><b>La finition</b><span>Finition aluminium selon votre projet, pour un réseau protégé et un rendu soigné.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Zone et contact -->
+<section class="page p4">
+  <span class="barre"></span>
+  <h2>Basés en Île-de-France, présents dans toute l'Europe</h2>
+  <div class="zone">
+    <div class="texte">
+      <p>Notre équipe est installée en <span style="white-space:nowrap">Île-de-France</span> et intervient sur les chantiers de toute la région.</p>
+      <p>Pour vos projets hors de la région, nous intervenons dans toute l'Europe.</p>
+      <p class="depts"><span style="white-space:nowrap">Paris (75)</span> · <span style="white-space:nowrap">Seine-et-Marne (77)</span> · <span style="white-space:nowrap">Yvelines (78)</span> · <span style="white-space:nowrap">Essonne (91)</span> · <span style="white-space:nowrap">Hauts-de-Seine (92)</span> · <span style="white-space:nowrap">Seine-Saint-Denis (93)</span> · <span style="white-space:nowrap">Val-de-Marne (94)</span> · <span style="white-space:nowrap">Val-d'Oise (95)</span></p>
+    </div>
+    <div class="carte"><!--CARTE--></div>
+  </div>
+
+  <div class="contact">
+    <div class="f1"></div>
+    <div class="bloc">
+      <div>
+        <h2>Parlons de votre projet</h2>
+        <p class="accroche">Décrivez votre réseau : nous vous répondons sous 48 h avec un devis détaillé.</p>
+        <span class="cta">mbkisolation.com/devis</span>
+      </div>
+      <div class="coord">
+        <div class="nom">Younes MEBARKI</div>
+        <div class="titre">Dirigeant — MBK ISOLATION</div>
+        <dl>
+          <dt>Téléphone</dt><dd>07 50 25 87 91</dd>
+          <dt>Mail</dt><dd>contact@mbkisolation.com</dd>
+          <dt>Site</dt><dd>mbkisolation.com</dd>
+        </dl>
+      </div>
+    </div>
+    <img class="logo" src="../../public/images/marque/mbk-isolation-logo-negatif.svg" alt="MBK ISOLATION">
+    <div class="credits">Photos d'illustration : Mykyta Martynenko, Compagnons, Fer Troulik, Clemens van Lay, Fabian Kleiser / Unsplash.<br>Carte : IGN Admin Express, licence ouverte Etalab.</div>
+  </div>
+</section>
+
+</body>
+</html>

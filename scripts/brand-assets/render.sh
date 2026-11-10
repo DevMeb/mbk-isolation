@@ -45,6 +45,13 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" "$IMAGE" sh
      \"\$chrome\" --headless=new --no-sandbox --disable-gpu --allow-file-access-from-files --no-pdf-header-footer \
        --virtual-time-budget=5000 --print-to-pdf=/repo/docs/marque/charte-graphique-mbk-isolation.pdf \
        file:///repo/docs/marque/charte.html >/dev/null 2>&1"
+# Plaquette commerciale (4 pages A4), carte d'Île-de-France insérée depuis les données du site
+python3 -I "$ROOT/scripts/brand-assets/plaquette.py" >/dev/null
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" "$IMAGE" sh -c \
+    "chrome=\$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1); \
+     \"\$chrome\" --headless=new --no-sandbox --disable-gpu --allow-file-access-from-files --no-pdf-header-footer \
+       --virtual-time-budget=6000 --print-to-pdf=/repo/docs/marque/plaquette-mbk-isolation.pdf \
+       file:///repo/scripts/brand-assets/out/plaquette.html >/dev/null 2>&1"
 (cd "$ROOT/docs/marque" && rm -f MBK-ISOLATION-identite-visuelle.zip \
-    && python3 -I -m zipfile -c MBK-ISOLATION-identite-visuelle.zip charte-graphique-mbk-isolation.pdf kit-logo)
-echo "Charte et archive : docs/marque/charte-graphique-mbk-isolation.pdf, docs/marque/MBK-ISOLATION-identite-visuelle.zip"
+    && python3 -I -m zipfile -c MBK-ISOLATION-identite-visuelle.zip charte-graphique-mbk-isolation.pdf plaquette-mbk-isolation.pdf kit-logo)
+echo "Charte, plaquette et archive : docs/marque/charte-graphique-mbk-isolation.pdf, docs/marque/plaquette-mbk-isolation.pdf, docs/marque/MBK-ISOLATION-identite-visuelle.zip"
