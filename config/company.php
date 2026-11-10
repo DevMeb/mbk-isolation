@@ -1,5 +1,7 @@
 <?php
 
+use App\Showcase\Telephone;
+
 /*
  * Informations de MBK ISOLATION (pied de page du site, devis et factures).
  * Les champs légaux (forme, adresse, SIRET, n° de TVA) sont exigés avant toute émission de facture.
@@ -13,7 +15,8 @@ return [
     'rcs' => env('COMPANY_RCS'),
     'vat' => env('COMPANY_VAT'),
     'email' => env('COMPANY_EMAIL'),
-    'phone' => env('COMPANY_PHONE'),
+    // Affiché par paires (« 07 50 25 87 91 ») quelle que soit la saisie dans le .env
+    'phone' => Telephone::afficher(env('COMPANY_PHONE')),
     'area' => "Basés en Île-de-France, intervention dans toute l'Europe",
 
     // Assurance professionnelle (décennale / RC) : affichée sur les devis et factures si renseignée
@@ -22,5 +25,5 @@ return [
     'insurance_zone' => env('COMPANY_INSURANCE_ZONE'),
 
     // Signature de mail du gérant (page /signature, à copier dans l'application Mail de l'iPhone)
-    'signature' => ['nom' => 'MEBARKI Younes', 'titre' => 'Gérant'],
+    'signature' => ['nom' => 'MEBARKI Younes', 'titre' => 'Dirigeant'],
 ];

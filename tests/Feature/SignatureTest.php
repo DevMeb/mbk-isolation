@@ -15,11 +15,23 @@ class SignatureTest extends TestCase
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
             ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
             ->assertSee('MEBARKI Younes')
-            ->assertSee('Gérant')
+            ->assertSee('Dirigeant')
             ->assertSee('mailto:contact@mbkisolation.com', false)
             ->assertSee('tel:+33612345678', false)
             ->assertSee('06 12 34 56 78')
             ->assertSee('https://mbkisolation.com/images/marque/mbk-isolation-logo-480.png', false);
+    }
+
+    public function test_company_config_formats_the_phone_number(): void
+    {
+        $_SERVER['COMPANY_PHONE'] = '0750258791';
+        try {
+            $config = require config_path('company.php');
+        } finally {
+            unset($_SERVER['COMPANY_PHONE']);
+        }
+
+        $this->assertSame('07 50 25 87 91', $config['phone']);
     }
 
     public function test_phone_is_left_out_when_not_configured(): void
