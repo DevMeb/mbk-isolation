@@ -7,9 +7,6 @@
 <style>
     @page { margin: 22mm 18mm 20mm; }
     body { font-family: DejaVu Sans, sans-serif; font-size: 9.5pt; color: #1c2027; line-height: 1.4; }
-    .marque { font-size: 20pt; font-weight: bold; font-style: italic; color: #001E36; letter-spacing: -0.5pt; }
-    .marque-trait { display: inline-block; width: 22pt; height: 5pt; background: #E8650A; margin-left: 3pt; }
-    .sous-marque { font-size: 6.5pt; letter-spacing: 3pt; font-weight: bold; color: #001E36; }
     .gris { color: #535c6a; }
     .entete td { vertical-align: top; }
     .titre-doc { font-size: 15pt; font-weight: bold; color: #001E36; text-align: right; }
@@ -52,8 +49,7 @@
 <table class="entete" width="100%">
     <tr>
         <td>
-            <div class="marque">MBK<span class="marque-trait"></span></div>
-            <div class="sous-marque">ISOLATION</div>
+            <img src="{{ public_path('images/marque/mbk-isolation-logo.svg') }}" alt="{{ $c['name'] }}" style="width:150pt; height:auto">
             <div class="gris" style="margin-top:6pt">
                 @if ($c['address'])
                     {{ $c['address'] }}<br>

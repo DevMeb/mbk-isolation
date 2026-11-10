@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Charte graphique MBK ISOLATION</title>
+<style>
+@font-face { font-family: 'Barlow'; font-weight: 400; src: url('../../node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; src: url('../../node_modules/@fontsource/barlow/files/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 800; src: url('../../node_modules/@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-800-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 700; src: url('../../node_modules/@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-italic.woff2') format('woff2'); }
+
+@page { size: A4; margin: 0; }
+:root { --marine: #001E36; --orange: #E8650A; --orange-fonce: #C2540A; --gris: #4B5A6E; --clair: #EBF0F4; --trait: #D9E1E8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; color: var(--marine); font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+h1, h2 { font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif; font-style: italic; font-weight: 800; margin: 0; line-height: 1.05; }
+h2 { font-size: 26pt; margin-bottom: 4mm; }
+h3 { font-size: 11pt; font-weight: 600; margin: 7mm 0 2.5mm; }
+p { margin: 0 0 2.5mm; max-width: 150mm; }
+.gris { color: var(--gris); }
+.petit { font-size: 9pt; }
+.num { position: absolute; left: 18mm; bottom: 9mm; font-size: 8.5pt; color: var(--gris); }
+.num b { color: var(--marine); }
+.barre { display: inline-block; width: 16mm; height: 2.2mm; background: var(--orange); transform: skewX(-35deg); margin: 0 0 5mm 1mm; }
+
+/* Couverture */
+.couverture { background: var(--marine); color: #fff; padding: 0; }
+.couverture .logo { position: absolute; left: 22mm; top: 92mm; width: 120mm; }
+.couverture h1 { position: absolute; left: 22mm; top: 150mm; font-size: 34pt; }
+.couverture .sous { position: absolute; left: 22mm; top: 168mm; font-size: 12pt; color: #D7E3EE; }
+.couverture .f1 { position: absolute; right: -20mm; top: 40mm; width: 120mm; height: 9mm; background: var(--orange); transform: skewX(-35deg); }
+.couverture .f2 { position: absolute; right: -30mm; top: 54mm; width: 140mm; height: 2.5mm; background: var(--orange); opacity: .5; transform: skewX(-35deg); }
+.couverture .bas { position: absolute; left: 22mm; bottom: 16mm; font-size: 9pt; color: #AFC6DB; }
+
+/* Grilles */
+.grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5mm; }
+.case { border: 0.3mm solid var(--trait); border-radius: 1.5mm; padding: 7mm 6mm 4mm; display: flex; flex-direction: column; gap: 4mm; }
+.case img { width: 100%; }
+.case .leg { font-size: 9pt; color: var(--gris); }
+.case .leg b { color: var(--marine); display: block; font-size: 10pt; }
+.fond-marine { background: var(--marine); border-color: var(--marine); }
+.fond-marine .leg, .fond-marine .leg b { color: #D7E3EE; }
+.fond-photo { background: linear-gradient(135deg, #5b6b78, #2c3a44); border-color: #2c3a44; }
+.fond-photo .leg, .fond-photo .leg b { color: #fff; }
+.fond-clair { background: var(--clair); border-color: var(--clair); }
+.ligne { display: flex; gap: 4mm; align-items: center; min-width: 0; }
+.ligne img { min-width: 0; }
+
+/* Règles */
+.protection { position: relative; display: inline-block; padding: 5.3mm; border: 0.3mm dashed var(--orange); background: repeating-linear-gradient(45deg, #FEF4EC 0 2mm, #fff 2mm 4mm); }
+.protection img { display: block; width: 90mm; background: #fff; }
+.protection .x { position: absolute; font-size: 8pt; font-weight: 600; color: var(--orange-fonce); line-height: 1; }
+.tailles { display: flex; gap: 10mm; align-items: flex-end; }
+.tailles figure { margin: 0; font-size: 8.5pt; color: var(--gris); }
+.interdits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.interdit { border: 0.3mm solid var(--trait); border-radius: 1.5mm; height: 30mm; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.interdit img { width: 42mm; }
+.interdit::after { content: ''; position: absolute; left: -10%; top: 50%; width: 120%; height: 0.6mm; background: #B42318; transform: rotate(-14deg); opacity: .85; }
+.interdit-leg { font-size: 8.5pt; color: var(--gris); margin-top: 1.5mm; }
+
+/* Couleurs */
+.couleurs { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.couleur { border-radius: 1.5mm; overflow: hidden; border: 0.3mm solid var(--trait); }
+.couleur .pastille { height: 34mm; padding: 4mm 5mm; display: flex; align-items: flex-end; font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 800; font-size: 16pt; }
+.couleur dl { margin: 0; padding: 3.5mm 5mm 4mm; display: grid; grid-template-columns: 18mm 1fr; row-gap: 1mm; font-size: 9.5pt; }
+.couleur dt { color: var(--gris); }
+.couleur dd { margin: 0; font-weight: 600; }
+.secondaires { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 5mm; }
+.secondaires div { border-radius: 1.5mm; border: 0.3mm solid var(--trait); overflow: hidden; font-size: 8.5pt; }
+.secondaires span { display: block; height: 13mm; }
+.secondaires p { margin: 2mm 3mm; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+td, th { padding: 2mm 2.5mm; border-bottom: 0.3mm solid var(--trait); text-align: left; vertical-align: middle; }
+th { font-weight: 600; color: var(--gris); font-size: 8.5pt; }
+.ech { display: inline-block; padding: 1mm 3mm; border-radius: 1mm; font-weight: 600; }
+
+/* Typographies */
+.specimen { border-left: 1.2mm solid var(--orange); padding: 2mm 0 2mm 6mm; margin: 4mm 0 6mm; }
+.titre-spec { font-family: 'Barlow Semi Condensed'; font-style: italic; font-weight: 800; font-size: 30pt; line-height: 1.05; }
+.texte-spec { font-size: 12pt; }
+.alphabet { font-size: 11pt; color: var(--gris); letter-spacing: .3mm; margin-top: 2mm; }
+.hier td:first-child { width: 42mm; color: var(--gris); font-size: 9pt; }
+
+/* Style */
+.bandeau { height: 30mm; background: var(--marine); border-radius: 1.5mm; position: relative; overflow: hidden; margin-bottom: 3mm; }
+.bandeau i { position: absolute; background: var(--orange); transform: skewX(-35deg); }
+.ok { color: #1E6B3A; font-weight: 600; }
+.non { color: #B42318; font-weight: 600; }
+ul { margin: 0 0 3mm; padding-left: 5mm; max-width: 155mm; }
+li { margin-bottom: 1.2mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. Couverture -->
+<section class="page couverture">
+  <div class="f1"></div><div class="f2"></div>
+  <img class="logo" src="../../public/images/marque/mbk-isolation-logo-negatif.svg" alt="MBK ISOLATION">
+  <h1>Charte graphique</h1>
+  <div class="sous">Logo, couleurs, typographies et style visuel</div>
+  <div class="bas">Version 1 — novembre 2026 · fichiers du logo : dossier «&nbsp;kit-logo&nbsp;» joint à ce document</div>
+</section>
+
+<!-- 2. Le logo -->
+<section class="page">
+  <span class="barre"></span>
+  <h2>Le logo</h2>
+  <p>Le logo associe le nom «&nbsp;MBK&nbsp;», en capitales italiques très grasses, à une flèche orange qui prolonge le K. «&nbsp;ISOLATION&nbsp;», espacé, précise le métier. Le logo se reproduit toujours à partir des fichiers fournis, jamais redessiné ni recomposé avec une police.</p>
+
+  <h3>Les quatre versions</h3>
+  <div class="grille">
+    <div class="case"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt=""><div class="leg"><b>Couleur — version principale</b>Sur fond blanc ou très clair. À utiliser par défaut.</div></div>
+    <div class="case fond-marine"><img src="../../public/images/marque/mbk-isolation-logo-negatif.svg" alt=""><div class="leg"><b>Négatif</b>Sur le bleu marine MBK ou un fond foncé uni.</div></div>
+    <div class="case fond-clair"><img src="../../public/images/marque/mbk-isolation-logo-noir.svg" alt=""><div class="leg"><b>Une couleur — noir</b>Tampon, gravure, impression noir et blanc, marquage.</div></div>
+    <div class="case fond-photo"><img src="../../public/images/marque/mbk-isolation-logo-blanc.svg" alt=""><div class="leg"><b>Une couleur — blanc</b>Sur photo ou fond coloré, flocage textile, adhésif de véhicule.</div></div>
+  </div>
+
+  <h3>Sigle et icône</h3>
+  <div class="grille">
+    <div class="case"><div class="ligne"><img src="../../public/images/marque/mbk-sigle.svg" alt="" style="width:44mm"><img src="../../public/images/marque/mbk-sigle-negatif.svg" alt="" style="width:28mm;background:#001E36;padding:2mm"></div><div class="leg"><b>Sigle «&nbsp;MBK&nbsp;»</b>Quand le logo complet serait trop petit pour que «&nbsp;ISOLATION&nbsp;» se lise (sous 35 mm ou 150 pixels de large).</div></div>
+    <div class="case"><div class="ligne"><img src="../../public/images/marque/mbk-icone.svg" alt="" style="width:20mm"><img src="../../public/images/marque/mbk-icone-clair.svg" alt="" style="width:20mm;border:0.3mm solid #D9E1E8"><img src="../../public/images/marque/mbk-profil.svg" alt="" style="width:20mm"></div><div class="leg"><b>Icône carrée et image de profil</b>Le K et sa flèche pour les formats carrés minuscules (icône du site, application). Le logo complet sur fond marine pour les photos de profil (Google, réseaux sociaux).</div></div>
+  </div>
+  <div class="num"><b>MBK ISOLATION</b> — Charte graphique · 2</div>
+</section>
+
+<!-- 3. Règles d'utilisation -->
+<section class="page">
+  <span class="barre"></span>
+  <h2>Règles d'utilisation</h2>
+
+  <h3>Zone de protection</h3>
+  <p>Aucun texte, aucune image ni aucun bord de page ne pénètre dans la zone hachurée. Sa largeur «&nbsp;x&nbsp;» est égale à la hauteur des lettres de «&nbsp;ISOLATION&nbsp;», soit environ un quart de la hauteur totale du logo.</p>
+  <div class="protection"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt=""><span class="x" style="left:1.8mm;top:50%;transform:translateY(-50%)">x</span><span class="x" style="left:50%;top:1.5mm">x</span><span class="x" style="right:1.8mm;top:50%;transform:translateY(-50%)">x</span><span class="x" style="left:50%;bottom:1.5mm">x</span></div>
+
+  <h3>Taille minimale</h3>
+  <p>En dessous de ces largeurs, «&nbsp;ISOLATION&nbsp;» devient illisible : utiliser le sigle «&nbsp;MBK&nbsp;».</p>
+  <div class="tailles">
+    <figure><img src="../../public/images/marque/mbk-isolation-logo.svg" alt="" style="width:35mm;display:block"><figcaption>Logo : 35 mm imprimé, 150 px à l'écran</figcaption></figure>
+    <figure><img src="../../public/images/marque/mbk-sigle.svg" alt="" style="width:15mm;display:block"><figcaption>Sigle : 15 mm, 60 px</figcaption></figure>
+    <figure><img src="../../public/images/marque/mbk-icone.svg" alt="" style="width:6mm;display:block"><figcaption>Icône : 16 px</figcaption></figure>
+  </div>
+
+  <h3>À éviter</h3>
+  <div class="interdits">
+    <div><div class="interdit"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt="" style="transform:scaleX(1.45)"></div><div class="interdit-leg">Déformer (étirer, écraser)</div></div>
+    <div><div class="interdit"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt="" style="filter:hue-rotate(160deg) saturate(2)"></div><div class="interdit-leg">Changer les couleurs</div></div>
+    <div><div class="interdit"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt="" style="filter:drop-shadow(1.5mm 1.5mm 1mm rgba(0,0,0,.45))"></div><div class="interdit-leg">Ajouter ombre, contour ou effet</div></div>
+    <div><div class="interdit" style="background:#E8650A"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt=""></div><div class="interdit-leg">Poser sur un fond qui ne contraste pas</div></div>
+    <div><div class="interdit"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt="" style="transform:rotate(-12deg)"></div><div class="interdit-leg">Pivoter ou incliner davantage</div></div>
+    <div><div class="interdit" style="background:#001E36"><img src="../../public/images/marque/mbk-isolation-logo.svg" alt=""></div><div class="interdit-leg">Version couleur sur fond foncé (prendre le négatif)</div></div>
+  </div>
+  <div class="num"><b>MBK ISOLATION</b> — Charte graphique · 3</div>
+</section>
+
+<!-- 4. Couleurs -->
+<section class="page">
+  <span class="barre"></span>
+  <h2>Couleurs</h2>
+  <p>Deux couleurs portent l'identité : le bleu marine, sérieux et technique, domine ; l'orange, réservé aux accents, attire l'œil sur l'essentiel (flèche du logo, bouton, chiffre clé). Règle simple : beaucoup de marine et de blanc, un peu d'orange.</p>
+
+  <div class="couleurs">
+    <div class="couleur"><div class="pastille" style="background:#001E36;color:#fff">Bleu marine</div>
+      <dl><dt>Écran</dt><dd>#001E36 · RVB 0 30 54</dd><dt>Impression</dt><dd>CMJN 100 44 0 79</dd><dt>Usage</dt><dd>Logo, titres, textes, fonds</dd></dl></div>
+    <div class="couleur"><div class="pastille" style="background:#E8650A;color:#001E36">Orange</div>
+      <dl><dt>Écran</dt><dd>#E8650A · RVB 232 101 10</dd><dt>Impression</dt><dd>CMJN 0 56 96 9</dd><dt>Usage</dt><dd>Flèche du logo, accents, éléments graphiques</dd></dl></div>
+  </div>
+
+  <h3>Couleurs d'accompagnement</h3>
+  <div class="secondaires">
+    <div><span style="background:#C2540A"></span><p><b>Orange foncé</b><br>#C2540A<br>Boutons et liens sur fond blanc</p></div>
+    <div><span style="background:#4B5A6E"></span><p><b>Gris ardoise</b><br>#4B5A6E<br>Textes secondaires</p></div>
+    <div><span style="background:#EBF0F4"></span><p><b>Gris clair</b><br>#EBF0F4<br>Fonds de section, encadrés</p></div>
+    <div><span style="background:#fff;border-bottom:0.3mm solid #D9E1E8"></span><p><b>Blanc</b><br>#FFFFFF<br>Fond principal</p></div>
+  </div>
+
+  <h3>Lisibilité (contrastes mesurés)</h3>
+  <table>
+    <tr><th>Combinaison</th><th>Contraste</th><th>Usage autorisé</th></tr>
+    <tr><td><span class="ech" style="background:#001E36;color:#fff">Blanc sur marine</span></td><td>16,9 : 1</td><td class="ok">Tous textes</td></tr>
+    <tr><td><span class="ech" style="background:#fff;color:#001E36;border:0.3mm solid #D9E1E8">Marine sur blanc</span></td><td>16,9 : 1</td><td class="ok">Tous textes</td></tr>
+    <tr><td><span class="ech" style="background:#001E36;color:#E8650A">Orange sur marine</span></td><td>5,1 : 1</td><td class="ok">Tous textes</td></tr>
+    <tr><td><span class="ech" style="background:#C2540A;color:#fff">Blanc sur orange foncé</span></td><td>4,6 : 1</td><td class="ok">Boutons, textes courts</td></tr>
+    <tr><td><span class="ech" style="background:#fff;color:#E8650A;border:0.3mm solid #D9E1E8">Orange sur blanc</span></td><td>3,3 : 1</td><td class="non">Grands titres et graphismes seulement, jamais de texte courant</td></tr>
+  </table>
+  <p class="petit gris" style="margin-top:4mm">Valeurs d'impression CMJN : conversions indicatives depuis l'écran. Avant un tirage important (plaquette, véhicule, enseigne), demander une épreuve à l'imprimeur et, s'il travaille en tons directs, choisir avec lui la référence Pantone la plus proche sur son nuancier.</p>
+  <div class="num"><b>MBK ISOLATION</b> — Charte graphique · 4</div>
+</section>
+
+<!-- 5. Typographies -->
+<section class="page">
+  <span class="barre"></span>
+  <h2>Typographies</h2>
+  <p>Une seule famille, <b>Barlow</b>, inspirée de la signalétique routière : nette, technique, lisible de loin comme en petit. Elle est gratuite pour tout usage (licence SIL Open Font License) et se télécharge sur fonts.google.com/specimen/Barlow.</p>
+
+  <h3>Titres — Barlow Semi Condensed, ExtraBold italique</h3>
+  <div class="specimen"><div class="titre-spec">Calorifuge de vos gaines de ventilation</div>
+    <div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789</div></div>
+
+  <h3>Textes — Barlow, normal et semi-gras</h3>
+  <div class="specimen"><div class="texte-spec">Pose de laine de verre sur réseaux rectangulaires et circulaires, au sol et en l'air, coudes et local technique compris. <b>Finition aluminium sur demande.</b></div>
+    <div class="alphabet" style="font-family:Barlow">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789</div></div>
+
+  <h3>Hiérarchie</h3>
+  <table class="hier">
+    <tr><td>Grand titre</td><td style="font-family:'Barlow Semi Condensed';font-style:italic;font-weight:800;font-size:20pt">Semi Condensed ExtraBold italique</td></tr>
+    <tr><td>Sous-titre</td><td style="font-family:'Barlow Semi Condensed';font-style:italic;font-weight:700;font-size:14pt">Semi Condensed Bold italique</td></tr>
+    <tr><td>Texte courant</td><td style="font-size:11pt">Barlow Regular, 10 à 12 pt imprimé, 16 px à l'écran</td></tr>
+    <tr><td>Mise en avant, boutons</td><td style="font-weight:600;font-size:11pt">Barlow SemiBold</td></tr>
+  </table>
+
+  <h3>Police de remplacement</h3>
+  <p>Quand Barlow n'est pas disponible (Word sur un poste sans la police, signature de mail, logiciel tiers) : <b style="font-family:Arial">Arial</b>, en gras pour les titres. Ne jamais utiliser de police fantaisie, manuscrite ou à empattements.</p>
+  <div class="num"><b>MBK ISOLATION</b> — Charte graphique · 5</div>
+</section>
+
+<!-- 6. Style visuel -->
+<section class="page">
+  <span class="barre"></span>
+  <h2>Style visuel</h2>
+
+  <h3>L'élément graphique : la barre orange inclinée</h3>
+  <p>Issue de la flèche du logo, une barre orange inclinée vers la droite (même pente que l'italique du logo) rythme les documents : soulignement d'un titre, bandeau, angle de page. Une à deux par page au plus, toujours en orange plein ou à 50 %, jamais en dégradé.</p>
+  <div class="bandeau"><i style="right:-12mm;top:7mm;width:80mm;height:6mm"></i><i style="right:-18mm;top:16mm;width:95mm;height:1.6mm;opacity:.5"></i><img src="../../public/images/marque/mbk-isolation-logo-negatif.svg" alt="" style="position:absolute;left:7mm;top:8mm;width:52mm"></div>
+
+  <h3>Photographies</h3>
+  <ul>
+    <li><span class="ok">Oui :</span> des chantiers réels de MBK — gaines calorifugées, finitions aluminium, locaux techniques, équipe en tenue de travail ; lumière naturelle, cadrage net, chantier rangé.</li>
+    <li><span class="ok">Oui :</span> en attendant les photos de chantier, des photos libres de droits sur le thème (réseaux de ventilation, locaux techniques), en citant la source quand la licence le demande.</li>
+    <li><span class="non">Non :</span> photos floues ou sombres, logos de clients ou de marques visibles sans accord, personnes identifiables sans leur accord, filtres ou retouches excessives.</li>
+  </ul>
+
+  <h3>Ton des textes</h3>
+  <ul>
+    <li>Vouvoiement, phrases courtes, vocabulaire du métier expliqué simplement.</li>
+    <li>Des faits vérifiables : surfaces posées, délais, types de réseaux, secteurs (industrie, entrepôts, écoles, hôpitaux).</li>
+    <li>Ne jamais annoncer une certification, une qualification, une assurance ou une conformité (incendie, acoustique) que MBK ne détient pas, ni des chiffres de performance non mesurés.</li>
+  </ul>
+
+  <h3>Fichiers fournis (dossier «&nbsp;kit-logo&nbsp;»)</h3>
+  <table>
+    <tr><th>Format</th><th>Pour quoi</th></tr>
+    <tr><td><b>SVG</b></td><td>Site web, graphiste, découpe d'adhésifs : vectoriel, agrandissable sans limite</td></tr>
+    <tr><td><b>PDF</b></td><td>Imprimeur (cartes de visite, plaquette, enseigne, véhicule) : vectoriel</td></tr>
+    <tr><td><b>PNG</b> (fond transparent)</td><td>Word, PowerPoint, signature de mail, réseaux sociaux : 240 à 2400 px de large</td></tr>
+  </table>
+  <div class="num"><b>MBK ISOLATION</b> — Charte graphique · 6</div>
+</section>
+
+</body>
+</html>

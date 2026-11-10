@@ -17,10 +17,10 @@ class BrandAssetsTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">', false)
-            ->assertSee('<link rel="icon" href="/favicon.ico?v=1" sizes="32x32">', false)
-            ->assertSee('<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">', false)
-            ->assertSee('property="og:image" content="'.url('/images/og-default.png').'?v=2"', false)
+            ->assertSee('<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">', false)
+            ->assertSee('<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">', false)
+            ->assertSee('<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">', false)
+            ->assertSee('property="og:image" content="'.url('/images/og-default.png').'?v=3"', false)
             ->assertSee('property="og:image:width" content="1200"', false)
             ->assertSee('property="og:image:height" content="630"', false)
             ->assertSee('name="twitter:card" content="summary_large_image"', false);

@@ -8,6 +8,13 @@ IMAGE="mcr.microsoft.com/playwright:v1.64.1-noble"
 OUT="$ROOT/scripts/brand-assets/out"
 mkdir -p "$OUT" "$ROOT/public/images"
 
+# Logo vectoriel (SVG) puis exports PNG/PDF du kit (docs/marque/kit-logo)
+python3 -I "$ROOT/scripts/brand-assets/logo.py"
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" -w /tmp "$IMAGE" sh -c \
+    "npm init -y >/dev/null 2>&1 && npm install --silent playwright@1.64.1 >/dev/null 2>&1 && cp /repo/scripts/brand-assets/exporter.mjs . && node exporter.mjs"
+cp "$ROOT"/public/images/marque/*.svg "$ROOT/docs/marque/kit-logo/svg/"
+cp "$ROOT/public/images/marque/mbk-icone.svg" "$ROOT/public/favicon.svg"
+
 shot() {  # $1 = gabarit, $2 = fichier de sortie, $3 = largeur, $4 = hauteur, $5 = facteur d'échelle
     docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" "$IMAGE" sh -c \
         "chrome=\$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1); \
@@ -30,4 +37,14 @@ header = struct.pack('<HHH', 0, 1, 1)
 entry = struct.pack('<BBBBHHII', 32, 32, 0, 0, 1, 32, len(png), 6 + 16)
 open(sys.argv[2], 'wb').write(header + entry + png)
 PY
-echo "Fichiers générés : public/images/og-default.png, public/apple-touch-icon.png, public/favicon.ico"
+echo "Fichiers générés : public/images/marque/, public/images/og-default.png, public/apple-touch-icon.png, public/favicon.ico, public/favicon.svg, docs/marque/kit-logo/"
+
+# Charte graphique (PDF A4) et archive à transmettre (charte + kit-logo)
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" "$IMAGE" sh -c \
+    "chrome=\$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1); \
+     \"\$chrome\" --headless=new --no-sandbox --disable-gpu --allow-file-access-from-files --no-pdf-header-footer \
+       --virtual-time-budget=5000 --print-to-pdf=/repo/docs/marque/charte-graphique-mbk-isolation.pdf \
+       file:///repo/docs/marque/charte.html >/dev/null 2>&1"
+(cd "$ROOT/docs/marque" && rm -f MBK-ISOLATION-identite-visuelle.zip \
+    && python3 -I -m zipfile -c MBK-ISOLATION-identite-visuelle.zip charte-graphique-mbk-isolation.pdf kit-logo)
+echo "Charte et archive : docs/marque/charte-graphique-mbk-isolation.pdf, docs/marque/MBK-ISOLATION-identite-visuelle.zip"

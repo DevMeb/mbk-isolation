@@ -1,7 +1,6 @@
 <script setup>
-// Logo provisoire MBK ISOLATION (wordmark) en attendant le fichier d'origine :
-// « MBK » italique extra-gras, parallélogramme orange évoquant la flèche du K,
-// « ISOLATION » espacé dessous. Un seul fichier à remplacer le moment venu.
+// Logo MBK ISOLATION (fichiers vectoriels de public/images/marque, générés par scripts/brand-assets/logo.py).
+// variant « light » = version négative (blanc + orange) pour fond marine ; « dark » = version couleur pour fond clair.
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -17,41 +16,13 @@ const props = defineProps({
     },
 });
 
-const heights = { sm: 28, md: 40, lg: 64 };
+// Proportions du dessin : 545 × 145
+const heights = { sm: 32, md: 40, lg: 64 };
 const height = computed(() => heights[props.size]);
-const ink = computed(() => (props.variant === 'light' ? '#FFFFFF' : '#001E36'));
+const width = computed(() => Math.round((height.value * 545) / 145));
+const src = computed(() => `/images/marque/mbk-isolation-logo${props.variant === 'light' ? '-negatif' : ''}.svg?v=1`);
 </script>
 
 <template>
-    <svg
-        role="img"
-        aria-label="MBK ISOLATION"
-        viewBox="0 0 150 64"
-        :height="height"
-        :width="Math.round(height * 150 / 64)"
-        class="block shrink-0"
-    >
-        <text
-            x="2"
-            y="40"
-            :fill="ink"
-            font-family="'Barlow Semi Condensed', 'Barlow', sans-serif"
-            font-style="italic"
-            font-weight="800"
-            font-size="46"
-            textLength="104"
-            lengthAdjust="spacingAndGlyphs"
-        >MBK</text>
-        <polygon points="114,6 146,6 128,18 96,18" fill="#E8650A" />
-        <text
-            x="4"
-            y="60"
-            :fill="ink"
-            font-family="'Barlow', sans-serif"
-            font-weight="600"
-            font-size="13"
-            textLength="138"
-            lengthAdjust="spacing"
-        >ISOLATION</text>
-    </svg>
+    <img :src="src" alt="MBK ISOLATION" :width="width" :height="height" class="block shrink-0">
 </template>
