@@ -5,35 +5,20 @@
  * Règle : uniquement des faits vrais pour MBK, aucun chiffre sans source.
  */
 return [
-    // Ce que le client gagne : bénéfices directs des prestations de MBK (sans chiffre tant
-    // qu'aucun gain n'a été mesuré sur un chantier MBK).
+    // Ce que le client gagne, affiché sur la carte de chaque service (clé = slug du service),
+    // sans chiffre tant qu'aucun gain n'a été mesuré sur un chantier MBK.
     'gains' => [
-        [
-            'icone' => 'zap',
-            'titre' => "Moins de pertes d'énergie",
-            'texte' => "Un réseau isolé garde sa chaleur ou sa fraîcheur jusqu'aux locaux : l'installation produit moins pour le même confort.",
-        ],
-        [
-            'icone' => 'droplet',
-            'titre' => 'Pas de condensation',
-            'texte' => "Sur les réseaux d'air froid, l'isolant empêche la condensation : pas de gouttes, pas de corrosion, pas de moisissures.",
-        ],
-        [
-            'icone' => 'speaker-wave',
-            'titre' => 'Des locaux plus calmes',
-            'texte' => 'Le traitement acoustique des gaines réduit le bruit des installations de ventilation et de climatisation.',
-        ],
-        [
-            'icone' => 'fire',
-            'titre' => 'Une installation plus sûre',
-            'texte' => "L'habillage de protection incendie des gaines contribue à limiter la propagation du feu par les conduits.",
-        ],
+        'calorifuge-thermique' => "Moins de pertes d'énergie, pas de condensation.",
+        'isolation-acoustique' => 'Des locaux plus calmes.',
+        'protection-incendie' => 'Une installation plus sûre.',
+        'maintenance-renovation' => 'Un réseau qui retrouve ses performances.',
     ],
 
-    // Matériaux réellement posés par MBK (réponses du questionnaire, 09/11/2026).
-    'materiaux' => [
-        ['nom' => 'Laine de verre', 'usage' => 'Notre spécialité pour le calorifuge des gaines de ventilation.'],
-        ['nom' => 'Finition aluminium', 'usage' => "Protège l'isolant et donne un rendu propre et durable."],
-        ['nom' => 'Autres isolants', 'usage' => 'Selon les contraintes du réseau, nous posons tous types d\'isolants.'],
+    // Déroulement d'une intervention (validé le 10/11/2026, repris de la plaquette commerciale).
+    'methode' => [
+        ['titre' => 'Votre demande', 'texte' => 'Par le formulaire, par mail ou par téléphone : surface, type de gaines, adresse du chantier.'],
+        ['titre' => 'Réponse sous 48 h', 'texte' => 'Puis un devis détaillé au m², prestation par prestation.'],
+        ['titre' => 'La pose', 'texte' => "Réseaux au sol et en l'air, rectangulaires et circulaires, coudes et local technique compris."],
+        ['titre' => 'La finition', 'texte' => 'Finition aluminium selon votre projet, chantier rendu propre.'],
     ],
 ];

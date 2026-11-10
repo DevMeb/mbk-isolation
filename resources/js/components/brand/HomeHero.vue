@@ -1,7 +1,7 @@
 <script setup>
 // Grand bandeau de l'accueil (le header se pose par-dessus en transparent).
-// Photo d'illustration : Mykyta Martynenko / Unsplash (licence Unsplash), sous un voile marine
-// d'au moins 75 % pour garder le texte lisible (contrastes mesurés, voir HomeHeroImageTest).
+// Photo d'illustration : Mykyta Martynenko / Unsplash (licence Unsplash). Voile marine d'au moins
+// 80 % sous le texte ; sur ordinateur il s'éclaircit à droite pour montrer les gaines (voir HomeHeroImageTest).
 import { Link } from '@inertiajs/vue3';
 </script>
 
@@ -16,23 +16,16 @@ import { Link } from '@inertiajs/vue3';
             decoding="async"
             class="absolute inset-0 size-full object-cover"
         >
-        <div aria-hidden="true" data-fond class="absolute inset-0 bg-linear-to-r from-marine-950/90 via-marine-950/80 to-marine-950/75"></div>
-        <span
-            aria-hidden="true"
-            class="pointer-events-none absolute -right-10 top-20 h-4 w-40 -skew-x-[35deg] bg-accent-500 sm:-right-16 sm:top-20 sm:h-7 sm:w-96 md:top-24 lg:top-36"
-        ></span>
-        <span
-            aria-hidden="true"
-            class="pointer-events-none absolute -right-24 top-48 hidden h-2 w-112 -skew-x-[35deg] bg-accent-500/40 lg:block"
-        ></span>
+        <div aria-hidden="true" data-fond class="absolute inset-0 bg-marine-950/85 md:bg-transparent md:bg-linear-to-r md:from-marine-950/95 md:via-marine-950/85 md:via-70% md:to-marine-950/35"></div>
+        <div aria-hidden="true" data-fond class="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-marine-950/80 to-transparent"></div>
         <div class="relative mx-auto flex max-w-6xl flex-col justify-center px-4 pb-28 pt-32 md:min-h-[70vh] md:pb-36 md:pt-40">
+            <span aria-hidden="true" class="mb-6 ml-1.5 block h-2 w-24 -skew-x-[35deg] bg-accent-500 sm:h-2.5 sm:w-32"></span>
             <h1 class="max-w-3xl font-display text-4xl font-extrabold italic leading-[1.05] sm:text-6xl">
                 L'isolation de vos réseaux aérauliques en Île-de-France
             </h1>
-            <p class="mt-6 max-w-2xl text-lg text-marine-200">
+            <p class="mt-6 max-w-xl text-lg text-marine-100">
                 Calorifuge, isolation acoustique et protection incendie des gaines de ventilation,
-                pour l'industrie, les entrepôts, les écoles et les hôpitaux. En direct ou en sous-traitance
-                pour les entreprises de génie climatique. Basés en Île-de-France, nous intervenons dans toute l'Europe.
+                en direct ou en sous-traitance.
             </p>
             <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link

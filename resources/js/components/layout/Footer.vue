@@ -20,7 +20,6 @@ const allLinks = [
 const links = computed(() => allLinks.filter((link) => (link.href !== '/realisations' || page.props.hasRealisations)
     && (link.href !== '/certifications' || page.props.hasCertifications)));
 
-const departements = ['Paris (75)', 'Seine-et-Marne (77)', 'Yvelines (78)', 'Essonne (91)', 'Hauts-de-Seine (92)', 'Seine-Saint-Denis (93)', 'Val-de-Marne (94)', "Val-d'Oise (95)"];
 </script>
 
 <template>
@@ -63,7 +62,6 @@ const departements = ['Paris (75)', 'Seine-et-Marne (77)', 'Yvelines (78)', 'Ess
                 <div class="mt-4 max-w-xs">
                     <IleDeFranceMap />
                 </div>
-                <p class="mt-3 text-xs leading-relaxed text-marine-200">{{ departements.join(' · ') }}</p>
                 <p class="mt-2 text-xs font-semibold text-white">Interventions dans toute l'Europe.</p>
             </div>
         </div>

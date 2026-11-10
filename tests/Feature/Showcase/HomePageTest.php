@@ -32,14 +32,24 @@ class HomePageTest extends TestCase
             ->where('services.0.image', 'images/services/calorifuge-thermique'));
     }
 
-    public function test_home_presents_benefits_and_confirmed_materials(): void
+    public function test_each_service_card_states_its_benefit(): void
     {
         $this->get(route('home'))->assertInertia(fn ($page) => $page
-            ->has('gains', 4)
-            ->where('gains.0.titre', 'Moins de pertes d\'énergie')
-            ->has('gains.0.texte')
-            ->has('gains.0.icone')
-            ->has('materiaux', 3)
-            ->where('materiaux.0.nom', 'Laine de verre'));
+            ->where('gains.calorifuge-thermique', "Moins de pertes d'énergie, pas de condensation.")
+            ->where('gains.isolation-acoustique', 'Des locaux plus calmes.')
+            ->where('gains.protection-incendie', 'Une installation plus sûre.')
+            ->where('gains.maintenance-renovation', 'Un réseau qui retrouve ses performances.')
+            ->missing('materiaux'));
+    }
+
+    public function test_home_explains_how_mbk_works_in_four_steps(): void
+    {
+        $this->get(route('home'))->assertInertia(fn ($page) => $page
+            ->has('methode', 4)
+            ->where('methode.0.titre', 'Votre demande')
+            ->where('methode.1.titre', 'Réponse sous 48 h')
+            ->where('methode.2.titre', 'La pose')
+            ->where('methode.3.titre', 'La finition')
+            ->has('methode.0.texte'));
     }
 }

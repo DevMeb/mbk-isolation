@@ -65,9 +65,11 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                 >
                     {{ link.label }}
                 </Link>
+                <!-- Sur l'accueil, le bouton plein du bandeau porte l'action : ici simple contour -->
                 <Link
                     href="/devis"
-                    class="rounded-sm bg-accent-600 px-4 py-2 text-[0.95rem] font-semibold text-white transition-colors duration-150 hover:bg-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-marine-950"
+                    class="rounded-sm px-4 py-2 text-[0.95rem] font-semibold text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-marine-950"
+                    :class="overlay ? 'border border-white/70 hover:bg-white/10' : 'bg-accent-600 hover:bg-accent-700'"
                 >
                     Demander un devis
                 </Link>
