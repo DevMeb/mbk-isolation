@@ -29,6 +29,8 @@ class HandleInertiaRequests extends Middleware
             'hasCertifications' => fn () => Certification::query()->exists(),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
+                // Récapitulatif affiché après l'envoi d'une demande de devis
+                'demande' => fn () => $request->session()->get('demande'),
             ],
         ];
     }

@@ -17,6 +17,7 @@ class StoreQuoteRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'company' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:30'],
             'client_type' => ['required', Rule::enum(ClientType::class)],
@@ -30,6 +31,7 @@ class StoreQuoteRequest extends FormRequest
     {
         return [
             'name' => 'nom',
+            'company' => 'entreprise',
             'email' => 'adresse email',
             'phone' => 'téléphone',
             'client_type' => 'type de client',

@@ -13,7 +13,7 @@ class QuoteRequest extends Model
 {
     use Prunable;
 
-    protected $fillable = ['name', 'email', 'phone', 'client_type', 'service_id', 'service_title', 'location', 'message', 'devis_id'];
+    protected $fillable = ['name', 'company', 'email', 'phone', 'client_type', 'service_id', 'service_title', 'location', 'message', 'devis_id'];
 
     public function prunable(): Builder
     {

@@ -34,6 +34,6 @@ const errorId = useId();
                 {{ option.label }}
             </option>
         </select>
-        <span v-if="error" :id="errorId" class="mt-1 block text-sm text-red-600">{{ error }}</span>
+        <span v-if="error" :id="errorId" class="mt-1 block text-sm font-semibold text-red-700">{{ error }}</span>
     </label>
 </template>

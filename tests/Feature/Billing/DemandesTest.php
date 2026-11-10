@@ -58,6 +58,14 @@ class DemandesTest extends TestCase
         $this->assertSame($demande->id, $devis->quote_request_id);
     }
 
+    public function test_company_becomes_the_client_name(): void
+    {
+        $devis = app(CreerDevisDepuisDemande::class)->handle($this->demande(['company' => 'Climatech SAS']));
+
+        $this->assertSame('Climatech SAS', $devis->client->nom);
+        $this->assertStringContainsString('Jean Dupont', $devis->notes_internes);
+    }
+
     public function test_existing_client_is_reused_by_email(): void
     {
         $client = Client::create(['nom' => 'Dupont Climatisation', 'code_postal' => '75012', 'email' => 'Jean.Dupont@example.com']);

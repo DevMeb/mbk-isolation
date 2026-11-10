@@ -2,6 +2,9 @@
 
 <ul>
     <li><strong>Nom :</strong> {{ $data['name'] }}</li>
+    @if (! empty($data['company']))
+        <li><strong>Entreprise :</strong> {{ $data['company'] }}</li>
+    @endif
     <li><strong>Email :</strong> {{ $data['email'] }}</li>
     <li><strong>Téléphone :</strong> {{ $data['phone'] }}</li>
     <li><strong>Type de client :</strong> {{ \App\Quotes\ClientType::labelFor($data['client_type'] ?? null) }}</li>

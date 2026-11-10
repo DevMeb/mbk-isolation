@@ -28,7 +28,7 @@ class CreerDevisDepuisDemande
             }
 
             $client = Client::query()->whereRaw('lower(email) = ?', [Str::lower($demande->email)])->first()
-                ?? Client::create(['nom' => $demande->name, 'email' => $demande->email, 'telephone' => $demande->phone]);
+                ?? Client::create(['nom' => $demande->company ?: $demande->name, 'email' => $demande->email, 'telephone' => $demande->phone]);
 
             preg_match('/\b(\d{5})\b/', $demande->location, $cp);
             $ville = trim(preg_replace('/\b\d{5}\b/', '', $demande->location), " ,-\t");
@@ -50,7 +50,8 @@ class CreerDevisDepuisDemande
 
     private function notes(QuoteRequest $demande): string
     {
-        return "Demande reçue par le site le {$demande->created_at->format('d/m/Y')} : {$demande->name}, {$demande->phone}, {$demande->email}"
+        return "Demande reçue par le site le {$demande->created_at->format('d/m/Y')} : {$demande->name}"
+            .($demande->company ? " ({$demande->company})" : '').", {$demande->phone}, {$demande->email}"
             .' ('.ClientType::labelFor($demande->client_type).").\n"
             ."Service : {$demande->service_title}. Localisation : {$demande->location}.\n\n{$demande->message}";
     }

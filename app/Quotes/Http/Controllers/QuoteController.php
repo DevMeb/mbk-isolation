@@ -5,6 +5,7 @@ namespace App\Quotes\Http\Controllers;
 use App\Quotes\Actions\SubmitQuoteRequest;
 use App\Quotes\Http\Requests\StoreQuoteRequest;
 use App\Showcase\Models\Service;
+use App\Showcase\Telephone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -25,9 +26,20 @@ class QuoteController
 
     public function store(StoreQuoteRequest $request, SubmitQuoteRequest $action): RedirectResponse
     {
-        $action->execute($request->validated());
+        $data = $request->validated();
 
-        return redirect()->route('quotes.create')
-            ->with('success', 'Votre demande de devis a bien été envoyée. Nous vous recontacterons rapidement.');
+        // Champ piège invisible pour les humains : un robot le remplit. On lui répond comme
+        // si tout allait bien, sans rien enregistrer ni envoyer.
+        if (! $request->filled('site_web')) {
+            $action->execute($data);
+        }
+
+        return redirect()->route('quotes.create')->with('demande', [
+            'nom' => $data['name'],
+            'service' => Service::query()->whereKey($data['service_id'])->value('title'),
+            'chantier' => $data['location'],
+            'telephone' => Telephone::afficher($data['phone']),
+            'email' => $data['email'],
+        ]);
     }
 }

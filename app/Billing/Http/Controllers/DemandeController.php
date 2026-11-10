@@ -16,7 +16,7 @@ class DemandeController
     {
         return Inertia::render('Admin/Demandes/Index', [
             'demandes' => QuoteRequest::query()->with('devis:id,numero')->latest()->latest('id')->get()->map(fn (QuoteRequest $d) => [
-                'id' => $d->id, 'recue_le' => $d->created_at->toDateTimeString(), 'nom' => $d->name, 'email' => $d->email, 'telephone' => $d->phone,
+                'id' => $d->id, 'recue_le' => $d->created_at->toDateTimeString(), 'nom' => $d->name, 'entreprise' => $d->company, 'email' => $d->email, 'telephone' => $d->phone,
                 'type_client' => ClientType::labelFor($d->client_type), 'service' => $d->service_title, 'localisation' => $d->location,
                 'message' => $d->message, 'devis' => $d->devis?->only(['id', 'numero']),
             ]),

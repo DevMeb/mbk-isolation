@@ -27,7 +27,7 @@ const date = (iso) => new Date(iso).toLocaleDateString('fr-FR');
         <ul v-else class="space-y-3">
             <li v-for="d in demandes" :key="d.id" class="rounded-sm border border-neutre-200 bg-white p-4">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <strong>{{ d.nom }}</strong>
+                    <strong>{{ d.nom }}<span v-if="d.entreprise" class="font-normal text-neutre-600"> — {{ d.entreprise }}</span></strong>
                     <span class="text-sm text-neutre-600">reçue le {{ date(d.recue_le) }}</span>
                 </div>
                 <p class="mt-1 text-sm text-neutre-700">

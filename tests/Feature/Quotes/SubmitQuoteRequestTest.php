@@ -40,7 +40,7 @@ class SubmitQuoteRequestTest extends TestCase
         ]);
 
         $response->assertRedirect(route('quotes.create'));
-        $response->assertSessionHas('success');
+        $response->assertSessionHas('demande');
 
         Mail::assertQueued(NewQuoteRequestMail::class, function (NewQuoteRequestMail $mail) {
             return $mail->data['email'] === 'jean.dupont@example.com';
@@ -90,5 +90,55 @@ class SubmitQuoteRequestTest extends TestCase
         }
 
         $this->post(route('quotes.store'), $payload)->assertStatus(429);
+    }
+
+    private function donnees(array $autres = []): array
+    {
+        return $autres + [
+            'name' => 'Jean Dupont', 'company' => 'Climatech SAS', 'email' => 'jean.dupont@example.com', 'phone' => '0601020304',
+            'client_type' => 'professionnel', 'service_id' => Service::factory()->create(['title' => 'Calorifuge thermique'])->id,
+            'location' => '92100 Boulogne-Billancourt', 'message' => "Besoin d'un devis pour 300 m² de gaines.",
+        ];
+    }
+
+    public function test_company_is_stored_and_sent_in_the_mail(): void
+    {
+        Mail::fake();
+
+        $this->post(route('quotes.store'), $this->donnees())->assertRedirect(route('quotes.create'));
+
+        $this->assertDatabaseHas('quote_requests', ['company' => 'Climatech SAS']);
+        Mail::assertQueued(NewQuoteRequestMail::class, fn (NewQuoteRequestMail $mail) => str_contains($mail->render(), 'Climatech SAS'));
+    }
+
+    public function test_company_is_optional(): void
+    {
+        Mail::fake();
+
+        $this->post(route('quotes.store'), $this->donnees(['company' => '']))->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('quote_requests', ['email' => 'jean.dupont@example.com', 'company' => null]);
+    }
+
+    public function test_confirmation_recaps_the_request(): void
+    {
+        Mail::fake();
+
+        $this->post(route('quotes.store'), $this->donnees())->assertSessionHas('demande', [
+            'nom' => 'Jean Dupont', 'service' => 'Calorifuge thermique', 'chantier' => '92100 Boulogne-Billancourt',
+            'telephone' => '06 01 02 03 04', 'email' => 'jean.dupont@example.com',
+        ]);
+    }
+
+    public function test_honeypot_silently_drops_robot_submissions(): void
+    {
+        Mail::fake();
+
+        $this->post(route('quotes.store'), $this->donnees(['site_web' => 'http://spam.example']))
+            ->assertRedirect(route('quotes.create'))
+            ->assertSessionHas('demande');
+
+        Mail::assertNothingQueued();
+        $this->assertDatabaseCount('quote_requests', 0);
     }
 }
