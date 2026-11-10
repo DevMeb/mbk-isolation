@@ -13,11 +13,14 @@ class QuoteRequest extends Model
 {
     use Prunable;
 
+    /** Durée de conservation annoncée dans la politique de confidentialité. */
+    public const CONSERVATION_MOIS = 12;
+
     protected $fillable = ['name', 'company', 'email', 'phone', 'client_type', 'service_id', 'service_title', 'location', 'message', 'devis_id'];
 
     public function prunable(): Builder
     {
-        return static::query()->where('created_at', '<', now()->subMonths(12));
+        return static::query()->where('created_at', '<', now()->subMonths(self::CONSERVATION_MOIS));
     }
 
     public function devis(): BelongsTo

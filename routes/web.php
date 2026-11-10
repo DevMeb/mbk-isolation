@@ -1,5 +1,6 @@
 <?php
 
+use App\Legal\Http\Controllers\LegalController;
 use App\Quotes\Http\Controllers\QuoteController;
 use App\Showcase\Http\Controllers\CertificationController;
 use App\Showcase\Http\Controllers\HomeController;
@@ -16,3 +17,5 @@ Route::get('/certifications', [CertificationController::class, 'index'])->name('
 Route::get('/signature', SignatureController::class)->name('signature');
 Route::get('/devis', [QuoteController::class, 'create'])->name('quotes.create');
 Route::post('/devis', [QuoteController::class, 'store'])->middleware('throttle:5,1')->name('quotes.store');
+Route::get('/mentions-legales', [LegalController::class, 'mentions'])->name('legal.mentions');
+Route::get('/confidentialite', [LegalController::class, 'privacy'])->name('legal.privacy');

@@ -24,6 +24,20 @@ return [
     'insurance_policy' => env('COMPANY_INSURANCE_POLICY'),
     'insurance_zone' => env('COMPANY_INSURANCE_ZONE'),
 
+    // Pages légales. Tant que la société n'a pas de SIRET, l'éditeur du site est le gérant en nom propre
+    // (LCEN, art. 6 : nom, domicile, téléphone, e-mail). Son domicile reste hors du dépôt, dans le .env.
+    'legal' => [
+        'publisher' => env('LEGAL_PUBLISHER', 'Younes MEBARKI'),
+        'publisher_address' => env('LEGAL_PUBLISHER_ADDRESS'),
+        'publication_director' => env('LEGAL_PUBLICATION_DIRECTOR', 'Younes MEBARKI'),
+        // Hébergeur du VPS (mentions légales d'IONOS, vérifiées le 11/11/2026)
+        'host' => [
+            'name' => 'IONOS SARL',
+            'address' => '7 place de la Gare, BP 70109, 57200 Sarreguemines Cedex',
+            'phone' => '09 70 80 89 11',
+        ],
+    ],
+
     // Signature de mail du gérant (page /signature, à copier dans l'application Mail de l'iPhone)
     'signature' => ['nom' => 'MEBARKI Younes', 'titre' => 'Dirigeant'],
 ];
