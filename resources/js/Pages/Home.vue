@@ -38,16 +38,6 @@ defineProps({
             </div>
         </section>
 
-        <section v-if="illustrations.length" class="mx-auto max-w-6xl px-4 pb-16 md:pb-20" aria-labelledby="titre-illustrations">
-            <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-                <div>
-                    <h2 id="titre-illustrations" class="font-display text-3xl font-bold italic text-marine-900 md:text-4xl">Les réseaux que nous isolons</h2>
-                    <p class="mt-2.5 max-w-xl text-neutre-600">Photos d'illustration de réseaux de ventilation et de tuyauteries calorifugés.</p>
-                </div>
-            </div>
-            <CarrouselPhotos :photos="illustrations" libelle="Photos d'illustration de réseaux calorifugés, à faire défiler horizontalement" />
-        </section>
-
         <CoupeGaine />
 
         <MethodeTravail v-if="methode.length" :etapes="methode" />
@@ -70,6 +60,16 @@ defineProps({
                     :certification="certification"
                 />
             </div>
+        </section>
+
+        <section v-if="illustrations.length" class="mx-auto max-w-6xl px-4 py-16 md:py-20" aria-labelledby="titre-illustrations">
+            <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+                <div>
+                    <h2 id="titre-illustrations" class="font-display text-3xl font-bold italic text-marine-900 md:text-4xl">Les réseaux que nous isolons</h2>
+                    <p class="mt-2.5 max-w-xl text-neutre-600">Photos d'illustration de réseaux de ventilation et de tuyauteries calorifugés.</p>
+                </div>
+            </div>
+            <CarrouselPhotos :photos="illustrations" libelle="Photos d'illustration de réseaux calorifugés, à faire défiler horizontalement" />
         </section>
     </PublicLayout>
 </template>
