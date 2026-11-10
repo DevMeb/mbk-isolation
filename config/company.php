@@ -20,4 +20,7 @@ return [
     'insurance_name' => env('COMPANY_INSURANCE_NAME'),
     'insurance_policy' => env('COMPANY_INSURANCE_POLICY'),
     'insurance_zone' => env('COMPANY_INSURANCE_ZONE'),
+
+    // Signature de mail du gérant (page /signature, à copier dans l'application Mail de l'iPhone)
+    'signature' => ['nom' => 'MEBARKI Younes', 'titre' => 'Gérant'],
 ];
