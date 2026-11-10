@@ -17,6 +17,7 @@ class HomeController
             'chantiers' => Chantier::query()->latest()->take(3)->get(['id', 'title', 'cover_image']),
             'gains' => config('showcase.gains'),
             'methode' => config('showcase.methode'),
+            'illustrations' => config('showcase.illustrations'),
             'certifications' => Certification::query()->ordered()->get(['id', 'name', 'logo', 'issuing_body']),
         ]);
     }

@@ -52,4 +52,24 @@ class HomePageTest extends TestCase
             ->where('methode.3.titre', 'La finition')
             ->has('methode.0.texte'));
     }
+
+    public function test_home_shows_credited_illustration_photos(): void
+    {
+        $this->get(route('home'))->assertInertia(fn ($page) => $page
+            ->has('illustrations', 4)
+            ->has('illustrations.0', fn ($photo) => $photo
+                ->where('image', 'images/illustrations/gaine-rectangulaire-calorifugee')
+                ->has('titre')->has('detail')
+                ->where('credit.auteur', 'MTA Capital Construction Mega Projects')
+                ->where('credit.licence', 'CC BY 2.0')
+                ->has('credit.source')->has('credit.lien_licence')));
+
+        foreach (config('showcase.illustrations') as $photo) {
+            foreach ([800, 1600] as $largeur) {
+                $this->assertFileExists(public_path("{$photo['image']}-{$largeur}.webp"));
+            }
+            $this->assertStringStartsWith('https://', $photo['credit']['source']);
+            $this->assertStringStartsWith('https://', $photo['credit']['lien_licence']);
+        }
+    }
 }
