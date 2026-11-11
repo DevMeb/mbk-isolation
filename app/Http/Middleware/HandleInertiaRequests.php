@@ -27,6 +27,8 @@ class HandleInertiaRequests extends Middleware
             'analytics' => [
                 'enabled' => filled(config('analytics.script_url')) && filled(config('analytics.site_id')),
             ],
+            // Signature « Fait avec (cœur) par DevMeb » du pied de page
+            'credit' => config('showcase.credit'),
             // Le lien « Réalisations » n'apparaît que s'il existe de vrais chantiers à montrer
             'hasRealisations' => fn () => Chantier::query()->exists(),
             // Idem pour « Certifications » : rien n'est affiché tant qu'aucune n'est confirmée

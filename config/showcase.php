@@ -71,4 +71,7 @@ return [
         ['titre' => 'La pose', 'texte' => "Réseaux au sol et en l'air, rectangulaires et circulaires, coudes et local technique compris."],
         ['titre' => 'La finition', 'texte' => 'Finition aluminium selon votre projet, chantier rendu propre.'],
     ],
+
+    // Signature du prestataire dans la bande basse du pied de page (null pour la retirer)
+    'credit' => ['nom' => 'DevMeb', 'url' => 'https://devmeb.com'],
 ];

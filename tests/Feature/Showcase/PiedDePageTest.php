@@ -24,4 +24,18 @@ class PiedDePageTest extends TestCase
 
         $this->get(route('home'))->assertInertia(fn ($page) => $page->where('company.phone_href', null));
     }
+
+    public function test_footer_credits_devmeb(): void
+    {
+        $this->get(route('home'))->assertInertia(fn ($page) => $page
+            ->where('credit.nom', 'DevMeb')
+            ->where('credit.url', 'https://devmeb.com'));
+    }
+
+    public function test_footer_credit_can_be_turned_off(): void
+    {
+        config(['showcase.credit' => null]);
+
+        $this->get(route('home'))->assertInertia(fn ($page) => $page->where('credit', null));
+    }
 }
