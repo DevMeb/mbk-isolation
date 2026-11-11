@@ -13,6 +13,7 @@ defineProps({
 });
 
 const company = computed(() => usePage().props.company ?? {});
+const mesureAudience = computed(() => usePage().props.analytics?.enabled === true);
 const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:text-accent-700';
 </script>
 
@@ -48,9 +49,19 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
             <p class="mt-3">
                 Le site ne dépose que deux cookies techniques : l'un maintient votre session de navigation,
                 l'autre protège le formulaire contre les envois frauduleux. Ils sont indispensables au fonctionnement
-                du site et ne demandent donc pas votre accord. Aucun cookie publicitaire ni de mesure d'audience,
-                aucun outil de suivi : les polices de caractères et les images sont servies par le site lui-même.
+                du site et ne demandent donc pas votre accord. Aucun cookie publicitaire ni de mesure d'audience :
+                les polices de caractères et les images sont servies par le site lui-même, sans service tiers.
             </p>
+
+            <template v-if="mesureAudience">
+                <h2 class="mt-10 font-display text-2xl font-bold italic text-marine-900">Mesure d'audience</h2>
+                <p class="mt-3">
+                    Pour savoir combien de personnes consultent le site et quelles pages les intéressent, nous utilisons
+                    Umami, un outil installé sur le même serveur que le site. Il ne dépose aucun cookie et ne conserve pas votre
+                    adresse IP : les visites sont comptées de façon anonyme, sans possibilité de vous identifier ni de vous
+                    suivre sur d'autres sites. Ces statistiques sont réservées à MBK ISOLATION et ne sont transmises à personne.
+                </p>
+            </template>
 
             <h2 class="mt-10 font-display text-2xl font-bold italic text-marine-900">Vos droits</h2>
             <p class="mt-3">

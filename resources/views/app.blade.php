@@ -21,6 +21,10 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    {{-- Mesure d'audience sans cookie, uniquement sur le site public et sur son vrai domaine --}}
+    @if (filled(config('analytics.script_url')) && filled(config('analytics.site_id')) && ! request()->is('login', 'admin', 'admin/*'))
+        <script defer src="{{ config('analytics.script_url') }}" data-website-id="{{ config('analytics.site_id') }}" data-domains="{{ parse_url(config('app.url'), PHP_URL_HOST) }}"></script>
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @inertiaHead
 </head>

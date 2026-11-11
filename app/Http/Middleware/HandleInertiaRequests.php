@@ -23,6 +23,10 @@ class HandleInertiaRequests extends Middleware
                 'phone_href' => config('company.phone') ? Telephone::lien(config('company.phone')) : null,
                 'area' => config('company.area'),
             ],
+            // Active la section « Mesure d'audience » de la politique de confidentialité
+            'analytics' => [
+                'enabled' => filled(config('analytics.script_url')) && filled(config('analytics.site_id')),
+            ],
             // Le lien « Réalisations » n'apparaît que s'il existe de vrais chantiers à montrer
             'hasRealisations' => fn () => Chantier::query()->exists(),
             // Idem pour « Certifications » : rien n'est affiché tant qu'aucune n'est confirmée
