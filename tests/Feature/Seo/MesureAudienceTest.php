@@ -11,7 +11,7 @@ class MesureAudienceTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SCRIPT = '<script defer src="https://stats.example.com/assets/site.js" data-website-id="abc" data-domains="mbkisolation.com"></script>';
+    private const SCRIPT = '<script defer src="https://stats.example.com/assets/site.js" data-website-id="abc" data-host-url="https://stats.example.com" data-domains="mbkisolation.com"></script>';
 
     private function configurer(?string $script, ?string $site): void
     {

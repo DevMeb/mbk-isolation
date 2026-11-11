@@ -21,9 +21,10 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    {{-- Mesure d'audience sans cookie, uniquement sur le site public et sur son vrai domaine --}}
+    {{-- Mesure d'audience sans cookie, uniquement sur le site public et sur son vrai domaine.
+         data-host-url : le script est servi depuis /assets/, sans cela il enverrait vers /assets/api/… --}}
     @if (filled(config('analytics.script_url')) && filled(config('analytics.site_id')) && ! request()->is('login', 'admin', 'admin/*'))
-        <script defer src="{{ config('analytics.script_url') }}" data-website-id="{{ config('analytics.site_id') }}" data-domains="{{ parse_url(config('app.url'), PHP_URL_HOST) }}"></script>
+        <script defer src="{{ config('analytics.script_url') }}" data-website-id="{{ config('analytics.site_id') }}" data-host-url="{{ parse_url(config('analytics.script_url'), PHP_URL_SCHEME).'://'.parse_url(config('analytics.script_url'), PHP_URL_HOST) }}" data-domains="{{ parse_url(config('app.url'), PHP_URL_HOST) }}"></script>
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @inertiaHead
