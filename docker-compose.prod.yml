@@ -1,8 +1,8 @@
 # Production MBK ISOLATION (modèle : site lum).
 # Le .env du dossier projet fournit les variables ${...} ci-dessous ; deploy.sh
 # l'injecte ensuite dans mbk_app, mbk_queue et mbk_scheduler par `docker cp` (jamais env_file).
-# Seul `web` est sur sites_network (joint par le reverse proxy) : app, queue, scheduler
-# et db restent sur le réseau interne `mbk`.
+# Seul `web` est sur sites_network (joint par le reverse proxy) : app, queue, scheduler,
+# ssr et db restent sur le réseau interne `mbk`.
 services:
   app:
     build:
@@ -11,6 +11,9 @@ services:
       target: production
     container_name: mbk_app
     restart: unless-stopped
+    environment:
+      # Adresse du service de rendu serveur ci-dessous (fixe, sans secret : pas dans le .env)
+      INERTIA_SSR_URL: "http://ssr:13714"
     volumes:
       - mbk_storage:/var/www/html/storage
     depends_on:
@@ -72,6 +75,32 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - mbk
+
+  # Rendu serveur (SSR) des pages Vue : le HTML envoyé contient déjà le contenu (robots qui
+  # n'exécutent pas le JavaScript). S'il est arrêté, le site fonctionne sans (rendu navigateur).
+  ssr:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: ssr
+    container_name: mbk_ssr
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # VPS partagé : une fuite mémoire de Node ne doit pas peser sur les autres sites
+    mem_limit: 256m
+    pids_limit: 100
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:13714/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     networks:
       - mbk
 

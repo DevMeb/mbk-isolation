@@ -133,7 +133,8 @@ Points à connaître :
 
 ## En cas de problème
 
-- Logs : `docker logs mbk_app`, `docker logs mbk_queue`, `docker logs mbk_scheduler`, `docker logs mbk_web` (ou Dozzle).
+- Rendu serveur (SSR) : le container `mbk_ssr` (Node, lecture seule, 256 Mo, réseau interne seulement) produit le HTML des pages publiques pour les robots. S'il est arrêté, le site reste en ligne (rendu par le navigateur, une seule page lente puis 30 s de pause du SSR) ; `deploy.sh` échoue alors en fin de déploiement avec un message explicite. Contrôle : `curl -s https://mbkisolation.com/ | grep -c '<h1'` doit afficher 1.
+- Logs : `docker logs mbk_app`, `docker logs mbk_queue`, `docker logs mbk_scheduler`, `docker logs mbk_web`, `docker logs mbk_ssr` (ou Dozzle).
 - Déploiement refusé par `admin:check` : compléter `ADMIN_*` dans le `.env` (section 7) puis relancer `bash deploy.sh`.
 - Emails de devis en attente : `docker exec mbk_app php artisan queue:failed`.
 - Le déploiement n'affecte que les containers `mbk_*` ; le proxy n'est jamais rechargé par `deploy.sh`.

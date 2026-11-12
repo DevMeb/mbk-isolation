@@ -149,4 +149,14 @@ if [ "$(docker inspect -f '{{.State.Running}}' "$SCHEDULER_CONTAINER")" != "true
     exit 1
 fi
 
+# Rendu serveur (SSR), contrôlé en dernier (une panne du worker passe avant) : le site marche
+# sans, mais le contenu disparaît du HTML pour les robots. On vérifie un vrai rendu (H1 dans
+# le HTML de l'accueil), pas seulement que le service répond.
+# shellcheck disable=SC2086 # CURL peut être une commande composée (smoke test)
+accueil=$($CURL -s "${resolve_args[@]}" "$HEALTH_URL" || true)
+if ! grep -q '<h1' <<<"$accueil"; then
+    echo "Erreur : l'accueil n'est pas pré-rendu (service SSR en panne ou rendu en échec). Le site est en ligne, rendu par le navigateur (voir docker logs mbk_ssr et mbk_app)." >&2
+    exit 1
+fi
+
 echo "Déploiement terminé avec succès."

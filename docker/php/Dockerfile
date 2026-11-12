@@ -24,6 +24,8 @@ FROM base AS production
 RUN echo "expose_php = Off" > /usr/local/etc/php/conf.d/security.ini
 COPY . .
 COPY --from=vite_builder /app/public/build ./public/build
+# Bundle SSR aussi dans l'image PHP : Inertia vérifie sa présence avant d'appeler le service ssr
+COPY --from=vite_builder /app/bootstrap/ssr ./bootstrap/ssr
 RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
@@ -33,3 +35,11 @@ FROM nginx:1.30.5-alpine AS nginx
 RUN mkdir -p /var/www/html/public
 COPY docker/nginx/default.prod.conf /etc/nginx/conf.d/default.conf
 COPY --from=production /var/www/html/public /var/www/html/public
+
+# ── Stage 5 : Rendu serveur (SSR) : Node seul, avec le bundle autonome (aucun node_modules) ──
+FROM node:22.23.4-alpine AS ssr
+WORKDIR /app
+COPY --from=vite_builder /app/bootstrap/ssr ./bootstrap/ssr
+USER node
+EXPOSE 13714
+CMD ["node", "bootstrap/ssr/ssr.js"]

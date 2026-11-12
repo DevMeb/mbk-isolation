@@ -79,6 +79,13 @@ check "GET /realisations vide → 404" "$(http http://mbk_web/realisations)" 404
 # lecture complète avant grep : `grep -q` fermerait le tube en cours de transfert (pipefail → faux échec)
 home_html=$($CURL -s http://mbk_web/)
 if grep -q "MBK ISOLATION" <<<"$home_html"; then pass "accueil contient MBK ISOLATION"; else fail "accueil sans MBK ISOLATION"; fi
+# Rendu serveur : le contenu (H1) est dans le HTML envoyé, et les meta ne sont pas doublées
+check "mbk_ssr en bonne santé" "$(docker inspect -f '{{.State.Health.Status}}' mbk_ssr 2>/dev/null)" healthy
+check "accueil pré-rendu (H1 dans le HTML)" "$(grep -c '<h1' <<<"$home_html")" 1
+# Dans le <head> seulement : les SVG du corps (carte, gaine) ont leur propre <title> d'accessibilité
+home_head=$(sed -n '/<head>/,/<\/head>/p' <<<"$home_html")
+check "une seule balise title dans le head" "$(grep -o '<title' <<<"$home_head" | wc -l)" 1
+check "une seule meta description" "$(grep -o 'name="description"' <<<"$home_head" | wc -l)" 1
 
 echo "== 1b. app recréé seul avec une autre IP (déploiement de code PHP seul) : le site doit répondre"
 APP_NET=$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}' mbk_app)
