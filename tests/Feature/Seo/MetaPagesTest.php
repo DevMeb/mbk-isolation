@@ -167,6 +167,13 @@ class MetaPagesTest extends TestCase
         $this->assertStringNotContainsString('</script>', DonneesStructurees::encoder(['x' => '</script><script>alert(1)</script>']));
     }
 
+    public function test_les_descriptions_de_service_reprennent_les_mots_du_site(): void
+    {
+        // « isolations existantes » (seeder) : jamais un fait absent du site, comme « anciennes »
+        $this->assertStringContainsString('existantes', Pages::SERVICES['maintenance-renovation']['description']);
+        $this->assertStringNotContainsString('anciennes', Pages::SERVICES['maintenance-renovation']['description']);
+    }
+
     private function jsonLd(string $html): array
     {
         $this->assertSame(1, preg_match('#<script type="application/ld\+json">(.+?)</script>#s', $html, $m), 'JSON-LD absent');

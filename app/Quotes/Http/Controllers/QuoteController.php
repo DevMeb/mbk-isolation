@@ -17,6 +17,8 @@ class QuoteController
     {
         return Inertia::render('Devis/Index', [
             'services' => Service::query()->ordered()->get(['id', 'title']),
+            // Formulaire pré-rendu (SSR) : envoyé en POST classique s'il est validé avant le JavaScript
+            'csrf' => csrf_token(),
             // Arrivée depuis la page d'un service (/devis?service=slug) : service déjà choisi
             'serviceChoisi' => $request->filled('service')
                 ? Service::query()->where('slug', $request->string('service'))->value('id')

@@ -4,6 +4,7 @@ namespace Tests\Feature\Quotes;
 
 use App\Quotes\Mail\NewQuoteRequestMail;
 use App\Showcase\Models\Service;
+use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -140,5 +141,25 @@ class SubmitQuoteRequestTest extends TestCase
 
         Mail::assertNothingQueued();
         $this->assertDatabaseCount('quote_requests', 0);
+    }
+
+    public function test_quote_page_gives_the_form_a_csrf_token_for_a_native_post(): void
+    {
+        // HTML pré-rendu (SSR) : le formulaire peut être envoyé avant le JavaScript, en POST natif
+        $this->get(route('quotes.create'))->assertInertia(fn ($page) => $page->where('csrf', csrf_token()));
+    }
+
+    public function test_native_form_post_with_token_records_the_request(): void
+    {
+        $this->seed(ServiceSeeder::class);
+        $this->get(route('quotes.create'));
+
+        $this->post(route('quotes.store'), [
+            '_token' => csrf_token(), 'name' => 'Sans JS', 'email' => 'sansjs@example.com', 'phone' => '0102030405',
+            'client_type' => 'particulier', 'service_id' => Service::query()->value('id'),
+            'location' => 'Paris', 'message' => 'Envoi avant le JavaScript.',
+        ])->assertRedirect(route('quotes.create'));
+
+        $this->assertDatabaseHas('quote_requests', ['email' => 'sansjs@example.com']);
     }
 }

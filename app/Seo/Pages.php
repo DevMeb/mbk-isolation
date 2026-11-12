@@ -86,7 +86,7 @@ final class Pages
         ],
         'maintenance-renovation' => [
             'titre' => 'Maintenance et rénovation de calorifuge',
-            'description' => "Diagnostic, reprise et remplacement d'isolations de gaines abîmées ou anciennes, sans modifier le tracé de vos réseaux de ventilation.",
+            'description' => "Diagnostic, reprise et remplacement d'isolations de gaines existantes ou abîmées, sans modifier le tracé de vos réseaux de ventilation.",
             'modifie' => '2026-11-12',
         ],
     ];

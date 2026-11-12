@@ -13,6 +13,8 @@ const props = defineProps({
     services: { type: Array, required: true },
     // Service déjà choisi quand on arrive depuis la page d'un service
     serviceChoisi: { type: Number, default: null },
+    // Jeton CSRF de l'envoi classique (avant le JavaScript)
+    csrf: { type: String, default: '' },
 });
 
 const page = usePage();
@@ -63,7 +65,10 @@ const etapes = [
             </div>
 
             <!-- Validation par le site (messages en français), pas par le navigateur -->
-            <form v-else class="grid gap-8" novalidate @submit.prevent="submit">
+            <!-- method/action/_token : envoi classique (POST, jamais les données dans l'adresse) si le
+                 formulaire pré-rendu est validé avant le chargement du JavaScript -->
+            <form v-else method="post" action="/devis" class="grid gap-8" novalidate @submit.prevent="submit">
+                <input type="hidden" name="_token" :value="csrf">
                 <div
                     v-if="erreurs.length"
                     ref="resume"
