@@ -14,7 +14,7 @@ const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 </script>
 
 <template>
-    <PublicLayout title="Nos services — MBK ISOLATION">
+    <PublicLayout>
         <PageBanner
             title="Nos services"
             intro="Calorifuge, acoustique, protection incendie et rénovation des gaines de ventilation, pour l'industrie, les entrepôts, les écoles, les hôpitaux et les bureaux."

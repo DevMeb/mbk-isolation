@@ -46,7 +46,7 @@ const etapes = [
 </script>
 
 <template>
-    <PublicLayout title="Demande de devis — MBK ISOLATION">
+    <PublicLayout>
         <PageBanner title="Demander un devis" intro="Décrivez votre projet : nous vous répondons sous 48 h avec un devis détaillé au m²." />
 
         <section class="mx-auto grid max-w-6xl items-start gap-10 px-4 py-12 md:py-14 lg:grid-cols-[1.55fr_1fr] lg:gap-12">

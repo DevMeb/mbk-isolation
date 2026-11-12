@@ -39,6 +39,6 @@ class SitemapTest extends TestCase
     public function test_pages_declare_a_canonical_url_without_query_string(): void
     {
         $this->get('/devis?service=isolation-thermique')
-            ->assertSee('<link rel="canonical" href="'.url('/devis').'">', false);
+            ->assertSee('<link data-inertia="canonical" rel="canonical" href="'.url('/devis').'">', false);
     }
 }

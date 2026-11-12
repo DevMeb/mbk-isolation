@@ -21,7 +21,7 @@ const bouton = 'inline-block rounded-sm bg-accent-600 font-semibold text-white t
 </script>
 
 <template>
-    <PublicLayout :title="`${service.title} — MBK ISOLATION`" :description="service.summary">
+    <PublicLayout>
         <!-- Bandeau : texte et action d'abord, photo à côté (au-dessus sur téléphone) -->
         <section class="coupe-diagonale bg-marine-900 text-white">
             <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 pb-24 pt-8 md:grid-cols-[1.1fr_1fr] md:gap-12 md:pb-28 md:pt-12">

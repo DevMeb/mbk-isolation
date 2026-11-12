@@ -15,7 +15,7 @@ defineProps({
 </script>
 
 <template>
-    <PublicLayout title="Nos réalisations — MBK ISOLATION">
+    <PublicLayout>
         <PageBanner title="Nos réalisations" />
         <!-- Aucun chantier publié pour l'instant : message honnête plutôt qu'une page vide ou des exemples -->
         <section v-if="!page.props.hasRealisations" class="mx-auto max-w-3xl px-4 py-16">

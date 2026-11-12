@@ -8,22 +8,27 @@ const page = usePage();
 // Sur l'accueil, le header se pose en transparent sur le grand bandeau marine
 const overlayHeader = computed(() => page.component === 'Home');
 
-defineProps({
-    title: { type: String, default: 'MBK ISOLATION — Calorifuge aéraulique' },
-    description: {
-        type: String,
-        default: "MBK ISOLATION réalise l'isolation thermique, acoustique et la protection incendie de vos réseaux aérauliques. Basés en Île-de-France, nous intervenons dans toute l'Europe.",
-    },
+// Titre et description viennent du serveur (prop partagée `meta`, source : app/Seo/Pages.php),
+// rendus aussi dans le Blade. `title` ne sert qu'aux pages d'erreur, hors registre.
+const props = defineProps({
+    title: { type: String, default: '' },
 });
+const meta = computed(() => page.props.meta ?? {});
+const fullTitle = computed(() => props.title || meta.value.title || 'MBK ISOLATION');
+const fullDescription = computed(() => meta.value.description ?? '');
 </script>
 
 <template>
     <Head>
-        <title>{{ title }}</title>
-        <meta head-key="description" name="description" :content="description">
-        <meta head-key="og:title" property="og:title" :content="title">
-        <meta head-key="og:description" property="og:description" :content="description">
+        <title>{{ fullTitle }}</title>
+        <link v-if="meta.url" head-key="canonical" rel="canonical" :href="meta.url">
+        <meta head-key="description" name="description" :content="fullDescription">
+        <meta head-key="og:title" property="og:title" :content="fullTitle">
+        <meta head-key="og:description" property="og:description" :content="fullDescription">
+        <meta v-if="meta.url" head-key="og:url" property="og:url" :content="meta.url">
         <meta head-key="og:type" property="og:type" content="website">
+        <meta head-key="twitter:title" name="twitter:title" :content="fullTitle">
+        <meta head-key="twitter:description" name="twitter:description" :content="fullDescription">
     </Head>
 
     <div class="flex min-h-screen flex-col bg-white">

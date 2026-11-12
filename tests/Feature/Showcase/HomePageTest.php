@@ -18,7 +18,7 @@ class HomePageTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSee('<title inertia>MBK ISOLATION — Calorifuge aéraulique</title>', false);
+        $response->assertSee('<title inertia>Calorifugeage de gaines en Île-de-France — MBK ISOLATION</title>', false);
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Home')
             ->has('services', 4));

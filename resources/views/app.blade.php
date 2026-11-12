@@ -8,15 +8,23 @@
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-    {{-- Adresse de référence sans paramètres (ex. /devis?service=… → /devis) --}}
-    <link rel="canonical" href="{{ url()->current() }}">
-    <title inertia>MBK ISOLATION — Calorifuge aéraulique</title>
-    <meta data-inertia="description" name="description" content="MBK ISOLATION réalise l'isolation thermique, acoustique et la protection incendie de vos réseaux aérauliques. Basés en Île-de-France, nous intervenons dans toute l'Europe.">
-    <meta data-inertia="og:title" property="og:title" content="MBK ISOLATION — Calorifuge aéraulique">
-    <meta data-inertia="og:description" property="og:description" content="MBK ISOLATION réalise l'isolation thermique, acoustique et la protection incendie de vos réseaux aérauliques. Basés en Île-de-France, nous intervenons dans toute l'Europe.">
+    {{-- $meta : titre, description et adresse de référence de la page (App\Seo\Pages, partagés par le
+         middleware MetaDePage), sinon valeurs par défaut du site. Rendus par le serveur : les robots
+         des réseaux sociaux, de Bing et des IA n'exécutent pas toujours le JavaScript --}}
+    @php
+        $meta ??= \App\Seo\Pages::parDefaut(request());
+    @endphp
+    <link data-inertia="canonical" rel="canonical" href="{{ $meta['url'] }}">
+    <title inertia>{{ $meta['title'] }}</title>
+    <meta data-inertia="description" name="description" content="{{ $meta['description'] }}">
+    <meta data-inertia="og:title" property="og:title" content="{{ $meta['title'] }}">
+    <meta data-inertia="og:description" property="og:description" content="{{ $meta['description'] }}">
+    <meta data-inertia="og:url" property="og:url" content="{{ $meta['url'] }}">
     <meta data-inertia="og:type" property="og:type" content="website">
-    <meta data-inertia="og:locale" property="og:locale" content="fr_FR">
-    <meta data-inertia="og:site_name" property="og:site_name" content="MBK ISOLATION">
+    <meta data-inertia="twitter:title" name="twitter:title" content="{{ $meta['title'] }}">
+    <meta data-inertia="twitter:description" name="twitter:description" content="{{ $meta['description'] }}">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="MBK ISOLATION">
     <meta property="og:image" content="{{ url('/images/og-default.png') }}?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">

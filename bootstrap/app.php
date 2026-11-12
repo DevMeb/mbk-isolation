@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Seo\Http\Middleware\MetaDePage;
+use App\Seo\Pages;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -20,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             HandleInertiaRequests::class,
+            MetaDePage::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -33,6 +36,11 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             $status = $response->getStatusCode();
+
+            // Page d'erreur : meta du site, pas celles de la page demandée
+            if ($status === 404 || ($status >= 500 && ! config('app.debug'))) {
+                MetaDePage::partager(Pages::parDefaut($request));
+            }
 
             if ($status === 404) {
                 return Inertia::render('Errors/NotFound')->toResponse($request)->setStatusCode(404);

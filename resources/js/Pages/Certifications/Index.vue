@@ -9,7 +9,7 @@ defineProps({
 </script>
 
 <template>
-    <PublicLayout title="Certifications & normes — MBK ISOLATION">
+    <PublicLayout>
         <PageBanner title="Certifications & normes" />
         <section class="mx-auto max-w-6xl px-4 py-16">
             <div v-if="certifications.length" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

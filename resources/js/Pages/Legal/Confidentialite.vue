@@ -18,7 +18,7 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
 </script>
 
 <template>
-    <PublicLayout title="Politique de confidentialité — MBK ISOLATION">
+    <PublicLayout>
         <PageBanner title="Politique de confidentialité" />
         <article class="mx-auto max-w-3xl px-4 py-14 leading-relaxed text-neutre-700 md:py-16">
             <h2 class="font-display text-2xl font-bold italic text-marine-900">Responsable du traitement</h2>
