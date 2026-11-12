@@ -28,6 +28,15 @@ class SitemapTest extends TestCase
         }
     }
 
+    public function test_sitemap_survives_a_service_without_modification_date(): void
+    {
+        // Service inséré à la main (SQL brut), hors registre et sans horodatage
+        Service::query()->insert(['slug' => 'service-sans-date', 'title' => 'Sans date', 'summary' => 'Résumé.', 'description' => 'Description.', 'icon' => 'thermique', 'order' => 9]);
+
+        $this->get('/sitemap.xml')->assertOk()
+            ->assertSee('<url><loc>'.url('/services/service-sans-date').'</loc><lastmod>'.Pages::META['services.index']['modifie'].'</lastmod></url>', false);
+    }
+
     public function test_sitemap_leaves_out_private_legal_and_empty_pages(): void
     {
         $reponse = $this->get('/sitemap.xml')->assertOk();

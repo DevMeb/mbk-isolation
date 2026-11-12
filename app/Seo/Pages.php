@@ -143,7 +143,7 @@ final class Pages
 
         $services = Service::query()->ordered()->get(['slug', 'updated_at'])->map(fn (Service $service) => [
             'loc' => route('services.show', $service->slug),
-            'lastmod' => self::SERVICES[$service->slug]['modifie'] ?? $service->updated_at->toDateString(),
+            'lastmod' => self::SERVICES[$service->slug]['modifie'] ?? $service->updated_at?->toDateString() ?? self::META['services.index']['modifie'],
         ]);
 
         // Ordre du site : accueil, liste des services, chaque service, puis le reste

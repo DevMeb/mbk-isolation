@@ -102,6 +102,18 @@ code=""; for _ in $(seq 1 10); do code=$(http http://mbk_web/); [ "$code" = 200 
 check "GET / après recréation de app seul" "$code" 200
 docker rm -f mbk_ip-test >/dev/null 2>&1
 
+echo "== 1c. SSR injoignable juste avant le contrôle de fin de déploiement : pas d'échec à tort"
+# Une requête pendant que mbk_ssr est arrêté pose la pause de 30 s (App\Seo\ServiceSsr) ;
+# le service revient aussitôt, mais un contrôle en un seul essai échouerait pendant la pause.
+docker stop mbk_ssr >/dev/null
+$CURL -s -o /dev/null http://mbk_web/
+docker start mbk_ssr >/dev/null
+for _ in $(seq 1 30); do [ "$(docker inspect -f '{{.State.Health.Status}}' mbk_ssr)" = healthy ] && break; sleep 2; done
+ESSAIS=1 HEALTH_RESOLVE="" scripts/verifier-prerendu.sh http://mbk_web/ >/dev/null 2>&1; rc_unique=$?
+check "un seul essai pendant la pause échoue (preuve que la pause est active)" "$rc_unique" 1
+HEALTH_RESOLVE="" scripts/verifier-prerendu.sh http://mbk_web/ >/dev/null 2>&1; rc=$?
+check "contrôle du pré-rendu avec nouveaux essais : réussit après la pause" "$rc" 0
+
 echo "== 2. Contenu seedé"
 check "services" "$(count services)" 4
 check "chantiers" "$(count chantiers)" 0
