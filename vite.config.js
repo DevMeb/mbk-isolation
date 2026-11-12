@@ -7,6 +7,7 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
+            ssr: 'resources/js/ssr.js',
             refresh: true,
         }),
         vue({
@@ -19,6 +20,11 @@ export default defineConfig({
         }),
         tailwindcss(),
     ],
+    // Bundle SSR autonome (vue, @inertiajs/vue3… inclus) : le service ssr n'a besoin que de
+    // bootstrap/ssr/, sans node_modules en production
+    ssr: {
+        noExternal: true,
+    },
     resolve: {
         alias: {
             '@': '/resources/js',

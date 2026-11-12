@@ -26,3 +26,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 scripts/brand-assets/out/
+
+# Bundle SSR (npm run build)
+/bootstrap/ssr

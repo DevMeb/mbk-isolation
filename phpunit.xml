@@ -19,6 +19,8 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <!-- Pas de rendu SSR dans les tests : aucune requête vers le service Node -->
+        <env name="INERTIA_SSR_ENABLED" value="false"/>
         <env name="APP_LOCALE" value="fr"/>
         <env name="APP_FALLBACK_LOCALE" value="fr"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>

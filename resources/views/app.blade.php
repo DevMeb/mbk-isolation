@@ -13,7 +13,13 @@
          des réseaux sociaux, de Bing et des IA n'exécutent pas toujours le JavaScript --}}
     @php
         $meta ??= \App\Seo\Pages::parDefaut(request());
+        // Rendu serveur (SSR) réussi : Vue a déjà produit ces balises (PublicLayout, sorties par
+        // @inertiaHead) ; les rendre ici aussi les doublerait. Sans SSR (service absent ou en
+        // panne), le Blade les rend. dispatch() est mis en cache pour la requête : @inertia et
+        // @inertiaHead réutilisent la même réponse.
+        $ssr = isset($page) ? app(\Inertia\Ssr\SsrState::class)->setPage($page)->dispatch() : null;
     @endphp
+    @unless ($ssr)
     <link data-inertia="canonical" rel="canonical" href="{{ $meta['url'] }}">
     <title inertia>{{ $meta['title'] }}</title>
     <meta data-inertia="description" name="description" content="{{ $meta['description'] }}">
@@ -23,6 +29,7 @@
     <meta data-inertia="og:type" property="og:type" content="website">
     <meta data-inertia="twitter:title" name="twitter:title" content="{{ $meta['title'] }}">
     <meta data-inertia="twitter:description" name="twitter:description" content="{{ $meta['description'] }}">
+    @endunless
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="MBK ISOLATION">
     @if (! empty($jsonLd))

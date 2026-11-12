@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Seo\ServiceSsr;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Rendu serveur (SSR) des pages publiques, avec repli sur le rendu navigateur
+        ServiceSsr::configurer();
     }
 }

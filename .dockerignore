@@ -44,3 +44,4 @@ database/*.sqlite
 # Fichiers non versionnés posés à la racine (logo source, métadonnées Windows)
 *.jpeg
 *:Zone.Identifier
+bootstrap/ssr
