@@ -1,19 +1,19 @@
-/* MBK Isolation — static component styles, transcribed from the Vue components' Tailwind classes.
-   Every value reads a token from tokens.json; classes are prefixed mbk- to stay clear of type-style classes. */
+/* MBK Isolation — styles statiques des composants, transcrits des classes Tailwind des composants Vue.
+   Chaque valeur lit un token de tokens.json ; les classes sont préfixées mbk- pour ne pas croiser les classes des styles de texte. */
 .mbk { font-family: var(--font-sans); color: var(--marine-900); font-size: 16px; line-height: 24px; }
 .mbk *, .mbk *::before, .mbk *::after { box-sizing: border-box; }
 .mbk-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .mbk-stack { display: grid; gap: var(--space-4); }
 
-/* Focus: ring-2 + offset-2 */
+/* Focus : anneau de 2 px + décalage de 2 px */
 .mbk-focus:focus-visible, .mbk-btn:focus-visible, .mbk-link:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--accent-600); }
 .mbk-on-marine .mbk-btn:focus-visible, .mbk-on-marine .mbk-link:focus-visible { box-shadow: 0 0 0 2px var(--marine-950), 0 0 0 4px var(--accent-500); }
 
-/* Slanted bar — the brand motif */
+/* Barre inclinée — le motif de la marque */
 .mbk-barre { display: block; height: var(--bar-height); width: var(--bar-width); margin: 0 0 var(--space-5) var(--space-1\.5); background: var(--accent-500); transform: skewX(var(--bar-skew)); }
 .mbk-coupe { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--diagonal-cut)), 0 100%); }
 
-/* Button */
+/* Bouton */
 .mbk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); border: 1px solid transparent; border-radius: var(--radius-sm); font: 600 16px/24px var(--font-sans); padding: var(--space-2) var(--space-4); cursor: pointer; text-decoration: none; transition: background-color var(--duration-base), color var(--duration-base); }
 .mbk-btn--sm { font-size: 14px; line-height: 20px; padding: var(--space-1\.5) var(--space-3); }
 .mbk-btn--lg { font-size: 18px; line-height: 28px; padding: var(--space-3) var(--space-6); }
@@ -32,7 +32,7 @@
 @keyframes mbk-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .mbk-spinner { animation: none; } }
 
-/* Fields */
+/* Champs */
 .mbk-field { display: block; }
 .mbk-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--neutre-700); }
 .mbk-req { color: var(--red-600); }
@@ -46,7 +46,7 @@
 .mbk-toast { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); max-width: 28rem; border-radius: var(--radius-sm); border-left: 4px solid var(--accent-500); background: var(--marine-900); color: var(--white); padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-lg); }
 .mbk-toast button { background: none; border: 0; color: rgba(255,255,255,0.8); font-size: 18px; cursor: pointer; border-radius: var(--radius-sm); }
 
-/* Status badge */
+/* Pastille de statut */
 .mbk-badge { display: inline-block; border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); font-size: 12px; line-height: 16px; font-weight: 600; }
 .mbk-badge--neutre { background: var(--neutre-100); color: var(--neutre-700); }
 .mbk-badge--info { background: var(--marine-50); color: var(--marine-800); }
@@ -54,14 +54,14 @@
 .mbk-badge--danger { background: var(--red-50); color: var(--red-800); }
 .mbk-badge--clos { background: var(--neutre-100); color: var(--neutre-600); }
 
-/* Marine bands: PageBanner, HomeHero */
+/* Bandeaux marine : PageBanner, HomeHero */
 .mbk-band { position: relative; overflow: hidden; background: var(--marine-900); color: var(--white); }
 .mbk-band__inner { position: relative; max-width: var(--container); margin: 0 auto; padding: var(--space-12) var(--space-4) var(--space-20); }
 .mbk-band h1 { margin: 0; max-width: var(--measure-title); font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 30px; line-height: 1.25; }
 .mbk-band__intro { margin: var(--space-4) 0 0; max-width: var(--measure-intro); font-size: 18px; line-height: 28px; color: var(--marine-100); }
 @media (min-width: 640px) { .mbk-band h1 { font-size: 48px; } .mbk-band .mbk-barre { width: 96px; } }
 
-/* Cards */
+/* Cartes */
 .mbk-service { display: flex; flex-direction: column; color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
 .mbk-service__media { position: relative; overflow: hidden; border-radius: var(--radius-sm); background: var(--marine-50); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; color: var(--marine-700); }
 .mbk-service__media::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 56px; background: var(--accent-500); }

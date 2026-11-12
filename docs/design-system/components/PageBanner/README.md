@@ -1,14 +1,14 @@
 # PageBanner
 
-The marine band that opens every inner page: slanted orange bar, display title, optional intro, diagonal cut at the bottom.
+Le bandeau marine qui ouvre chaque page intérieure : barre orange inclinée, titre, introduction facultative, coupe diagonale en bas.
 
-Static rendition transcribed from `resources/js/components/brand/PageBanner.vue`.
+Reproduction statique transcrite de `resources/js/components/brand/PageBanner.vue`.
 
 ## Props (Vue)
-`title` (required, rendered as the page's h1), `intro`. The default slot takes actions placed under the intro.
+`title` (obligatoire, rendu comme h1 de la page), `intro`. Le slot par défaut accueille des actions sous l'introduction.
 
-## Rules
-- Ground `marine-900`, title `titre-page` in white (30px on phones, 48px from 640px), intro `chapo` in `marine-100`, max `measure-intro`.
-- The slanted bar (`accent-500`, `bar-height` × `bar-width`, `skewX(bar-skew)`) sits directly above the title. One or two slanted bars per page at most, solid or 50 % orange, never a gradient.
-- The bottom is cut on a diagonal (`diagonal-cut`, the `coupe-diagonale` utility). Bottom padding (`space-20`) must stay larger than the cut.
-- Content sits in the `container` with `space-4` gutters, like every band.
+## Règles
+- Fond `marine-900`, titre `titre-page` en blanc (30 px sur téléphone, 48 px à partir de 640 px), introduction `chapo` en `marine-100`, largeur maximale `measure-intro`.
+- La barre inclinée (`accent-500`, `bar-height` × `bar-width`, `skewX(bar-skew)`) se place juste au-dessus du titre. Une à deux barres inclinées par page au plus, en orange plein ou à 50 %, jamais en dégradé.
+- Le bas est coupé en diagonale (`diagonal-cut`, utilitaire `coupe-diagonale`). La marge basse (`space-20`) doit rester plus grande que la coupe.
+- Le contenu se place dans `container` avec des gouttières `space-4`, comme toutes les bandes.

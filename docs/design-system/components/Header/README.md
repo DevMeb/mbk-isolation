@@ -1,14 +1,14 @@
 # Header
 
-The site header on marine: negative logo, main navigation and the « Demander un devis » action; a menu button on phones.
+L'en-tête du site sur marine : logo négatif, navigation principale et action « Demander un devis » ; bouton de menu sur téléphone.
 
-Static rendition of `resources/js/components/layout/Header.vue`.
+Reproduction statique de `resources/js/components/layout/Header.vue`.
 
 ## Props (Vue)
-`overlay`: lay the header transparently over the `HomeHero`. Otherwise its ground is `marine-950`.
+`overlay` : pose l'en-tête en transparent sur le `HomeHero`. Sinon son fond est `marine-950`.
 
-## Rules
-- Always on marine, so text is light: links `navigation` in `marine-100`, `white` on hover; the current page in `accent-500`, 2px underline 8px below, with `aria-current="page"`.
-- The quote link is a `primary` button; in overlay mode, where the hero already has the orange button, it becomes the light outline.
-- « Réalisations » and « Certifications » appear only when there is real content to show.
-- Below 768px: a menu button (`aria-expanded`, closes on Escape) opens a stacked menu with a full-width primary button.
+## Règles
+- Toujours sur marine, donc texte clair : liens `navigation` en `marine-100`, `white` au survol ; la page courante en `accent-500`, soulignée de 2 px à 8 px, avec `aria-current="page"`.
+- Le lien de devis est un bouton `primary` ; en mode overlay, où le hero porte déjà le bouton orange, il devient le contour clair.
+- « Réalisations » et « Certifications » n'apparaissent que s'il y a du contenu réel à montrer.
+- Sous 768 px : un bouton de menu (`aria-expanded`, fermeture par Échap) ouvre un menu empilé avec un bouton principal pleine largeur.

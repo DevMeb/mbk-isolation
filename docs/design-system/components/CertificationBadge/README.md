@@ -1,13 +1,13 @@
 # CertificationBadge
 
-A card for one certification: the body's logo (or a generic shield tile), its name and the issuing body.
+Carte d'une certification : le logo de l'organisme (ou une tuile écusson générique), son nom et l'organisme qui la délivre.
 
-Static rendition (showing the fallback shield) of `resources/js/components/showcase/CertificationBadge.vue`.
+Reproduction statique (avec l'écusson de remplacement) de `resources/js/components/showcase/CertificationBadge.vue`.
 
 ## Props (Vue)
-`certification` (required: `name`, `issuing_body`, `logo`).
+`certification` (obligatoire : `name`, `issuing_body`, `logo`).
 
-## Rules
-- 1px `neutre-200` border, `radius-sm`, `space-6` padding, centred content.
-- Logo at 64px high. Without one, a 64px `marine-900` tile with the `certification` pictogram in `accent-500`.
-- Only list certifications MBK actually holds. The Certifications page and nav link stay hidden until there is one.
+## Règles
+- Bordure `neutre-200` de 1 px, `radius-sm`, marge intérieure `space-6`, contenu centré.
+- Logo de 64 px de haut. Sans logo, une tuile `marine-900` de 64 px avec le pictogramme `certification` en `accent-500`.
+- Ne lister que les certifications que MBK détient réellement. La page Certifications et son lien restent masqués tant qu'il n'y en a aucune.

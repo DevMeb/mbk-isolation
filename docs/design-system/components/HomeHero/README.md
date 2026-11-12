@@ -1,13 +1,13 @@
 # HomeHero
 
-The home page's large marine band: photo of ventilation ducts under a marine veil, slanted bar, `titre-accueil`, intro and the quote button.
+Le grand bandeau marine de l'accueil : photo de gaines de ventilation sous un voile marine, barre inclinée, `titre-accueil`, introduction et bouton de devis.
 
-Static rendition (without the photo) of `resources/js/components/brand/HomeHero.vue`.
+Reproduction statique (sans la photo) de `resources/js/components/brand/HomeHero.vue`.
 
-## Rules
-- The header lies over it transparently, so the top of the photo gets a `marine-950` 80 % fade.
-- Veil: `marine-950` at 85 % on phones; on desktop a left-to-right gradient from 95 % to 35 % so the ducts show on the right. Text always sits on at least 80 % veil.
-- Title `titre-accueil` (36px phones, 60px from 640px), max `measure-title`. Bar 96 × 8px, 128 × 10px from 640px.
-- One large `primary` button (« Demander un devis », 14px × 28px padding) next to the promise « Réponse sous 48 h » in SemiBold white.
-- Bottom cut with `diagonal-cut`, as on `PageBanner`.
-- Photos: real MBK sites or credited royalty-free duct and plant-room shots. No blurry, dark or over-filtered images, no visible client logos.
+## Règles
+- Le header s'y pose en transparent : le haut de la photo reçoit un fondu `marine-950` à 80 %.
+- Voile : `marine-950` à 85 % sur téléphone ; sur ordinateur, un dégradé de gauche à droite de 95 % à 35 % pour laisser voir les gaines à droite. Le texte repose toujours sur au moins 80 % de voile.
+- Titre `titre-accueil` (36 px sur téléphone, 60 px à partir de 640 px), largeur maximale `measure-title`. Barre de 96 × 8 px, 128 × 10 px à partir de 640 px.
+- Un grand bouton `primary` (« Demander un devis », marges 14 × 28 px) à côté de la promesse « Réponse sous 48 h » en blanc SemiBold.
+- Bas coupé avec `diagonal-cut`, comme le `PageBanner`.
+- Photos : vrais chantiers MBK ou photos libres de droits de gaines et de locaux techniques, avec la source citée. Pas d'image floue, sombre ou trop retouchée, pas de logo de client visible.

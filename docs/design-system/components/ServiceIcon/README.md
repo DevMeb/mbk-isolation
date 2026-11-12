@@ -1,14 +1,14 @@
 # ServiceIcon
 
-Line pictograms for the services (Lucide paths, ISC licence), drawn in `currentColor` so a text colour class sets their ink.
+Pictogrammes au trait des services (tracés Lucide, licence ISC), dessinés en `currentColor` : une classe de couleur de texte règle leur couleur.
 
-Static rendition of `resources/js/components/brand/ServiceIcon.vue`; SVG files in the **Pictogrammes** asset group.
+Reproduction statique de `resources/js/components/brand/ServiceIcon.vue` ; fichiers SVG dans le groupe de ressources **Pictogrammes**.
 
 ## Props (Vue)
-`name`: `thermometer` (calorifuge), `speaker-wave` (acoustique), `fire` (incendie), `certification`, `zap`, `droplet`, `wrench` (maintenance). Unknown names fall back to a simplified gear (`engrenage`).
+`name` : `thermometer` (calorifuge), `speaker-wave` (acoustique), `fire` (incendie), `certification`, `zap`, `droplet`, `wrench` (maintenance). Un nom inconnu affiche un engrenage simplifié (`engrenage`).
 
-## Rules
-- 24-unit grid, 1.75 stroke, round caps and joins. Size with width/height; never fill.
-- `marine-900` on light grounds; `accent-500` on a `marine-900` tile (64px, `radius-sm`), as in `CertificationBadge`.
-- Always decorative (`aria-hidden`): the service name is written next to it.
-- The certification shield is a generic badge, never a certifying body's logo.
+## Règles
+- Grille de 24 unités, trait de 1,75, extrémités et jonctions arrondies. Dimensionner par largeur/hauteur ; jamais de remplissage.
+- `marine-900` sur fond clair ; `accent-500` sur une tuile `marine-900` (64 px, `radius-sm`), comme dans `CertificationBadge`.
+- Toujours décoratif (`aria-hidden`) : le nom du service est écrit à côté.
+- L'écusson de certification est un badge générique, jamais le logo d'un organisme.

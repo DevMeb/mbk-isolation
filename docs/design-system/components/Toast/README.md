@@ -1,13 +1,13 @@
 # Toast
 
-A short confirmation message on marine with an orange left edge, closed by its × button or after 5 seconds.
+Court message de confirmation sur marine avec un bord gauche orange, fermé par son bouton × ou au bout de 5 secondes.
 
-Static rendition transcribed from `resources/js/components/ui/Toast.vue`.
+Reproduction statique transcrite de `resources/js/components/ui/Toast.vue`.
 
 ## Props (Vue)
-`message` (required), `duration` in ms (default 5000). Emits `dismiss`.
+`message` (obligatoire), `duration` en ms (défaut 5000). Émet `dismiss`.
 
-## Rules
-- Fixed bottom-right from 640px (`space-6` from the edges, max 28rem wide); full width minus `space-4` on phones.
-- Ground `marine-900`, text `white`, 4px `accent-500` left border, `radius-sm`, `shadow-lg`.
-- `role="status"`: say what happened in a complete sentence (« Votre demande de devis a bien été envoyée. »). Errors belong next to the field, not in a toast.
+## Règles
+- Fixé en bas à droite à partir de 640 px (`space-6` des bords, 28rem de large au plus) ; pleine largeur moins `space-4` sur téléphone.
+- Fond `marine-900`, texte `white`, bord gauche `accent-500` de 4 px, `radius-sm`, `shadow-lg`.
+- `role="status"` : dire ce qui s'est passé en une phrase complète (« Votre demande de devis a bien été envoyée. »). Les erreurs vont à côté du champ, pas dans un toast.

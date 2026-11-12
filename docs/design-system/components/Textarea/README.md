@@ -1,12 +1,12 @@
 # Textarea
 
-A labelled multi-line field for free text such as the project description in the quote form.
+Champ de texte sur plusieurs lignes avec libellé, pour du texte libre comme la description du projet dans le formulaire de devis.
 
-Static rendition transcribed from `resources/js/components/ui/Textarea.vue`.
+Reproduction statique transcrite de `resources/js/components/ui/Textarea.vue`.
 
 ## Props (Vue)
-`modelValue`, `label` (required), `error`, `hint`, `required`, `rows` (default 5).
+`modelValue`, `label` (obligatoire), `error`, `hint`, `required`, `rows` (défaut 5).
 
-## Rules
-- Same frame, focus and error treatment as `Input`.
-- Use the hint to give an example of useful content in the trade's terms (surface, type de gaines, lieu).
+## Règles
+- Même cadre, focus et erreur que `Input`.
+- Utiliser l'aide pour donner un exemple de contenu utile dans les termes du métier (surface, type de gaines, lieu).

@@ -1,15 +1,15 @@
 # Input
 
-A labelled single-line text field with an optional hint and error message, both linked to the field for screen readers.
+Champ de texte sur une ligne avec libellé, aide et message d'erreur facultatifs, tous deux reliés au champ pour les lecteurs d'écran.
 
-Static rendition transcribed from `resources/js/components/ui/Input.vue`.
+Reproduction statique transcrite de `resources/js/components/ui/Input.vue`.
 
 ## Props (Vue)
-`modelValue` (v-model), `label` (required), `type` (default `text`), `error`, `hint`, `required`. Other attributes pass to the `<input>`.
+`modelValue` (v-model), `label` (obligatoire), `type` (défaut `text`), `error`, `hint`, `required`. Les autres attributs sont transmis à l'`<input>`.
 
-## Rules
-- The label sits above the field in `libelle` (14px Medium), `neutre-700`. A required field adds a `red-600` asterisk hidden from screen readers; keep the `required` attribute for assistive tech.
-- The field: 1px `neutre-500` border, `radius-sm`, `shadow-sm`, `space-2` × `space-3` padding, `texte` in `marine-900`.
-- Focus replaces the outline with a 2px `accent-600` ring.
-- Error state: border `red-400`, message below in `red-700` SemiBold. The message says what to type, not just that it is wrong.
-- Hints go below in `petit`, `neutre-600`.
+## Règles
+- Le libellé est au-dessus du champ en `libelle` (14 px Medium), `neutre-700`. Un champ obligatoire ajoute un astérisque `red-600` masqué aux lecteurs d'écran ; garder l'attribut `required` pour les aides techniques.
+- Le champ : bordure `neutre-500` de 1 px, `radius-sm`, `shadow-sm`, marges `space-2` × `space-3`, texte `texte` en `marine-900`.
+- Au focus, le contour est remplacé par un anneau `accent-600` de 2 px.
+- En erreur : bordure `red-400`, message en dessous en `red-700` SemiBold. Le message dit quoi saisir, pas seulement que c'est faux.
+- Les aides vont en dessous en `petit`, `neutre-600`.

@@ -1,9 +1,9 @@
-The MBK ISOLATION logo files, copied from `public/images/marque/`. Drawing ratio 545 × 145.
+Les fichiers du logo MBK ISOLATION, copiés depuis `public/images/marque/`. Proportions du dessin : 545 × 145.
 
-- `mbk-isolation-logo.svg`: colour version (`marine-900` + `accent-500`), the default, on white or very light grounds.
-- `mbk-isolation-logo-negatif.svg`: negative (white + `accent-500`), on `marine-900` / `marine-950` or a dark plain ground.
-- `mbk-isolation-logo-noir.svg`: one colour, black, for stamps, engraving, black-and-white print.
-- `mbk-isolation-logo-blanc.svg`: one colour, white, on photos or colour, textile, vehicle stickers.
-- `mbk-sigle.svg`, `mbk-sigle-negatif.svg`: the « MBK » sigle, when the full logo would be under 150px (35mm) wide.
-- `mbk-icone.svg` (on marine), `mbk-icone-clair.svg` (on light): the K and its arrow for tiny square formats (favicon, app icon), 16px minimum.
-- `mbk-profil.svg`: full logo on a marine square for profile pictures (Google, social networks).
+- `mbk-isolation-logo.svg` : version couleur (`marine-900` + `accent-500`), par défaut, sur fond blanc ou très clair.
+- `mbk-isolation-logo-negatif.svg` : négatif (blanc + `accent-500`), sur `marine-900` / `marine-950` ou un fond foncé uni.
+- `mbk-isolation-logo-noir.svg` : une couleur, noir, pour tampon, gravure, impression noir et blanc.
+- `mbk-isolation-logo-blanc.svg` : une couleur, blanc, sur photo ou fond coloré, flocage textile, adhésif de véhicule.
+- `mbk-sigle.svg`, `mbk-sigle-negatif.svg` : le sigle « MBK », quand le logo complet ferait moins de 150 px (35 mm) de large.
+- `mbk-icone.svg` (sur marine), `mbk-icone-clair.svg` (sur fond clair) : le K et sa flèche pour les très petits formats carrés (icône du site, application), 16 px minimum.
+- `mbk-profil.svg` : logo complet sur carré marine pour les images de profil (Google, réseaux sociaux).

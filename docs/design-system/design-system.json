@@ -1,164 +1,164 @@
 {
- "v": 3,
- "layout": "files",
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-11-12T02:40:00Z"
- },
- "title": "MBK Isolation",
- "namespace": "MBK",
- "libraries": [],
- "sections": {},
- "groups": [
-  "Logos",
-  "Pictogrammes"
- ],
- "assetGroups": {
-  "Logos": {
-   "name": "Logos",
-   "tile": "l",
-   "order": [
-    "mbk-isolation-logo.svg",
-    "mbk-isolation-logo-negatif.svg",
-    "mbk-isolation-logo-noir.svg",
-    "mbk-isolation-logo-blanc.svg",
-    "mbk-sigle.svg",
-    "mbk-sigle-negatif.svg",
-    "mbk-icone.svg",
-    "mbk-icone-clair.svg",
-    "mbk-profil.svg"
-   ],
-   "files": {
-    "mbk-isolation-logo.svg": {
-     "name": "mbk-isolation-logo.svg",
-     "blob": "2726d67bafebd3abaa865c3947a5c7c0",
-     "size": 2989,
-     "type": "image/svg+xml"
+  "v": 3,
+  "assetGroups": {
+    "Logos": {
+      "files": {
+        "mbk-icone-clair.svg": {
+          "blob": "816f920721b40b27a0dc798c034d1709",
+          "name": "mbk-icone-clair.svg",
+          "size": 455,
+          "type": "image/svg+xml"
+        },
+        "mbk-icone.svg": {
+          "blob": "5ab2ba7671633b4d6e9f1219fecbfe48",
+          "name": "mbk-icone.svg",
+          "size": 455,
+          "type": "image/svg+xml"
+        },
+        "mbk-isolation-logo-blanc.svg": {
+          "blob": "7e323f47536d476c7095658d33385cc3",
+          "name": "mbk-isolation-logo-blanc.svg",
+          "size": 2989,
+          "type": "image/svg+xml"
+        },
+        "mbk-isolation-logo-negatif.svg": {
+          "blob": "7cc3b6df031c869f80028dcf6ef52131",
+          "name": "mbk-isolation-logo-negatif.svg",
+          "size": 2989,
+          "type": "image/svg+xml"
+        },
+        "mbk-isolation-logo-noir.svg": {
+          "blob": "70d6adf5014d0b8bd1c8162619c4ecd6",
+          "name": "mbk-isolation-logo-noir.svg",
+          "size": 2989,
+          "type": "image/svg+xml"
+        },
+        "mbk-isolation-logo.svg": {
+          "blob": "2726d67bafebd3abaa865c3947a5c7c0",
+          "name": "mbk-isolation-logo.svg",
+          "size": 2989,
+          "type": "image/svg+xml"
+        },
+        "mbk-profil.svg": {
+          "blob": "7a622b9c23328cfd1f7139e12810cfbb",
+          "name": "mbk-profil.svg",
+          "size": 3099,
+          "type": "image/svg+xml"
+        },
+        "mbk-sigle-negatif.svg": {
+          "blob": "7bccd9a2008da8dc890498e071fc526c",
+          "name": "mbk-sigle-negatif.svg",
+          "size": 905,
+          "type": "image/svg+xml"
+        },
+        "mbk-sigle.svg": {
+          "blob": "39048895555b99630231e44544da6633",
+          "name": "mbk-sigle.svg",
+          "size": 905,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "mbk-isolation-logo.svg",
+        "mbk-isolation-logo-negatif.svg",
+        "mbk-isolation-logo-noir.svg",
+        "mbk-isolation-logo-blanc.svg",
+        "mbk-sigle.svg",
+        "mbk-sigle-negatif.svg",
+        "mbk-icone.svg",
+        "mbk-icone-clair.svg",
+        "mbk-profil.svg"
+      ],
+      "tile": "l"
     },
-    "mbk-isolation-logo-negatif.svg": {
-     "name": "mbk-isolation-logo-negatif.svg",
-     "blob": "7cc3b6df031c869f80028dcf6ef52131",
-     "size": 2989,
-     "type": "image/svg+xml"
-    },
-    "mbk-isolation-logo-noir.svg": {
-     "name": "mbk-isolation-logo-noir.svg",
-     "blob": "70d6adf5014d0b8bd1c8162619c4ecd6",
-     "size": 2989,
-     "type": "image/svg+xml"
-    },
-    "mbk-isolation-logo-blanc.svg": {
-     "name": "mbk-isolation-logo-blanc.svg",
-     "blob": "7e323f47536d476c7095658d33385cc3",
-     "size": 2989,
-     "type": "image/svg+xml"
-    },
-    "mbk-sigle.svg": {
-     "name": "mbk-sigle.svg",
-     "blob": "39048895555b99630231e44544da6633",
-     "size": 905,
-     "type": "image/svg+xml"
-    },
-    "mbk-sigle-negatif.svg": {
-     "name": "mbk-sigle-negatif.svg",
-     "blob": "7bccd9a2008da8dc890498e071fc526c",
-     "size": 905,
-     "type": "image/svg+xml"
-    },
-    "mbk-icone.svg": {
-     "name": "mbk-icone.svg",
-     "blob": "5ab2ba7671633b4d6e9f1219fecbfe48",
-     "size": 455,
-     "type": "image/svg+xml"
-    },
-    "mbk-icone-clair.svg": {
-     "name": "mbk-icone-clair.svg",
-     "blob": "816f920721b40b27a0dc798c034d1709",
-     "size": 455,
-     "type": "image/svg+xml"
-    },
-    "mbk-profil.svg": {
-     "name": "mbk-profil.svg",
-     "blob": "7a622b9c23328cfd1f7139e12810cfbb",
-     "size": 3099,
-     "type": "image/svg+xml"
+    "Pictogrammes": {
+      "files": {
+        "certification.svg": {
+          "blob": "3e8fdfd4df4cf7cc539e59cdbca7505e",
+          "name": "certification.svg",
+          "size": 286,
+          "type": "image/svg+xml"
+        },
+        "droplet.svg": {
+          "blob": "9d217c1e9bf8d7789f63a4b7ed193aca",
+          "name": "droplet.svg",
+          "size": 304,
+          "type": "image/svg+xml"
+        },
+        "engrenage.svg": {
+          "blob": "9ee868b9a341d8702119750c945b0340",
+          "name": "engrenage.svg",
+          "size": 370,
+          "type": "image/svg+xml"
+        },
+        "fire.svg": {
+          "blob": "a159b61ae1c3e45efe7ba071e2b33e1b",
+          "name": "fire.svg",
+          "size": 372,
+          "type": "image/svg+xml"
+        },
+        "speaker-wave.svg": {
+          "blob": "32ce0d53c11a45aeaaba34cc9ed5629e",
+          "name": "speaker-wave.svg",
+          "size": 459,
+          "type": "image/svg+xml"
+        },
+        "thermometer.svg": {
+          "blob": "5d351977588aef37c06e359f53eb2ec5",
+          "name": "thermometer.svg",
+          "size": 245,
+          "type": "image/svg+xml"
+        },
+        "wrench.svg": {
+          "blob": "7aa00bcf4e3194619fd6495e608d95d7",
+          "name": "wrench.svg",
+          "size": 355,
+          "type": "image/svg+xml"
+        },
+        "zap.svg": {
+          "blob": "8ec965ac5656422204bf2a1e2f394423",
+          "name": "zap.svg",
+          "size": 358,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Pictogrammes",
+      "order": [
+        "thermometer.svg",
+        "speaker-wave.svg",
+        "fire.svg",
+        "wrench.svg",
+        "certification.svg",
+        "zap.svg",
+        "droplet.svg",
+        "engrenage.svg"
+      ],
+      "tile": "xs"
     }
-   }
   },
-  "Pictogrammes": {
-   "name": "Pictogrammes",
-   "tile": "xs",
-   "order": [
-    "thermometer.svg",
-    "speaker-wave.svg",
-    "fire.svg",
-    "wrench.svg",
-    "certification.svg",
-    "zap.svg",
-    "droplet.svg",
-    "engrenage.svg"
-   ],
-   "files": {
-    "thermometer.svg": {
-     "name": "thermometer.svg",
-     "blob": "5d351977588aef37c06e359f53eb2ec5",
-     "size": 245,
-     "type": "image/svg+xml"
-    },
-    "speaker-wave.svg": {
-     "name": "speaker-wave.svg",
-     "blob": "32ce0d53c11a45aeaaba34cc9ed5629e",
-     "size": 459,
-     "type": "image/svg+xml"
-    },
-    "fire.svg": {
-     "name": "fire.svg",
-     "blob": "a159b61ae1c3e45efe7ba071e2b33e1b",
-     "size": 372,
-     "type": "image/svg+xml"
-    },
-    "wrench.svg": {
-     "name": "wrench.svg",
-     "blob": "7aa00bcf4e3194619fd6495e608d95d7",
-     "size": 355,
-     "type": "image/svg+xml"
-    },
-    "certification.svg": {
-     "name": "certification.svg",
-     "blob": "3e8fdfd4df4cf7cc539e59cdbca7505e",
-     "size": 286,
-     "type": "image/svg+xml"
-    },
-    "zap.svg": {
-     "name": "zap.svg",
-     "blob": "8ec965ac5656422204bf2a1e2f394423",
-     "size": 358,
-     "type": "image/svg+xml"
-    },
-    "droplet.svg": {
-     "name": "droplet.svg",
-     "blob": "9d217c1e9bf8d7789f63a4b7ed193aca",
-     "size": 304,
-     "type": "image/svg+xml"
-    },
-    "engrenage.svg": {
-     "name": "engrenage.svg",
-     "blob": "9ee868b9a341d8702119750c945b0340",
-     "size": 370,
-     "type": "image/svg+xml"
-    }
-   }
-  }
- },
- "blobs": {},
- "docs": {
-  "readme": "project/README.md",
-  "sections": []
- },
- "lastChange": {
-  "by": "Claude",
-  "at": "2026-11-12T02:40:00Z",
-  "via": "GitHub · DevMeb/mbk-isolation@7d85b5b",
-  "note": "Extracted from resources/css/app.css, the Vue components and docs/marque/charte.html"
- }
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-12T02:40:00Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Logos",
+    "Pictogrammes"
+  ],
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-11-12T03:05:00Z",
+    "via": "Claude Code",
+    "note": "Guide de marque, fiches composants et notes des tokens traduits en français"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "MBK",
+  "sections": {},
+  "title": "MBK Isolation"
 }

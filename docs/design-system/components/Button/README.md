@@ -1,24 +1,24 @@
 # Button
 
-The site's action button: `primary` (orange) carries the page's main action, `secondary` (marine outline), `ghost` and `danger` cover the rest.
+Le bouton d'action du site : `primary` (orange) porte l'action principale de la page, `secondary` (contour marine), `ghost` et `danger` couvrent le reste.
 
-Static rendition transcribed from `resources/js/components/ui/Button.vue`.
+Reproduction statique transcrite de `resources/js/components/ui/Button.vue`.
 
 ## Props (Vue)
-| prop | values | default |
+| prop | valeurs | défaut |
 |---|---|---|
 | `variant` | `primary` · `secondary` · `ghost` · `danger` | `primary` |
 | `size` | `sm` · `md` · `lg` | `md` |
 | `type` | `button` · `submit` · `reset` | `button` |
-| `disabled` | boolean | `false` |
-| `loading` | boolean: shows a spinner, disables the button and sets `aria-busy` | `false` |
+| `disabled` | booléen | `false` |
+| `loading` | booléen : affiche un indicateur de chargement, désactive le bouton et pose `aria-busy` | `false` |
 
-The consumer supplies the label as the default slot.
+Le libellé se passe dans le slot par défaut.
 
-## Rules
-- `primary` is `accent-600` with white text (4.6:1) and `accent-700` on hover. Never use `accent-500` as a button fill behind white text (3.3:1).
-- One `primary` per view, for « Demander un devis » or the form's submit. Everything else is `secondary` or `ghost`.
-- Corners are always `radius-sm`; labels are `texte-fort` (Barlow SemiBold), verb first, sentence case: « Demander un devis », « Envoyer la demande ».
-- Focus shows a 2px `accent-600` ring with a 2px white offset. On marine bands, use `accent-500` with a `marine-950` offset.
-- On a marine hero where an orange button already exists, the header uses the light outline (`mbk-btn--outline-light`, white at 70 %) rather than a second orange button.
-- The admin `BoutonLien` (`resources/js/components/admin/BoutonLien.vue`) is the same look rendered as a link: `principal` = primary, any other value = secondary, with 10px vertical padding.
+## Règles
+- `primary` = `accent-600` avec texte blanc (4,6:1), `accent-700` au survol. Ne jamais utiliser `accent-500` en fond de bouton derrière du texte blanc (3,3:1).
+- Un seul `primary` par vue, pour « Demander un devis » ou l'envoi du formulaire. Tout le reste est `secondary` ou `ghost`.
+- Angles toujours en `radius-sm` ; libellés en `texte-fort` (Barlow SemiBold), verbe en premier, majuscule initiale seulement : « Demander un devis », « Envoyer la demande ».
+- Le focus affiche un anneau `accent-600` de 2 px avec un décalage blanc de 2 px. Sur les bandeaux marine : `accent-500` avec un décalage `marine-950`.
+- Sur un hero marine qui a déjà un bouton orange, le header utilise le contour clair (`mbk-btn--outline-light`, blanc à 70 %) plutôt qu'un deuxième bouton orange.
+- Le `BoutonLien` de l'espace de gestion (`resources/js/components/admin/BoutonLien.vue`) a le même aspect sous forme de lien : `principal` = primary, toute autre valeur = secondary, avec 10 px de marge verticale.

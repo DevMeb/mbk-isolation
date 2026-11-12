@@ -1,13 +1,13 @@
 # StatutBadge
 
-A small status label for quotes (devis) and invoices (factures) in the admin area.
+Petite pastille de statut pour les devis et les factures de l'espace de gestion.
 
-Static rendition transcribed from `resources/js/components/admin/StatutBadge.vue`.
+Reproduction statique transcrite de `resources/js/components/admin/StatutBadge.vue`.
 
 ## Props (Vue)
-`statut` (key) and `libelle` (the text shown).
+`statut` (clé) et `libelle` (texte affiché).
 
-| statut | ground / text |
+| statut | fond / texte |
 |---|---|
 | `brouillon`, `a_envoyer` | `neutre-100` / `neutre-700` |
 | `envoye`, `envoyee` | `marine-50` / `marine-800` |
@@ -15,6 +15,6 @@ Static rendition transcribed from `resources/js/components/admin/StatutBadge.vue
 | `refuse`, `en_retard` | `red-50` / `red-800` |
 | `expire`, `annulee` | `neutre-100` / `neutre-600` |
 
-## Rules
-- Always print the word; colour alone never carries the status.
-- `pastille` type (12px SemiBold), `radius-sm`, `space-1` × `space-2` padding.
+## Règles
+- Toujours écrire le mot ; la couleur seule ne porte jamais le statut.
+- Texte `pastille` (12 px SemiBold), `radius-sm`, marges `space-1` × `space-2`.

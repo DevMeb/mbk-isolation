@@ -1,14 +1,14 @@
 # ServiceCard
 
-A whole-card link to a service page: photo marked with the orange corner bar, display title, summary, optional benefit and an explicit « En savoir plus ».
+Carte entièrement cliquable vers la page d'un service : photo marquée de la barre orange d'angle, titre, résumé, bénéfice facultatif et un lien explicite « En savoir plus ».
 
-Static rendition (photo replaced by its `marine-50` placeholder) of `resources/js/components/showcase/ServiceCard.vue`.
+Reproduction statique (photo remplacée par son emplacement `marine-50`) de `resources/js/components/showcase/ServiceCard.vue`.
 
 ## Props (Vue)
-`service` (required: `slug`, `title`, `summary`, `image`), `gain` (optional benefit sentence).
+`service` (obligatoire : `slug`, `title`, `summary`, `image`), `gain` (phrase de bénéfice facultative).
 
-## Rules
-- No border or shadow: the photo carries the card. A 56 × 6px `accent-500` bar sits on its bottom-left corner.
-- Title `titre-carte` in `marine-900`; summary `texte` in `neutre-600`; benefit in `petit` with « Vous y gagnez : » in SemiBold.
-- The link text is `accent-700`, underlined 4px below, `accent-800` on hover. The photo zooms to 1.03 over `duration-image` on hover.
-- On phones: thumbnail 112px wide on the left, text on the right, title 20px, no benefit line.
+## Règles
+- Ni bordure ni ombre : la photo porte la carte. Une barre `accent-500` de 56 × 6 px se pose dans son angle bas gauche.
+- Titre `titre-carte` en `marine-900` ; résumé `texte` en `neutre-600` ; bénéfice en `petit` avec « Vous y gagnez : » en SemiBold.
+- Le lien est en `accent-700`, souligné 4 px en dessous, `accent-800` au survol. La photo zoome à 1,03 en `duration-image` au survol.
+- Sur téléphone : vignette de 112 px de large à gauche, texte à droite, titre en 20 px, sans la ligne de bénéfice.
