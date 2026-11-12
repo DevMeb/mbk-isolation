@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Showcase;
 
+use App\Seo\Pages;
 use App\Showcase\Models\Chantier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -55,5 +56,19 @@ class PortfolioPageTest extends TestCase
         Chantier::factory()->create();
 
         $this->get(route('home'))->assertInertia(fn (Assert $page) => $page->where('hasRealisations', true));
+    }
+
+    public function test_page_is_not_found_while_empty(): void
+    {
+        $this->get(route('portfolio.index'))->assertNotFound();
+    }
+
+    public function test_page_has_its_own_meta_once_it_has_content(): void
+    {
+        Chantier::factory()->create();
+
+        $this->get(route('portfolio.index'))
+            ->assertOk()
+            ->assertSee('<title inertia>'.e(Pages::META['portfolio.index']['titre']).' — MBK ISOLATION</title>', false);
     }
 }

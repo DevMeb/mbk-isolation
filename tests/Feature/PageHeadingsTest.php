@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Showcase\Models\Certification;
+use App\Showcase\Models\Chantier;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -19,6 +21,9 @@ class PageHeadingsTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
+        // Réalisations et certifications sont en 404 tant qu'elles sont vides
+        Chantier::factory()->create();
+        Certification::factory()->create();
     }
 
     public function test_public_pages_render_with_their_props(): void

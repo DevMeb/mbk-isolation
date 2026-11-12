@@ -12,6 +12,9 @@ class PortfolioController
 {
     public function index(Request $request): Response
     {
+        // Page vide = rien à montrer ni à référencer : 404 tant qu'aucun vrai chantier n'est publié
+        abort_unless(Chantier::query()->exists(), 404);
+
         $serviceId = $request->integer('service_id') ?: null;
         $sector = $request->string('sector')->toString() ?: null;
 

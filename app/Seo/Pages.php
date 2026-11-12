@@ -2,6 +2,8 @@
 
 namespace App\Seo;
 
+use App\Showcase\Models\Certification;
+use App\Showcase\Models\Chantier;
 use App\Showcase\Models\Service;
 use Illuminate\Http\Request;
 
@@ -119,17 +121,33 @@ final class Pages
         return $request->path() === '/' ? url('/').'/' : url()->current();
     }
 
-    /** Pages du sitemap : [adresse, date de modification]. */
+    /**
+     * Pages du sitemap : [adresse, date de modification]. Chaque service en base (date du registre,
+     * sinon sa dernière modification) ; réalisations et certifications seulement si elles ont du contenu.
+     *
+     * @return list<array{loc: string, lastmod: string}>
+     */
     public static function plan(): array
     {
-        return collect(self::META)
-            ->filter(fn (array $page) => $page['plan'])
+        $avecContenu = [
+            'portfolio.index' => Chantier::query()->exists(),
+            'certifications.index' => Certification::query()->exists(),
+        ];
+
+        $pages = collect(self::META)
+            ->filter(fn (array $page, string $route) => $page['plan'] && ($avecContenu[$route] ?? true))
             ->map(fn (array $page, string $route) => [
                 'loc' => $route === 'home' ? url('/').'/' : route($route),
                 'lastmod' => $page['modifie'],
-            ])
-            ->values()
-            ->all();
+            ]);
+
+        $services = Service::query()->ordered()->get(['slug', 'updated_at'])->map(fn (Service $service) => [
+            'loc' => route('services.show', $service->slug),
+            'lastmod' => self::SERVICES[$service->slug]['modifie'] ?? $service->updated_at->toDateString(),
+        ]);
+
+        // Ordre du site : accueil, liste des services, chaque service, puis le reste
+        return $pages->take(2)->concat($services)->concat($pages->slice(2))->values()->all();
     }
 
     private static function site(): string

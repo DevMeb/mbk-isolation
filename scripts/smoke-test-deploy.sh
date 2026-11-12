@@ -74,6 +74,8 @@ check "GET /admin sans connexion → redirection" "$(http http://mbk_web/admin)"
 check "compte de gestion créé" "$(count users)" 1
 check "GET /" "$(http http://mbk_web/)" 200
 check "GET /services" "$(http http://mbk_web/services)" 200
+check "GET /index.php → 301 (doublon de l'accueil)" "$(http http://mbk_web/index.php)" 301
+check "GET /realisations vide → 404" "$(http http://mbk_web/realisations)" 404
 # lecture complète avant grep : `grep -q` fermerait le tube en cours de transfert (pipefail → faux échec)
 home_html=$($CURL -s http://mbk_web/)
 if grep -q "MBK ISOLATION" <<<"$home_html"; then pass "accueil contient MBK ISOLATION"; else fail "accueil sans MBK ISOLATION"; fi
