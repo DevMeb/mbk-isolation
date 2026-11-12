@@ -1,0 +1,57 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MBK ISOLATION</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--white); color:var(--marine-900); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; width:960px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .marine { fill:var(--marine-900); }
+  .deep { fill:var(--marine-950); }
+  .tint { fill:var(--neutre-100); }
+  .orange { fill:var(--accent-500); }
+  .half { fill:var(--accent-500); opacity:.5; }
+  .blk { rx:var(--radius-sm); }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-10); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-style:italic; font-weight:800; font-size:80px; line-height:.95; color:var(--marine-900); }
+  .tag { margin:var(--space-3) 0 0 2px; font-size:14px; line-height:20px; color:var(--neutre-600); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      marine-900 slab 416 wide bleeding off top and right, its foot cut on the brand diagonal (48px drop = diagonal-cut max scaled) · marine-950 48×176 satellite off the top · neutre-100 48×72 tint · accent-500 bars — marine about 40% of 960×288
+  arrangement one tall marine slab with two satellites on its left, like a PageBanner seen edge-on
+  pattern     the slanted bar (bar-skew -35°, the logo arrow): one solid 24px bar and one 8px bar at 50% across the slab, as on the charter cover; a row of ten footer ticks (24×6) at a space-8 pitch on the white below — the README's "one or two bars per page, solid or 50%"
+  scales      sides in space-2 multiples; gutters space-4; tick pitch space-8; corners radius-sm
+-->
+<rect class="deep blk" x="0" y="-8" width="48" height="176" rx="4"/>
+<rect class="tint blk" x="0" y="184" width="48" height="72" rx="4"/>
+<polygon class="marine" points="64,0 480,0 480,200 64,248"/>
+<polygon class="orange" points="176.8,56 496.8,56 480,80 160,80"/>
+<polygon class="half" points="133.6,104 493.6,104 488,112 128,112"/>
+<polygon class="orange" points="100.2,256 124.2,256 120,262 96,262"/>
+<polygon class="orange" points="132.2,256 156.2,256 152,262 128,262"/>
+<polygon class="orange" points="164.2,256 188.2,256 184,262 160,262"/>
+<polygon class="orange" points="196.2,256 220.2,256 216,262 192,262"/>
+<polygon class="orange" points="228.2,256 252.2,256 248,262 224,262"/>
+<polygon class="orange" points="260.2,256 284.2,256 280,262 256,262"/>
+<polygon class="orange" points="292.2,256 316.2,256 312,262 288,262"/>
+<polygon class="orange" points="324.2,256 348.2,256 344,262 320,262"/>
+<polygon class="orange" points="356.2,256 380.2,256 376,262 352,262"/>
+<polygon class="orange" points="388.2,256 412.2,256 408,262 384,262"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">MBK<br>ISOLATION</h1>
+<p class="tag">Isolation des gaines de ventilation, en direct ou en sous-traitance.</p>
+</div>
+</div>
+</body>
+</html>
