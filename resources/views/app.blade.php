@@ -25,6 +25,9 @@
     <meta data-inertia="twitter:description" name="twitter:description" content="{{ $meta['description'] }}">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="MBK ISOLATION">
+    @if (! empty($jsonLd))
+        <script type="application/ld+json">{!! $jsonLd !!}</script>
+    @endif
     <meta property="og:image" content="{{ url('/images/og-default.png') }}?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">

@@ -2,6 +2,7 @@
 
 namespace App\Seo\Http\Middleware;
 
+use App\Seo\DonneesStructurees;
 use App\Seo\Pages;
 use Closure;
 use Illuminate\Http\Request;
@@ -14,15 +15,15 @@ class MetaDePage
 {
     public function handle(Request $request, Closure $next): Response
     {
-        self::partager(Pages::meta($request));
+        self::partager(Pages::meta($request), DonneesStructurees::pour($request));
 
         return $next($request);
     }
 
     /** Aussi appelé par le gestionnaire d'exceptions : une page d'erreur ne garde pas les meta de la page demandée. */
-    public static function partager(array $meta): void
+    public static function partager(array $meta, ?array $jsonLd = null): void
     {
-        View::share('meta', $meta);
+        View::share(['meta' => $meta, 'jsonLd' => $jsonLd ? DonneesStructurees::encoder($jsonLd) : null]);
         Inertia::share('meta', $meta);
     }
 }

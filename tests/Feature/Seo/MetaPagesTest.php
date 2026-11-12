@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Seo;
 
+use App\Seo\DonneesStructurees;
 use App\Seo\Pages;
 use App\Showcase\Models\Service;
 use Database\Seeders\ServiceSeeder;
@@ -120,6 +121,57 @@ class MetaPagesTest extends TestCase
         foreach ($cles[1] as $cle) {
             $this->assertStringContainsString('head-key="'.$cle.'"', $layout, "Balise $cle sans head-key dans PublicLayout");
         }
+    }
+
+    public function test_l_accueil_declare_l_entreprise(): void
+    {
+        config(['company.email' => 'contact@exemple.test']);
+
+        $json = $this->jsonLd($this->get('/')->getContent());
+
+        $this->assertSame('HVACBusiness', $json['@type']);
+        $this->assertSame(self::SITE, $json['name']);
+        $this->assertSame(url('/').'/', $json['url']);
+        $this->assertSame('contact@exemple.test', $json['email']);
+        $this->assertContains('Île-de-France', array_column($json['areaServed'], 'name'));
+        $this->assertContains('Europe', array_column($json['areaServed'], 'name'));
+        $this->assertArrayNotHasKey('telephone', $json);
+        $this->assertArrayNotHasKey('address', $json);
+    }
+
+    public function test_une_page_de_service_declare_le_service_et_son_fil_d_ariane(): void
+    {
+        $this->seed(ServiceSeeder::class);
+
+        $graphe = collect($this->jsonLd($this->get('/services/calorifuge-thermique')->getContent())['@graph'])->keyBy('@type');
+
+        $this->assertSame('Calorifuge thermique', $graphe['Service']['name']);
+        $this->assertSame(self::SITE, $graphe['Service']['provider']['name']);
+        $this->assertSame(route('services.show', 'calorifuge-thermique'), $graphe['Service']['url']);
+        $this->assertSame(
+            ['Accueil', 'Nos services', 'Calorifuge thermique'],
+            array_column($graphe['BreadcrumbList']['itemListElement'], 'name'),
+        );
+    }
+
+    public function test_la_liste_des_services_declare_son_fil_d_ariane(): void
+    {
+        $json = $this->jsonLd($this->get('/services')->getContent());
+
+        $this->assertSame('BreadcrumbList', $json['@type']);
+        $this->assertSame(['Accueil', 'Nos services'], array_column($json['itemListElement'], 'name'));
+    }
+
+    public function test_le_json_ld_ne_peut_pas_fermer_la_balise_script(): void
+    {
+        $this->assertStringNotContainsString('</script>', DonneesStructurees::encoder(['x' => '</script><script>alert(1)</script>']));
+    }
+
+    private function jsonLd(string $html): array
+    {
+        $this->assertSame(1, preg_match('#<script type="application/ld\+json">(.+?)</script>#s', $html, $m), 'JSON-LD absent');
+
+        return json_decode($m[1], true, flags: JSON_THROW_ON_ERROR);
     }
 
     private function assertMetaRendues(string $adresse, string $titre, string $description, string $url): void
