@@ -97,7 +97,7 @@ class ServicePagesTest extends TestCase
         $this->seed(ServiceSeeder::class);
 
         $this->get(route('services.index'))->assertInertia(fn (Assert $page) => $page
-            ->where('gains.protection-incendie', 'Une installation plus sûre.'));
+            ->where('gains.tuyauterie', 'Des tuyauteries sans pertes ni condensation.'));
     }
 
     public function test_quote_form_preselects_the_service_from_the_link(): void
@@ -109,5 +109,12 @@ class ServicePagesTest extends TestCase
             ->where('serviceChoisi', $service->id));
         $this->get('/devis?service=inconnu')->assertInertia(fn (Assert $page) => $page->where('serviceChoisi', null));
         $this->get('/devis')->assertInertia(fn (Assert $page) => $page->where('serviceChoisi', null));
+    }
+
+    public function test_old_fire_protection_url_redirects_to_piping(): void
+    {
+        $this->get('/services/protection-incendie')
+            ->assertStatus(301)
+            ->assertRedirect('/services/tuyauterie');
     }
 }

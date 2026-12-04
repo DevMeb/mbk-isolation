@@ -10,7 +10,7 @@ return [
     'gains' => [
         'calorifuge-thermique' => "Moins de pertes d'énergie, pas de condensation.",
         'isolation-acoustique' => 'Des locaux plus calmes.',
-        'protection-incendie' => 'Une installation plus sûre.',
+        'tuyauterie' => 'Des tuyauteries sans pertes ni condensation.',
         'maintenance-renovation' => 'Un réseau qui retrouve ses performances.',
     ],
 
@@ -19,7 +19,7 @@ return [
     'inclus' => [
         'calorifuge-thermique' => ['Laine de verre de 25 ou 50 mm', 'Finition aluminium', 'Réseaux rectangulaires et circulaires', "Réseaux au sol et en l'air", 'Coudes compris', 'Local technique compris'],
         'isolation-acoustique' => ['Habillage des gaines de ventilation', 'Réseaux de climatisation', 'Écoles, hôpitaux et bureaux', 'Locaux industriels'],
-        'protection-incendie' => ['Habillage des gaines de ventilation', 'Solutions mises en œuvre selon les prescriptions du fabricant', 'Degré de résistance au feu à préciser dans votre demande'],
+        'tuyauterie' => ['Réseaux de chauffage et de climatisation', "Réseaux d'eau glacée", 'Finition aluminium', 'Coudes et départs compris'],
         'maintenance-renovation' => ["Diagnostic de l'isolation existante", "Reprise d'isolant abîmé", 'Remplacement complet', 'Tous types d\'isolations'],
     ],
 

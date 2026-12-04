@@ -24,15 +24,15 @@ final class Pages
     public const META = [
         'home' => [
             'titre' => 'Calorifugeage de gaines en Île-de-France',
-            'description' => 'Isolation thermique, acoustique et protection incendie des gaines de ventilation, en direct ou en sous-traitance. Basés en Île-de-France, partout en Europe.',
+            'description' => 'Isolation thermique et acoustique des gaines, calorifuge des tuyauteries, en direct ou en sous-traitance. Basés en Île-de-France, partout en Europe.',
             'plan' => true,
-            'modifie' => '2026-11-12',
+            'modifie' => '2026-12-04',
         ],
         'services.index' => [
             'titre' => "Nos services d'isolation de gaines",
-            'description' => 'Calorifuge thermique, isolation acoustique, protection incendie, maintenance : nos quatre services pour vos réseaux de ventilation, neufs ou existants.',
+            'description' => 'Calorifuge thermique, isolation acoustique, tuyauterie, maintenance : nos quatre services pour vos réseaux, neufs ou existants.',
             'plan' => true,
-            'modifie' => '2026-11-12',
+            'modifie' => '2026-12-04',
         ],
         'quotes.create' => [
             'titre' => "Demande de devis d'isolation de gaines",
@@ -79,10 +79,10 @@ final class Pages
             'description' => 'Habillage acoustique des gaines de ventilation pour réduire le bruit des installations CVC : bureaux, écoles, hôpitaux, sites industriels.',
             'modifie' => '2026-11-12',
         ],
-        'protection-incendie' => [
-            'titre' => 'Protection incendie de gaines aérauliques',
-            'description' => 'Habillage des gaines de ventilation pour leur protection incendie, en direct ou en sous-traitance, en Île-de-France et partout en Europe.',
-            'modifie' => '2026-11-12',
+        'tuyauterie' => [
+            'titre' => 'Calorifuge de tuyauteries',
+            'description' => "Calorifuge des tuyauteries de chauffage, de climatisation et d'eau glacée, finition aluminium, en Île-de-France et partout en Europe.",
+            'modifie' => '2026-12-04',
         ],
         'maintenance-renovation' => [
             'titre' => 'Maintenance et rénovation de calorifuge',

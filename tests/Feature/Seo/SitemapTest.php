@@ -21,7 +21,7 @@ class SitemapTest extends TestCase
         $reponse = $this->get('/sitemap.xml')->assertOk();
 
         $this->assertStringStartsWith('application/xml', $reponse->headers->get('Content-Type'));
-        foreach ([url('/').'/' => '2026-11-12', url('/services') => '2026-11-12', url('/devis') => '2026-11-12',
+        foreach ([url('/').'/' => Pages::META['home']['modifie'], url('/services') => Pages::META['services.index']['modifie'], url('/devis') => Pages::META['quotes.create']['modifie'],
             url('/services/calorifuge-thermique') => Pages::SERVICES['calorifuge-thermique']['modifie'],
             url('/services/service-ajoute') => '2026-12-01'] as $loc => $date) {
             $reponse->assertSee('<url><loc>'.$loc.'</loc><lastmod>'.$date.'</lastmod></url>', false);

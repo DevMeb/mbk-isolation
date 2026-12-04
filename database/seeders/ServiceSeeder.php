@@ -40,14 +40,14 @@ class ServiceSeeder extends Seeder
                 'order' => 2,
             ],
             [
-                'slug' => 'protection-incendie',
-                // Photo d'illustration libre de droits (licence Unsplash), à remplacer par un chantier MBK
-                'image' => 'images/services/protection-incendie',
-                'image_credit' => 'Clemens van Lay / Unsplash',
-                'title' => 'Protection incendie',
-                'summary' => 'Habillage des gaines de ventilation pour leur protection incendie.',
-                'description' => "Nous réalisons l'habillage des gaines de ventilation avec des solutions de protection incendie, mises en œuvre selon les prescriptions de leur fabricant.\n\nPrécisez dans votre demande de devis le degré de résistance au feu attendu pour votre projet : nous vous proposerons la solution adaptée.",
-                'icon' => 'fire',
+                'slug' => 'tuyauterie',
+                // Photo d'illustration libre de droits (licence Pexels), à remplacer par un chantier MBK
+                'image' => 'images/services/tuyauterie',
+                'image_credit' => 'Mariia Stepanova / Pexels',
+                'title' => 'Tuyauterie',
+                'summary' => 'Calorifuge des tuyauteries de chauffage, de climatisation et d\'eau glacée.',
+                'description' => "Nous calorifugeons les tuyauteries des installations de chauffage, de climatisation et d'eau glacée, avec une finition aluminium sur les coudes et les départs.\n\nUne tuyauterie bien isolée transporte sa chaleur ou son froid sans pertes et ne condense pas : moins de consommation, pas de gouttes ni de corrosion.",
+                'icon' => 'pipe',
                 'order' => 3,
             ],
             [

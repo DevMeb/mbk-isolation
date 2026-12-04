@@ -37,7 +37,7 @@ class HomePageTest extends TestCase
         $this->get(route('home'))->assertInertia(fn ($page) => $page
             ->where('gains.calorifuge-thermique', "Moins de pertes d'énergie, pas de condensation.")
             ->where('gains.isolation-acoustique', 'Des locaux plus calmes.')
-            ->where('gains.protection-incendie', 'Une installation plus sûre.')
+            ->where('gains.tuyauterie', 'Des tuyauteries sans pertes ni condensation.')
             ->where('gains.maintenance-renovation', 'Un réseau qui retrouve ses performances.')
             ->missing('materiaux'));
     }

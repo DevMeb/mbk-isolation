@@ -17,7 +17,7 @@ const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
     <PublicLayout>
         <PageBanner
             title="Nos services"
-            intro="Calorifuge, acoustique, protection incendie et rénovation des gaines de ventilation, pour l'industrie, les entrepôts, les écoles, les hôpitaux et les bureaux."
+            intro="Calorifuge, acoustique et rénovation des gaines de ventilation, calorifuge des tuyauteries, pour l'industrie, les entrepôts, les écoles, les hôpitaux et les bureaux."
         />
 
         <!-- Un service par ligne, photo et texte en alternance -->

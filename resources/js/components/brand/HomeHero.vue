@@ -24,7 +24,7 @@ import { Link } from '@inertiajs/vue3';
                 L'isolation de vos réseaux aérauliques en Île-de-France
             </h1>
             <p class="mt-6 max-w-xl text-lg text-marine-100">
-                Calorifuge, isolation acoustique et protection incendie des gaines de ventilation,
+                Calorifuge et isolation acoustique des gaines de ventilation, calorifuge des tuyauteries,
                 en direct ou en sous-traitance.
             </p>
             <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
