@@ -31,7 +31,7 @@
             <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#001E36;">
                 <tr>
                     <td style="padding:0 0 10px 0;">
-                        <a href="https://{{ $site }}" style="text-decoration:none;"><img src="{{ $logo }}" width="200" height="53" alt="{{ $entreprise }}" style="display:block;border:0;width:200px;height:53px;"></a>
+                        <a href="https://{{ $site }}" style="text-decoration:none;"><img src="{{ $logo }}" width="200" height="69" alt="{{ $entreprise }}" style="display:block;border:0;width:200px;height:69px;"></a>
                     </td>
                 </tr>
                 <tr>

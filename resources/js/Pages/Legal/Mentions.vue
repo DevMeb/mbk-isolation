@@ -4,8 +4,9 @@ import { Link, usePage } from '@inertiajs/vue3';
 import PageBanner from '@/components/brand/PageBanner.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 
-// Mentions légales (LCEN, art. 6). Éditeur : le gérant en nom propre tant que la société
-// n'est pas immatriculée, puis la société dès que son SIRET est renseigné (voir LegalController).
+// Mentions légales (LCEN, art. 6). Éditeur : le gérant (KM ISOLATION est son nom commercial)
+// tant que COMPANY_SIRET est vide, puis la présentation « société » dès qu'il est renseigné
+// (voir LegalController).
 const props = defineProps({
     editeur: { type: Object, required: true },
     directeur: { type: String, required: true },

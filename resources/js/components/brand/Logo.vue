@@ -16,10 +16,10 @@ const props = defineProps({
     },
 });
 
-// Proportions du dessin : 545 × 145
+// Proportions du dessin : 457,5 × 158
 const heights = { sm: 32, md: 40, lg: 64 };
 const height = computed(() => heights[props.size]);
-const width = computed(() => Math.round((height.value * 545) / 145));
+const width = computed(() => Math.round((height.value * 457.5) / 158));
 const src = computed(() => `/images/marque/km-isolation-logo${props.variant === 'light' ? '-negatif' : ''}.svg?v=2`);
 </script>
 
