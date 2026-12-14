@@ -58,6 +58,11 @@ class MarqueKmTest extends TestCase
             }
         }
 
+        // Le logo de Logo.vue est construit par un gabarit ${…} que la regex ne voit pas.
+        foreach (['km-isolation-logo.svg', 'km-isolation-logo-negatif.svg'] as $nom) {
+            $this->assertFileExists(public_path('images/marque/'.$nom));
+        }
+
         $this->assertSame([], $manquantes, "Images de marque introuvables :\n".implode("\n", $manquantes));
     }
 

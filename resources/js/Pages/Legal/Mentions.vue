@@ -30,7 +30,7 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
                 <template v-if="props.editeur.tva">N° de TVA intracommunautaire : {{ props.editeur.tva }}<br></template>
             </p>
             <p v-else class="mt-3">
-                Ce site présente l'activité de KM ISOLATION, nom commercial de {{ props.editeur.nom }}, entrepreneur individuel, qui en est l'éditeur.
+                Ce site présente l'activité de KM ISOLATION, nom commercial de {{ props.editeur.nom }}, entrepreneur individuel, qui en est l'éditeur.<br>
                 Adresse : {{ ou(props.editeur.adresse) }}
             </p>
             <p class="mt-3">
