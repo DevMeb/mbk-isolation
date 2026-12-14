@@ -13,7 +13,7 @@ python3 -I "$ROOT/scripts/brand-assets/logo.py"
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" -w /tmp "$IMAGE" sh -c \
     "npm init -y >/dev/null 2>&1 && npm install --silent playwright@1.64.1 >/dev/null 2>&1 && cp /repo/scripts/brand-assets/exporter.mjs . && node exporter.mjs"
 cp "$ROOT"/public/images/marque/*.svg "$ROOT/docs/marque/kit-logo/svg/"
-cp "$ROOT/public/images/marque/mbk-icone.svg" "$ROOT/public/favicon.svg"
+cp "$ROOT/public/images/marque/km-icone.svg" "$ROOT/public/favicon.svg"
 
 shot() {  # $1 = gabarit, $2 = fichier de sortie, $3 = largeur, $4 = hauteur, $5 = facteur d'échelle
     docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" "$IMAGE" sh -c \
@@ -43,15 +43,15 @@ echo "Fichiers générés : public/images/marque/, public/images/og-default.png,
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" "$IMAGE" sh -c \
     "chrome=\$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1); \
      \"\$chrome\" --headless=new --no-sandbox --disable-gpu --allow-file-access-from-files --no-pdf-header-footer \
-       --virtual-time-budget=5000 --print-to-pdf=/repo/docs/marque/charte-graphique-mbk-isolation.pdf \
+       --virtual-time-budget=5000 --print-to-pdf=/repo/docs/marque/charte-graphique-km-isolation.pdf \
        file:///repo/docs/marque/charte.html >/dev/null 2>&1"
 # Plaquette commerciale (4 pages A4), carte d'Île-de-France insérée depuis les données du site
 python3 -I "$ROOT/scripts/brand-assets/plaquette.py" >/dev/null
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT:/repo" "$IMAGE" sh -c \
     "chrome=\$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1); \
      \"\$chrome\" --headless=new --no-sandbox --disable-gpu --allow-file-access-from-files --no-pdf-header-footer \
-       --virtual-time-budget=6000 --print-to-pdf=/repo/docs/marque/plaquette-mbk-isolation.pdf \
+       --virtual-time-budget=6000 --print-to-pdf=/repo/docs/marque/plaquette-km-isolation.pdf \
        file:///repo/scripts/brand-assets/out/plaquette.html >/dev/null 2>&1"
-(cd "$ROOT/docs/marque" && rm -f MBK-ISOLATION-identite-visuelle.zip \
-    && python3 -I -m zipfile -c MBK-ISOLATION-identite-visuelle.zip charte-graphique-mbk-isolation.pdf plaquette-mbk-isolation.pdf kit-logo)
-echo "Charte, plaquette et archive : docs/marque/charte-graphique-mbk-isolation.pdf, docs/marque/plaquette-mbk-isolation.pdf, docs/marque/MBK-ISOLATION-identite-visuelle.zip"
+(cd "$ROOT/docs/marque" && rm -f KM-ISOLATION-identite-visuelle.zip \
+    && python3 -I -m zipfile -c KM-ISOLATION-identite-visuelle.zip charte-graphique-km-isolation.pdf plaquette-km-isolation.pdf kit-logo)
+echo "Charte, plaquette et archive : docs/marque/charte-graphique-km-isolation.pdf, docs/marque/plaquette-km-isolation.pdf, docs/marque/KM-ISOLATION-identite-visuelle.zip"
