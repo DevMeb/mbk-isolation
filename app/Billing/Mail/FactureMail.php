@@ -34,7 +34,7 @@ class FactureMail extends Mailable implements ShouldQueue
 
     public function content(): Content
     {
-        return new Content(view: 'emails.facture', with: ['facture' => $this->facture]);
+        return new Content(view: 'emails.facture', text: 'emails.facture-text', with: ['facture' => $this->facture]);
     }
 
     public function attachments(): array

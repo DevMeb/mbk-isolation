@@ -33,7 +33,7 @@ class DevisMail extends Mailable implements ShouldQueue
 
     public function content(): Content
     {
-        return new Content(view: 'emails.devis', with: ['devis' => $this->devis]);
+        return new Content(view: 'emails.devis', text: 'emails.devis-text', with: ['devis' => $this->devis]);
     }
 
     public function attachments(): array
