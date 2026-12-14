@@ -11,11 +11,11 @@ class MesureAudienceTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SCRIPT = '<script defer src="https://stats.example.com/assets/site.js" data-website-id="abc" data-host-url="https://stats.example.com" data-domains="mbkisolation.com"></script>';
+    private const SCRIPT = '<script defer src="https://stats.example.com/assets/site.js" data-website-id="abc" data-host-url="https://stats.example.com" data-domains="kmisolation.com"></script>';
 
     private function configurer(?string $script, ?string $site): void
     {
-        config(['app.url' => 'https://mbkisolation.com', 'analytics.script_url' => $script, 'analytics.site_id' => $site]);
+        config(['app.url' => 'https://kmisolation.com', 'analytics.script_url' => $script, 'analytics.site_id' => $site]);
     }
 
     public function test_no_tracking_by_default(): void

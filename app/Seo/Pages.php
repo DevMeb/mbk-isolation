@@ -55,7 +55,7 @@ final class Pages
         ],
         'legal.mentions' => [
             'titre' => 'Mentions légales',
-            'description' => 'Éditeur du site, hébergeur et propriété intellectuelle de mbkisolation.com.',
+            'description' => 'Éditeur du site, hébergeur et propriété intellectuelle de kmisolation.com.',
             'plan' => false,
             'modifie' => '2026-11-12',
         ],

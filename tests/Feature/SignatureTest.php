@@ -8,7 +8,7 @@ class SignatureTest extends TestCase
 {
     public function test_signature_page_contains_the_signature_and_is_not_indexed(): void
     {
-        config(['company.phone' => '06 12 34 56 78', 'company.email' => 'contact@mbkisolation.com', 'app.url' => 'https://mbkisolation.com']);
+        config(['company.phone' => '06 12 34 56 78', 'company.email' => 'contact@kmisolation.com', 'app.url' => 'https://kmisolation.com']);
 
         $this->get('/signature')
             ->assertOk()
@@ -16,10 +16,10 @@ class SignatureTest extends TestCase
             ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
             ->assertSee('MEBARKI Younes')
             ->assertSee('Dirigeant')
-            ->assertSee('mailto:contact@mbkisolation.com', false)
+            ->assertSee('mailto:contact@kmisolation.com', false)
             ->assertSee('tel:+33612345678', false)
             ->assertSee('06 12 34 56 78')
-            ->assertSee('https://mbkisolation.com/images/marque/mbk-isolation-logo-480.png', false);
+            ->assertSee('https://kmisolation.com/images/marque/mbk-isolation-logo-480.png', false);
     }
 
     public function test_company_config_formats_the_phone_number(): void

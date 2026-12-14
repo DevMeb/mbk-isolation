@@ -16,7 +16,7 @@ class SubmitQuoteRequestActionTest extends TestCase
     public function test_execute_queues_mail_to_configured_recipient_with_submitted_data(): void
     {
         Mail::fake();
-        config(['mail.quote_recipient' => 'contact@mbkisolation.com']);
+        config(['mail.quote_recipient' => 'contact@kmisolation.com']);
         $service = Service::factory()->create();
 
         $data = [
@@ -32,7 +32,7 @@ class SubmitQuoteRequestActionTest extends TestCase
         (new SubmitQuoteRequest)->execute($data);
 
         Mail::assertQueued(NewQuoteRequestMail::class, function (NewQuoteRequestMail $mail) use ($data, $service) {
-            return $mail->hasTo('contact@mbkisolation.com')
+            return $mail->hasTo('contact@kmisolation.com')
                 && $mail->data === $data
                 && $mail->serviceTitle === $service->title;
         });
