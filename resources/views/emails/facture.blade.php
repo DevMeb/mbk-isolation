@@ -1,15 +1,22 @@
-@php use App\Billing\Format; use App\Billing\TypeFacture; @endphp
-<!DOCTYPE html>
-<html lang="fr">
-<body style="font-family: Arial, sans-serif; color: #1c2027; line-height: 1.5;">
-    <p>Bonjour,</p>
-    @if ($facture->type === TypeFacture::Avoir)
-        <p>Veuillez trouver ci-joint notre avoir <strong>{{ $facture->numero }}</strong> d'un montant de {{ Format::euros(abs($facture->net_a_payer_centimes)) }}@if($facture->origine), sur la facture {{ $facture->origine->numero }}@endif.</p>
-    @else
-        <p>Veuillez trouver ci-joint notre {{ mb_strtolower($facture->type->libelle()) }} <strong>{{ $facture->numero }}</strong>@if($facture->devis), relative au devis {{ $facture->devis->numero }}@endif.</p>
-        <p>Montant à régler : <strong>{{ Format::euros($facture->net_a_payer_centimes) }}</strong>, échéance le {{ $facture->echeance->format('d/m/Y') }}.</p>
-    @endif
-    <p>Nous restons à votre disposition pour toute question.</p>
-    <p>Cordialement,<br>{{ config('company.name') }}@if(config('company.phone'))<br>{{ config('company.phone') }}@endif</p>
-</body>
-</html>
+@php
+    use App\Billing\Format;
+    use App\Billing\TypeFacture;
+
+    $avoir = $facture->type === TypeFacture::Avoir;
+    $libelle = $avoir ? 'avoir' : mb_strtolower($facture->type->libelle());
+    $lignes = $avoir
+        ? ['Avoir' => $facture->numero, 'Montant' => Format::euros(abs($facture->net_a_payer_centimes)), 'Sur la facture' => $facture->origine?->numero]
+        : ['Facture' => $facture->numero, 'Devis' => $facture->devis?->numero, 'Montant à régler' => Format::euros($facture->net_a_payer_centimes), 'Échéance' => $facture->echeance->format('d/m/Y')];
+    $p = 'margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#001E36;';
+@endphp
+<x-mail.cadre :titre="ucfirst($libelle).' '.$facture->numero">
+    <p style="{{ $p }}">Bonjour,</p>
+    <p style="{{ $p }}">Veuillez trouver ci-joint notre {{ $libelle }}@if (! $avoir && $facture->devis), relative au devis <span style="white-space:nowrap;">{{ $facture->devis->numero }}</span>@endif.</p>
+
+    <x-mail.recap :lignes="$lignes" />
+
+    <p style="{{ $p }}margin-top:18px;">{{ $avoir ? 'L\'avoir' : 'Le document' }} est joint à ce mail en PDF.</p>
+    <p style="{{ $p }}">Nous restons à votre disposition pour toute question.</p>
+    <p style="{{ $p }}margin-bottom:4px;">Cordialement,</p>
+    <x-mail.signature />
+</x-mail.cadre>

@@ -36,5 +36,7 @@ for (const nom of carres) {
 }
 // PNG servi par le site (signature mail : affiché à 240 px, net sur écran haute densité)
 await rendre('km-isolation-logo', 480, `${SRC}/km-isolation-logo-480.png`);
+// Logo négatif servi par le site pour l'en-tête bleu marine des mails (même largeur que celui de la signature)
+await rendre('km-isolation-logo-negatif', 480, `${SRC}/km-isolation-logo-negatif-480.png`);
 await browser.close();
 console.log('exports terminés');

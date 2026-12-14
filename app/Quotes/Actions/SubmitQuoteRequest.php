@@ -14,8 +14,9 @@ class SubmitQuoteRequest
         $serviceTitle = Service::query()->whereKey($data['service_id'])->value('title');
 
         // Enregistrée pour l'espace de gestion (transformable en brouillon de devis), puis signalée par mail
-        QuoteRequest::create($data + ['service_title' => $serviceTitle]);
+        $demande = QuoteRequest::create($data + ['service_title' => $serviceTitle]);
 
-        Mail::to(config('mail.quote_recipient'))->queue(new NewQuoteRequestMail($data, $serviceTitle));
+        // L'heure de la demande, pas celle de l'envoi (la file peut réessayer pendant plusieurs minutes)
+        Mail::to(config('mail.quote_recipient'))->queue(new NewQuoteRequestMail($data, $serviceTitle, $demande->created_at));
     }
 }
