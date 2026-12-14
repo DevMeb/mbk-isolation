@@ -32,7 +32,7 @@
 
 ---
 
-### Tâche 1 : logo, kit, charte et plaquette en KM
+### Task 1 : logo, kit, charte et plaquette en KM
 
 **Fichiers :**
 - Modifier :
@@ -63,7 +63,7 @@
   - Vérifier aussi `git grep -n -i mbk -- scripts/brand-assets docs/marque` : le seul résultat restant doit être la mention historique de l'en-tête de `logo.py`.
 - [ ] **Étape 5 : commit.** `feat: logo KM ISOLATION (B retiré, K devant M) et kit, charte, plaquette régénérés`
 
-### Tâche 2 : le site affiche KM ISOLATION
+### Task 2 : le site affiche KM ISOLATION
 
 **Fichiers :**
 - Créer : `tests/Unit/MarqueKmTest.php`.
@@ -114,7 +114,7 @@
 - [ ] **Étape 5 : vérifier la réussite.** Commande : `npm run build && ~/.local/bin/dphp php artisan test`. Résultat attendu : tous les tests passent (212 avant la branche, plus les 4 de `MarqueKmTest`).
 - [ ] **Étape 6 : commit.** `feat: le site, les mails et les PDF affichent KM ISOLATION`
 
-### Tâche 3 : modèles d'environnement et contrôle final
+### Task 3 : modèles d'environnement et contrôle final
 
 **Fichiers :**
 - Modifier `.env.production.example` : `APP_NAME="KM ISOLATION"`, `MAIL_FROM_NAME="KM ISOLATION"`, `COMPANY_NAME="KM ISOLATION"`, et le commentaire « Informations légales de KM ». Les noms `mbk_*`, `mbk_isolation`, `mbk` et le chemin `/var/www/mbk-isolation` restent.
