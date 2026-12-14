@@ -66,7 +66,7 @@ class SitemapTest extends TestCase
 
     public function test_robots_txt_points_to_the_sitemap(): void
     {
-        $this->assertStringContainsString('Sitemap: https://mbkisolation.com/sitemap.xml', file_get_contents(public_path('robots.txt')));
+        $this->assertStringContainsString('Sitemap: https://kmisolation.com/sitemap.xml', file_get_contents(public_path('robots.txt')));
     }
 
     public function test_pages_declare_a_canonical_url_without_query_string(): void

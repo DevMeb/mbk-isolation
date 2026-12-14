@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin
 Disallow: /login
 
-Sitemap: https://mbkisolation.com/sitemap.xml
+Sitemap: https://kmisolation.com/sitemap.xml
