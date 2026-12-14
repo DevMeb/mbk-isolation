@@ -102,4 +102,19 @@ class NewQuoteRequestMailTest extends TestCase
 
         $this->assertStringContainsString('14/12/2026 à 21 h 30', $html);
     }
+
+    public function test_reply_link_encodes_the_client_address(): void
+    {
+        $html = $this->mail(['email' => "o'brien@example.com"])->render();
+
+        $this->assertStringContainsString('href="mailto:o%27brien@example.com?subject=', $html);
+    }
+
+    public function test_reply_link_cannot_be_given_extra_recipients(): void
+    {
+        $html = $this->mail(['email' => 'toto?cc=pirate%40evil.fr&body=x@example.com'])->render();
+
+        $this->assertStringNotContainsString('mailto:toto?cc=', $html);
+        $this->assertStringContainsString('mailto:toto%3Fcc%3Dpirate%2540evil.fr%26body%3Dx@example.com?subject=', $html);
+    }
 }

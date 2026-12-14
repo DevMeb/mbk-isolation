@@ -1,5 +1,6 @@
 @php
-    $sujetReponse = rawurlencode('Votre demande de devis — '.config('company.name'));
+    // Adresse encodée (RFC 6068) : une apostrophe reste valable, un « ?cc= » glissé dans le champ n'ajoute aucun destinataire
+    $mailto = 'mailto:'.str_replace('%40', '@', rawurlencode($data['email'] ?? '')).'?subject='.rawurlencode('Votre demande de devis — '.config('company.name'));
 @endphp
 <x-mail.cadre titre="Nouvelle demande de devis" :interne="true">
     <h1 style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:28px;color:#001E36;">Nouvelle demande de devis</h1>
@@ -21,7 +22,7 @@
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
         <tr>
             @if (! empty($data['email']))
-                <td style="padding:0 10px 10px 0;"><x-mail.bouton href="mailto:{{ $data['email'] }}?subject={{ $sujetReponse }}">Répondre à {{ $data['name'] ?? 'ce client' }}</x-mail.bouton></td>
+                <td style="padding:0 10px 10px 0;"><x-mail.bouton :href="$mailto">Répondre à {{ $data['name'] ?? 'ce client' }}</x-mail.bouton></td>
             @endif
             @if (! empty($data['phone']))
                 <td style="padding:0 0 10px 0;"><x-mail.bouton :href="\App\Showcase\Telephone::lien($data['phone'])" :plein="false">Appeler</x-mail.bouton></td>
