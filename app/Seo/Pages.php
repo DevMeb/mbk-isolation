@@ -43,13 +43,13 @@ final class Pages
         // En 404 tant qu'elles sont vides ; dans le sitemap seulement si elles ont du contenu
         'portfolio.index' => [
             'titre' => 'Nos réalisations de calorifuge',
-            'description' => "Chantiers de calorifuge et d'isolation de gaines de ventilation réalisés par MBK ISOLATION.",
+            'description' => "Chantiers de calorifuge et d'isolation de gaines de ventilation réalisés par KM ISOLATION.",
             'plan' => true,
             'modifie' => '2026-11-12',
         ],
         'certifications.index' => [
             'titre' => 'Certifications et normes',
-            'description' => "Certifications et normes suivies par MBK ISOLATION pour l'isolation des réseaux aérauliques.",
+            'description' => "Certifications et normes suivies par KM ISOLATION pour l'isolation des réseaux aérauliques.",
             'plan' => true,
             'modifie' => '2026-11-12',
         ],

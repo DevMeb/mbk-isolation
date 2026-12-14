@@ -19,7 +19,7 @@ class NewQuoteRequestMail extends Mailable implements ShouldQueue
 
     public function build(): self
     {
-        return $this->subject('Nouvelle demande de devis — MBK ISOLATION')
+        return $this->subject('Nouvelle demande de devis — '.config('company.name'))
             ->replyTo($this->data['email'], $this->data['name'])
             ->view('emails.quote-request');
     }

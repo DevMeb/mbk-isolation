@@ -31,7 +31,7 @@ storage/framework/views/*
 .phpunit.cache
 .phpunit.result.cache
 
-# Spécifique MBK ISOLATION : rien d'autre que l'application dans l'image
+# Spécifique KM ISOLATION : rien d'autre que l'application dans l'image
 docs
 deploy
 scripts

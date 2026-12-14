@@ -106,7 +106,7 @@ function dupliquer() {
                     <Input v-model="envoi.destinataire" label="Envoyer le devis à" type="email" name="destinataire" required :error="envoi.errors.destinataire" />
                 </div>
                 <Button type="submit" :loading="envoi.processing">{{ devis.statut === 'envoye' ? 'Renvoyer' : 'Envoyer' }}</Button>
-                <p v-if="devis.envoye_le" class="w-full text-sm text-neutre-600">Envoyé le {{ new Date(devis.envoye_le).toLocaleString('fr-FR') }}. Une copie part à l'adresse de MBK.</p>
+                <p v-if="devis.envoye_le" class="w-full text-sm text-neutre-600">Envoyé le {{ new Date(devis.envoye_le).toLocaleString('fr-FR') }}. Une copie part à l'adresse de KM.</p>
             </form>
 
             <div v-if="devis.statut === 'envoye'" class="flex flex-wrap items-center gap-3 rounded-sm border border-neutre-200 bg-white p-4">

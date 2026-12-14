@@ -15,7 +15,7 @@ class SeoMetaTest extends TestCase
             ->assertOk()
             ->assertSee('name="description"', false)
             ->assertSee('property="og:title"', false)
-            ->assertSee('property="og:site_name" content="MBK ISOLATION"', false);
+            ->assertSee('property="og:site_name" content="KM ISOLATION"', false);
     }
 
     public function test_footer_company_details_are_shared(): void

@@ -1,4 +1,4 @@
-<p>Nouvelle demande de devis reçue depuis le site MBK ISOLATION :</p>
+<p>Nouvelle demande de devis reçue depuis le site {{ config('company.name') }} :</p>
 
 <ul>
     <li><strong>Nom :</strong> {{ $data['name'] }}</li>

@@ -1,5 +1,5 @@
 <script setup>
-// Une gaine calorifugée par MBK, étape par étape le long du réseau : gaine nue, laine de verre
+// Une gaine calorifugée par KM, étape par étape le long du réseau : gaine nue, laine de verre
 // (épaisseur visible sur la tranche), finition aluminium. Illustration vectorielle aux couleurs
 // de la charte (pas une photo) ; les repères 1-2-3 renvoient à la légende.
 const couches = [
@@ -14,7 +14,7 @@ const couches = [
         <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
             <h2 class="font-display text-3xl font-bold italic text-marine-900 md:text-4xl">Ce que nous posons sur vos gaines</h2>
             <p class="mt-4 max-w-2xl text-neutre-600">
-                Une gaine calorifugée par MBK, étape par étape. Réseaux rectangulaires et circulaires,
+                Une gaine calorifugée par KM, étape par étape. Réseaux rectangulaires et circulaires,
                 au sol et en l'air, coudes et local technique compris.
             </p>
 

@@ -24,7 +24,7 @@ class DevisPdfTest extends TestCase
         parent::setUp();
         Carbon::setTestNow('2026-11-10 10:00:00');
         $this->admin = User::factory()->create();
-        config(['company.name' => 'MBK ISOLATION', 'company.email' => 'contact@mbkisolation.test']);
+        config(['company.name' => 'KM ISOLATION', 'company.email' => 'contact@kmisolation.test']);
     }
 
     private function devis(string $regime, ?string $email = 'compta@climatech.test'): Devis
@@ -78,7 +78,7 @@ class DevisPdfTest extends TestCase
         $this->actingAs($this->admin)->post("/admin/devis/{$devis->id}/envoyer", ['destinataire' => 'compta@climatech.test'])->assertRedirect();
 
         Mail::assertQueued(DevisMail::class, fn (DevisMail $m) => $m->hasTo('compta@climatech.test')
-            && $m->hasCc('contact@mbkisolation.test')
+            && $m->hasCc('contact@kmisolation.test')
             && $m->devis->is($devis));
         $this->assertSame(StatutDevis::Envoye, $devis->fresh()->statut);
         $this->assertNotNull($devis->fresh()->envoye_le);
@@ -90,7 +90,7 @@ class DevisPdfTest extends TestCase
 
         $this->assertSame(5, $mail->tries);
         $this->assertCount(1, $mail->attachments());
-        $mail->assertHasSubject('Devis D-2026-001 — MBK ISOLATION');
+        $mail->assertHasSubject('Devis D-2026-001 — KM ISOLATION');
     }
 
     public function test_sending_requires_a_recipient(): void

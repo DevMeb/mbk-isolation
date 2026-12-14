@@ -69,6 +69,6 @@ class PortfolioPageTest extends TestCase
 
         $this->get(route('portfolio.index'))
             ->assertOk()
-            ->assertSee('<title inertia>'.e(Pages::META['portfolio.index']['titre']).' — MBK ISOLATION</title>', false);
+            ->assertSee('<title inertia>'.e(Pages::META['portfolio.index']['titre']).' — KM ISOLATION</title>', false);
     }
 }

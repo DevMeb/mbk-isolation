@@ -18,7 +18,7 @@ class HomePageTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSee('<title inertia>Calorifugeage de gaines en Île-de-France — MBK ISOLATION</title>', false);
+        $response->assertSee('<title inertia>Calorifugeage de gaines en Île-de-France — KM ISOLATION</title>', false);
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Home')
             ->has('services', 4));
@@ -42,7 +42,7 @@ class HomePageTest extends TestCase
             ->missing('materiaux'));
     }
 
-    public function test_home_explains_how_mbk_works_in_four_steps(): void
+    public function test_home_explains_how_km_works_in_four_steps(): void
     {
         $this->get(route('home'))->assertInertia(fn ($page) => $page
             ->has('methode', 4)

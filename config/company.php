@@ -3,11 +3,11 @@
 use App\Showcase\Telephone;
 
 /*
- * Informations de MBK ISOLATION (pied de page du site, devis et factures).
+ * Informations de KM ISOLATION (pied de page du site, devis et factures).
  * Les champs légaux (forme, adresse, SIRET, n° de TVA) sont exigés avant toute émission de facture.
  */
 return [
-    'name' => env('COMPANY_NAME', 'MBK ISOLATION'),
+    'name' => env('COMPANY_NAME', 'KM ISOLATION'),
     'legal_form' => env('COMPANY_LEGAL_FORM'),
     'capital' => env('COMPANY_CAPITAL'),
     'address' => env('COMPANY_ADDRESS'),

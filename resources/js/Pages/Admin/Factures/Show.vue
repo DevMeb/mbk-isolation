@@ -77,7 +77,7 @@ const quantite = (q) => Number(q).toLocaleString('fr-FR', { maximumFractionDigit
                     <Input v-model="envoi.destinataire" :label="facture.type === 'avoir' ? 'Envoyer l\'avoir à' : 'Envoyer la facture à'" type="email" name="destinataire" required :error="envoi.errors.destinataire" />
                 </div>
                 <Button type="submit" :loading="envoi.processing">{{ facture.envoye_le ? 'Renvoyer' : 'Envoyer' }}</Button>
-                <p v-if="facture.envoye_le" class="w-full text-sm text-neutre-600">Envoyée le {{ new Date(facture.envoye_le).toLocaleString('fr-FR') }}. Une copie part à l'adresse de MBK.</p>
+                <p v-if="facture.envoye_le" class="w-full text-sm text-neutre-600">Envoyée le {{ new Date(facture.envoye_le).toLocaleString('fr-FR') }}. Une copie part à l'adresse de KM.</p>
             </form>
 
             <form

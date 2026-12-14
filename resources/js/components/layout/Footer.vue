@@ -69,7 +69,7 @@ const links = computed(() => allLinks.filter((link) => (link.href !== '/realisat
         </div>
         <div class="border-t border-marine-800">
             <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
-                <p>&copy; {{ new Date().getFullYear() }} MBK ISOLATION. Tous droits réservés.</p>
+                <p>&copy; {{ new Date().getFullYear() }} KM ISOLATION. Tous droits réservés.</p>
                 <ul class="flex flex-wrap gap-x-5">
                     <li><Link href="/mentions-legales" :class="linkClass">Mentions légales</Link></li>
                     <li><Link href="/confidentialite" :class="linkClass">Politique de confidentialité</Link></li>

@@ -7,7 +7,7 @@ use App\Billing\Models\Devis;
 use App\Billing\StatutDevis;
 use Illuminate\Support\Facades\Mail;
 
-/** Envoie le devis par mail (PDF joint, copie à MBK). Un brouillon passe en « envoyé ». */
+/** Envoie le devis par mail (PDF joint, copie à KM). Un brouillon passe en « envoyé ». */
 class EnvoyerDevis
 {
     public function handle(Devis $devis, string $destinataire): void

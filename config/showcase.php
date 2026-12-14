@@ -2,11 +2,11 @@
 
 /*
  * Contenu éditorial de l'accueil dont le code est la seule source (pas de back-office).
- * Règle : uniquement des faits vrais pour MBK, aucun chiffre sans source.
+ * Règle : uniquement des faits vrais pour KM, aucun chiffre sans source.
  */
 return [
     // Ce que le client gagne, affiché sur la carte de chaque service (clé = slug du service),
-    // sans chiffre tant qu'aucun gain n'a été mesuré sur un chantier MBK.
+    // sans chiffre tant qu'aucun gain n'a été mesuré sur un chantier KM.
     'gains' => [
         'calorifuge-thermique' => "Moins de pertes d'énergie, pas de condensation.",
         'isolation-acoustique' => 'Des locaux plus calmes.',
@@ -27,7 +27,7 @@ return [
     'zone' => "Île-de-France et toute l'Europe",
 
     // Carrousel « Les réseaux que nous isolons » : photos d'ILLUSTRATION libres de droits (pas des
-    // chantiers MBK), présentées comme telles sur le site, avec auteur et licence. Recadrées et
+    // chantiers KM), présentées comme telles sur le site, avec auteur et licence. Recadrées et
     // converties dans public/images/illustrations (<image>-800.webp, <image>-1600.webp).
     'illustrations' => [
         [

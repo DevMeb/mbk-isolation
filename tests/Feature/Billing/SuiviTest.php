@@ -40,7 +40,7 @@ class SuiviTest extends TestCase
         app(EnvoyerFacture::class)->handle($facture, 'compta@climatech.test');
 
         Mail::assertQueued(FactureMail::class, fn (FactureMail $m) => $m->hasTo('compta@climatech.test')
-            && $m->hasCc('contact@mbkisolation.test')
+            && $m->hasCc('contact@kmisolation.test')
             && $m->hasAttachment(Attachment::fromStorageDisk('local', 'factures/F-2026-001.pdf')->as('F-2026-001.pdf')->withMime('application/pdf')));
         $this->assertNotNull($facture->fresh()->envoye_le);
         $this->assertSame(StatutFacture::Envoyee, $facture->fresh()->statut());

@@ -34,7 +34,7 @@ class LegalPagesTest extends TestCase
 
         $this->get(route('legal.mentions'))->assertOk()->assertInertia(fn (Assert $page) => $page
             ->where('editeur.type', 'societe')
-            ->where('editeur.nom', 'MBK ISOLATION')
+            ->where('editeur.nom', 'KM ISOLATION')
             ->where('editeur.forme', 'SASU')
             ->where('editeur.siret', '12345678900011')
             ->where('editeur.adresse', '2 avenue Test, 93000 Bobigny'));

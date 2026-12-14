@@ -23,7 +23,7 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
         <article class="mx-auto max-w-3xl px-4 py-14 leading-relaxed text-neutre-700 md:py-16">
             <h2 class="font-display text-2xl font-bold italic text-marine-900">Responsable du traitement</h2>
             <p class="mt-3">
-                {{ responsable }}<template v-if="enNomPropre">, pour MBK ISOLATION</template>. Ses coordonnées figurent dans les
+                {{ responsable }}<template v-if="enNomPropre">, pour KM ISOLATION</template>. Ses coordonnées figurent dans les
                 <Link href="/mentions-legales" :class="lien">mentions légales</Link>.
             </p>
 
@@ -35,9 +35,9 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
                 c'est la base légale de ce traitement (mesures précontractuelles prises à votre demande).
             </p>
             <p class="mt-3">
-                Elles sont enregistrées sur le serveur du site et envoyées par e-mail à MBK ISOLATION.
+                Elles sont enregistrées sur le serveur du site et envoyées par e-mail à KM ISOLATION.
                 Elles ne sont ni vendues, ni louées, ni utilisées pour de la prospection. Seuls l'hébergeur du site
-                et de la messagerie (IONOS) y ont accès techniquement, pour le compte de MBK ISOLATION.
+                et de la messagerie (IONOS) y ont accès techniquement, pour le compte de KM ISOLATION.
             </p>
             <p class="mt-3">
                 Les demandes sont supprimées automatiquement du site {{ conservationMois }} mois après leur envoi.
@@ -59,7 +59,7 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
                     Pour savoir combien de personnes consultent le site et quelles pages les intéressent, nous utilisons
                     Umami, un outil installé sur le même serveur que le site. Il ne dépose aucun cookie et ne conserve pas votre
                     adresse IP : les visites sont comptées de façon anonyme, sans possibilité de vous identifier ni de vous
-                    suivre sur d'autres sites. Ces statistiques sont réservées à MBK ISOLATION et ne sont transmises à personne.
+                    suivre sur d'autres sites. Ces statistiques sont réservées à KM ISOLATION et ne sont transmises à personne.
                 </p>
             </template>
 

@@ -49,7 +49,7 @@
 <table class="entete" width="100%">
     <tr>
         <td>
-            <img src="{{ public_path('images/marque/mbk-isolation-logo.svg') }}" alt="{{ $c['name'] }}" style="width:150pt; height:auto">
+            <img src="{{ public_path('images/marque/km-isolation-logo.svg') }}" alt="{{ $c['name'] }}" style="width:150pt; height:auto">
             <div class="gris" style="margin-top:6pt">
                 @if ($c['address'])
                     {{ $c['address'] }}<br>

@@ -20,7 +20,7 @@ class SignatureController
             'telephone' => $telephone,
             'telephoneLien' => $telephone ? Telephone::lien($telephone) : null,
             'site' => preg_replace('#^https?://#', '', rtrim(config('app.url'), '/')),
-            'logo' => rtrim(config('app.url'), '/').'/images/marque/mbk-isolation-logo-480.png',
+            'logo' => rtrim(config('app.url'), '/').'/images/marque/km-isolation-logo-480.png',
             'zone' => config('company.area'),
         ])->header('X-Robots-Tag', 'noindex, nofollow');
     }
