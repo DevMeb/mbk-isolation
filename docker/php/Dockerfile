@@ -1,4 +1,4 @@
-# Image de production MBK ISOLATION (modèle : site lum).
+# Image de production KM ISOLATION (modèle : site lum).
 # Toutes les images sont figées sur une version précise.
 
 # ── Stage 1 : Build des assets Vite ──

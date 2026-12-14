@@ -32,7 +32,7 @@
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="COMPANY_NAME" value="KM ISOLATION"/>
-        <env name="ADMIN_EMAIL" value="gerant@mbk.test"/>
+        <env name="ADMIN_EMAIL" value="gerant@km.test"/>
         <env name="ADMIN_PASSWORD" value="Mot-de-passe-de-test-42"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
