@@ -13,8 +13,8 @@ trait BillingTestHelpers
     protected function informationsLegales(): void
     {
         config([
-            'company.name' => 'MBK ISOLATION', 'company.legal_form' => 'SAS', 'company.address' => '1 rue du Test, 75001 Paris',
-            'company.siret' => '12345678900011', 'company.vat' => 'FR00123456789', 'company.email' => 'contact@mbkisolation.test',
+            'company.name' => 'KM ISOLATION', 'company.legal_form' => 'SAS', 'company.address' => '1 rue du Test, 75001 Paris',
+            'company.siret' => '12345678900011', 'company.vat' => 'FR00123456789', 'company.email' => 'contact@kmisolation.test',
         ]);
     }
 

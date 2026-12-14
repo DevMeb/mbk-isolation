@@ -78,7 +78,7 @@ class FactureAcompteTest extends TestCase
             app(EmettreFactureAcompte::class)->handle($this->devisAccepte());
             $this->fail('Émission acceptée sans SIRET');
         } catch (ValidationException $e) {
-            $this->assertStringContainsString('Informations légales de MBK incomplètes : siret', $e->getMessage());
+            $this->assertStringContainsString('Informations légales de KM incomplètes : siret', $e->getMessage());
         }
 
         $this->assertNull(DB::table('billing_sequences')->where('cle', 'facture')->value('dernier_numero'));

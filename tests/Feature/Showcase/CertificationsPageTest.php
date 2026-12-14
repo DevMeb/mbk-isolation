@@ -44,6 +44,6 @@ class CertificationsPageTest extends TestCase
 
         $this->get(route('certifications.index'))
             ->assertOk()
-            ->assertSee('<title inertia>'.e(Pages::META['certifications.index']['titre']).' — MBK ISOLATION</title>', false);
+            ->assertSee('<title inertia>'.e(Pages::META['certifications.index']['titre']).' — KM ISOLATION</title>', false);
     }
 }

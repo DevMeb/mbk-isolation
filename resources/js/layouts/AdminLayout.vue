@@ -27,7 +27,7 @@ const anneau = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ri
 </script>
 
 <template>
-    <Head :title="`${title} — Gestion MBK`" />
+    <Head :title="`${title} — Gestion KM`" />
     <Toast v-if="toast" :message="toast" @dismiss="toast = null" />
 
     <div class="min-h-screen bg-neutre-50 text-marine-900">

@@ -19,7 +19,7 @@ class ServiceSeeder extends Seeder
         $services = [
             [
                 'slug' => 'calorifuge-thermique',
-                // Photo d'illustration libre de droits (licence Unsplash), à remplacer par un chantier MBK
+                // Photo d'illustration libre de droits (licence Unsplash), à remplacer par un chantier KM
                 'image' => 'images/services/calorifuge-thermique',
                 'image_credit' => 'Compagnons / Unsplash',
                 'title' => 'Calorifuge thermique',
@@ -30,7 +30,7 @@ class ServiceSeeder extends Seeder
             ],
             [
                 'slug' => 'isolation-acoustique',
-                // Photo d'illustration libre de droits (licence Unsplash), à remplacer par un chantier MBK
+                // Photo d'illustration libre de droits (licence Unsplash), à remplacer par un chantier KM
                 'image' => 'images/services/isolation-acoustique',
                 'image_credit' => 'Fer Troulik / Unsplash',
                 'title' => 'Isolation acoustique',
@@ -41,7 +41,7 @@ class ServiceSeeder extends Seeder
             ],
             [
                 'slug' => 'tuyauterie',
-                // Photo d'illustration libre de droits (licence Pexels), à remplacer par un chantier MBK
+                // Photo d'illustration libre de droits (licence Pexels), à remplacer par un chantier KM
                 'image' => 'images/services/tuyauterie',
                 'image_credit' => 'Mariia Stepanova / Pexels',
                 'title' => 'Tuyauterie',
@@ -52,7 +52,7 @@ class ServiceSeeder extends Seeder
             ],
             [
                 'slug' => 'maintenance-renovation',
-                // Photo d'illustration libre de droits (licence Unsplash), à remplacer par un chantier MBK
+                // Photo d'illustration libre de droits (licence Unsplash), à remplacer par un chantier KM
                 'image' => 'images/services/maintenance-renovation',
                 'image_credit' => 'Fabian Kleiser / Unsplash',
                 'title' => 'Maintenance & rénovation',

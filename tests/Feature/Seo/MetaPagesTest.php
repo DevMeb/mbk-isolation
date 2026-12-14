@@ -29,7 +29,7 @@ class MetaPagesTest extends TestCase
     /** Pages en 404 tant qu'elles n'ont pas de contenu : testées dans leurs propres tests. */
     private const SI_CONTENU = ['portfolio.index', 'certifications.index'];
 
-    private const SITE = 'MBK ISOLATION';
+    private const SITE = 'KM ISOLATION';
 
     public static function pages(): array
     {

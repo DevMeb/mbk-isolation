@@ -3,7 +3,7 @@
 namespace App\Billing;
 
 /**
- * Régimes de TVA de MBK (clients professionnels, chantiers en France).
+ * Régimes de TVA de KM (clients professionnels, chantiers en France).
  * Taux en points de base : 2000 = 20 %.
  */
 enum RegimeTva: string

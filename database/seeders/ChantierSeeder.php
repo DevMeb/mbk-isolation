@@ -16,7 +16,7 @@ class ChantierSeeder extends Seeder
 {
     public function run(): void
     {
-        // Uniquement de VRAIS chantiers MBK (les exemples fictifs des débuts ont été retirés :
+        // Uniquement de VRAIS chantiers KM (les exemples fictifs des débuts ont été retirés :
         // la liste vide les supprime aussi de la production au prochain déploiement).
         // Modèle d'entrée :
         // [

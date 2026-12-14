@@ -30,8 +30,7 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
                 <template v-if="props.editeur.tva">N° de TVA intracommunautaire : {{ props.editeur.tva }}<br></template>
             </p>
             <p v-else class="mt-3">
-                Ce site présente l'activité MBK ISOLATION, entreprise en cours de création.
-                Il est édité par {{ props.editeur.nom }}, à titre personnel.<br>
+                Ce site présente l'activité de KM ISOLATION, nom commercial de {{ props.editeur.nom }}, entrepreneur individuel, qui en est l'éditeur.
                 Adresse : {{ ou(props.editeur.adresse) }}
             </p>
             <p class="mt-3">
@@ -49,7 +48,7 @@ const lien = 'font-semibold text-marine-800 underline underline-offset-2 hover:t
 
             <h2 class="mt-10 font-display text-2xl font-bold italic text-marine-900">Propriété intellectuelle</h2>
             <p class="mt-3">
-                Les textes, le logo et les illustrations de ce site appartiennent à MBK ISOLATION ; leur reproduction
+                Les textes, le logo et les illustrations de ce site appartiennent à KM ISOLATION ; leur reproduction
                 sans autorisation est interdite. Les photographies d'illustration sont publiées sous licence libre :
                 chacune indique son auteur et sa licence, avec un lien vers l'original.
             </p>

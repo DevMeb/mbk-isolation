@@ -1,5 +1,5 @@
 <script setup>
-// Zone d'intervention de MBK : les 8 départements d'Île-de-France, Paris mis en avant.
+// Zone d'intervention de KM : les 8 départements d'Île-de-France, Paris mis en avant.
 // Tracés simplifiés depuis IGN Admin Express (licence ouverte Etalab) via france-geojson.
 // Carte dessinée dans la page : aucune requête vers un service de cartes tiers (RGPD).
 import carte from '@/data/ile-de-france.json';
@@ -14,7 +14,7 @@ const [px, py] = carte.paris;
         aria-labelledby="carte-idf-titre"
         class="h-auto w-full"
     >
-        <title id="carte-idf-titre">Carte de l'Île-de-France : MBK ISOLATION intervient à Paris et dans les 7 autres départements de la région</title>
+        <title id="carte-idf-titre">Carte de l'Île-de-France : KM ISOLATION intervient à Paris et dans les 7 autres départements de la région</title>
         <path
             v-for="dep in carte.departements"
             :key="dep.code"

@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Comptes de l'espace d'administration, aux mêmes droits : le gérant de MBK (ADMIN_*)
+ * Comptes de l'espace d'administration, aux mêmes droits : le gérant de KM (ADMIN_*)
  * et, facultatif, Mehdi (ADMIN2_*).
  * Créés par Database\Seeders\AdminUserSeeder.
  */

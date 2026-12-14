@@ -19,7 +19,7 @@ class SignatureTest extends TestCase
             ->assertSee('mailto:contact@kmisolation.com', false)
             ->assertSee('tel:+33612345678', false)
             ->assertSee('06 12 34 56 78')
-            ->assertSee('https://kmisolation.com/images/marque/mbk-isolation-logo-480.png', false);
+            ->assertSee('https://kmisolation.com/images/marque/km-isolation-logo-480.png', false);
     }
 
     public function test_company_config_formats_the_phone_number(): void

@@ -23,7 +23,7 @@ class ServiceSsrTest extends TestCase
     public function test_avec_le_ssr_le_contenu_est_dans_le_html_et_les_meta_ne_sont_pas_doublees(): void
     {
         Http::fake(['ssr.test:13714/render' => Http::response([
-            'head' => ['<title data-inertia>Nos services — MBK ISOLATION</title>', '<meta name="description" content="Desc SSR" data-inertia="description">'],
+            'head' => ['<title data-inertia>Nos services — KM ISOLATION</title>', '<meta name="description" content="Desc SSR" data-inertia="description">'],
             'body' => '<div id="app" data-server-rendered="true"><h1>Contenu rendu</h1></div>',
         ])]);
 
@@ -47,7 +47,7 @@ class ServiceSsrTest extends TestCase
 
         $this->get(route('services.index'))
             ->assertOk()
-            ->assertSee('<title inertia>'.e(Pages::META['services.index']['titre']).' — MBK ISOLATION</title>', false)
+            ->assertSee('<title inertia>'.e(Pages::META['services.index']['titre']).' — KM ISOLATION</title>', false)
             ->assertSee('data-page="app"', false);
         $this->assertTrue(Cache::has(ServiceSsr::CLE_PAUSE));
 

@@ -14,7 +14,7 @@ const props = defineProps({
     title: { type: String, default: '' },
 });
 const meta = computed(() => page.props.meta ?? {});
-const fullTitle = computed(() => props.title || meta.value.title || 'MBK ISOLATION');
+const fullTitle = computed(() => props.title || meta.value.title || 'KM ISOLATION');
 const fullDescription = computed(() => meta.value.description ?? '');
 </script>
 

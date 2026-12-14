@@ -7,7 +7,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
 /**
- * MBK intervient uniquement en Île-de-France : aucune page, aucune meta, aucune image de
+ * KM intervient uniquement en Île-de-France : aucune page, aucune meta, aucune image de
  * partage ne doit annoncer une intervention dans toute la France.
  */
 class ZoneInterventionTest extends TestCase

@@ -4,7 +4,7 @@ namespace App\Billing;
 
 use Illuminate\Validation\ValidationException;
 
-/** Informations de MBK obligatoires sur une facture (config/company.php, variables COMPANY_*). */
+/** Informations de KM obligatoires sur une facture (config/company.php, variables COMPANY_*). */
 final class InformationsLegales
 {
     public const OBLIGATOIRES = ['name', 'legal_form', 'address', 'siret', 'vat'];
@@ -20,7 +20,7 @@ final class InformationsLegales
         $manquantes = self::manquantes();
         if ($manquantes !== []) {
             throw ValidationException::withMessages([
-                'facture' => 'Informations légales de MBK incomplètes : '.implode(', ', $manquantes).' (variables COMPANY_* du .env).',
+                'facture' => 'Informations légales de KM incomplètes : '.implode(', ', $manquantes).' (variables COMPANY_* du .env).',
             ]);
         }
     }

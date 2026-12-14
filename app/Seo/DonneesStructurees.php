@@ -41,7 +41,7 @@ final class DonneesStructurees
             'description' => Pages::META['home']['description'],
             'email' => config('company.email'),
             'image' => url('/images/og-default.png'),
-            'logo' => url('/images/marque/mbk-isolation-logo-480.png'),
+            'logo' => url('/images/marque/km-isolation-logo-480.png'),
             'areaServed' => self::zone(),
         ]);
     }
