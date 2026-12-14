@@ -78,7 +78,7 @@ check "GET /index.php → 301 (doublon de l'accueil)" "$(http http://mbk_web/ind
 check "GET /realisations vide → 404" "$(http http://mbk_web/realisations)" 404
 # lecture complète avant grep : `grep -q` fermerait le tube en cours de transfert (pipefail → faux échec)
 home_html=$($CURL -s http://mbk_web/)
-if grep -q "MBK ISOLATION" <<<"$home_html"; then pass "accueil contient MBK ISOLATION"; else fail "accueil sans MBK ISOLATION"; fi
+if grep -q "KM ISOLATION" <<<"$home_html"; then pass "accueil contient KM ISOLATION"; else fail "accueil sans KM ISOLATION"; fi
 # Rendu serveur : le contenu (H1) est dans le HTML envoyé, et les meta ne sont pas doublées
 check "mbk_ssr en bonne santé" "$(docker inspect -f '{{.State.Health.Status}}' mbk_ssr 2>/dev/null)" healthy
 check "accueil pré-rendu (H1 dans le HTML)" "$(grep -c '<h1' <<<"$home_html")" 1
