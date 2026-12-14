@@ -1,6 +1,6 @@
 @props(['lignes'])
 {{-- Encadré récapitulatif : $lignes = [libellé => valeur] ; une valeur vide n'affiche pas sa ligne. --}}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F8FA;border:1px solid #D9E1E8;border-radius:4px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F5F8FA" style="background:#F5F8FA;border:1px solid #D9E1E8;border-radius:4px;">
     <tr>
         <td style="padding:12px 18px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">

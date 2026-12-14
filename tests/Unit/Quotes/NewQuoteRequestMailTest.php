@@ -117,4 +117,14 @@ class NewQuoteRequestMailTest extends TestCase
         $this->assertStringNotContainsString('mailto:toto?cc=', $html);
         $this->assertStringContainsString('mailto:toto%3Fcc%3Dpirate%2540evil.fr%26body%3Dx@example.com?subject=', $html);
     }
+
+    public function test_brand_colours_do_not_depend_on_css_alone(): void
+    {
+        // Certaines messageries ignorent « background » en CSS : l'attribut bgcolor garde l'en-tête marine
+        $html = $this->mail()->render();
+
+        $this->assertMatchesRegularExpression('/<td[^>]*bgcolor="#001E36"[^>]*>\s*<a[^>]*>\s*<img[^>]*km-isolation-logo-negatif-480\.png/', $html);
+        $this->assertStringContainsString('bgcolor="#E8650A"', $html);
+        $this->assertMatchesRegularExpression('/<td[^>]*bgcolor="#C2540A"[^>]*>\s*<a[^>]*mailto:/', $html);
+    }
 }
